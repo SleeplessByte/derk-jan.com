@@ -50,6 +50,8 @@ The RSVP invitation lives in `src/pages/events/2026-gay-cafe/`.
 - **Song**: a native `<audio controls>` with `transition:persist`, so it keeps playing from the invitation to the success page. Both pages list the same sources: the AAC first, then the MP3. An iPhone was unable to play the MP3 song (see [Songs](songs.md)).
 - **Link preview** (`preview.jpg.ts`, one image for both languages): the card on the opener's dusk sky, inside the middle square that Slack crops to (see [Link previews](link-previews.md)). The night sky of dark mode disappears in dark chat apps. The square thumbnail is the card itself.
 - **Success video**: it has a magic sound effect, so it has a caption track per language next to the video. That track has `srclang={lang}`, so on an iPhone with the track bug of iOS 27.2 (see [Songs](songs.md)), the English video may not play.
+- **Sign-up deadline** (`signupGate` and `eventGate` in `[lang]/index.astro`, Unix seconds): an inline script compares them with the visitor's clock when the page loads, and replaces the form with the closed message. Only the browser checks the deadline, so Netlify still accepts a form that was opened before it and sent after it.
+  - The invitations also went out on paper. Until the event, the closed message asks guests whose invitation PostNL delivered too late to message Tom or DJ (December 2026).
 - **Order ticket** (`_components/OrderTicket/`):
   - It reads its labels from the form, so it follows the page's language.
   - On the success page it prints when it scrolls into view, using a `rootMargin` rather than `threshold: 1` (see [Astro and CSS](astro-and-css.md)).

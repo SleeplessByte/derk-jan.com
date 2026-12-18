@@ -48,6 +48,7 @@
   },
   "form": {
     "closed": "You can no longer RSVP to this event. See you again next time!",
+    "lateInvitation": "Was PostNL being difficult and delivered the invitation too late? Send Tom or DJ a quick message if you still want to come!",
     "firstName": "First name",
     "required": "(required)",
     "lastName": "Last name",

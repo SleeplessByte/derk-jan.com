@@ -46,7 +46,7 @@ const sideVideoClass =
 const formName = "events/2026-gay-cafe";
 const successPage = pageUrl(lang, "success");
 const eventGate = 1798369200;
-const signupGate = 1797634799;
+const signupGate = 1797762540;
 
 const rsvpOptions = [
   { id: "rsvp-no", value: "0", required: true },
@@ -265,6 +265,9 @@ const drinks = [
             <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
               <div class="sm:col-span-2">
                 <p class="mt-8 text-lg">{t.form.closed}</p>
+                <p class="mt-4 text-lg" data-tense="future">
+                  {t.form.lateInvitation}
+                </p>
               </div>
             </div>
           </template>
@@ -604,13 +607,6 @@ const drinks = [
       const eventIsPast = renderTime > Number(variables.dataset.variableEventGate);
       const signupIsClosed = renderTime > Number(variables.dataset.variableSignupGate);
 
-      // Whole sentences, because word order differs between languages.
-      if (eventIsPast) {
-        document.querySelectorAll("[data-tense]").forEach((node) => {
-          node.hidden = node.dataset.tense !== "past";
-        });
-      }
-
       if (signupIsClosed) {
         /** @type {HTMLTemplateElement} */
         const formReplacementTemplate = document.querySelector(
@@ -622,6 +618,14 @@ const drinks = [
         document
           .querySelector(`form[name="${variables.dataset.variableFormName}"]`)
           .replaceWith(formReplacement);
+      }
+
+      // Whole sentences, because word order differs between languages. After
+      // the form replacement, because the closed message has a tense too.
+      if (eventIsPast) {
+        document.querySelectorAll("[data-tense]").forEach((node) => {
+          node.hidden = node.dataset.tense !== "past";
+        });
       }
     }
   </script>

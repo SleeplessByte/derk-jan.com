@@ -48,6 +48,7 @@
   },
   "form": {
     "closed": "Je kunt je niet meer aanmelden voor dit evenement. Tot de volgende keer!",
+    "lateInvitation": "Deed PostNL moeilijk en kwam de uitnodiging te laat binnen? Stuur Tom of DJ even een berichtje als je toch nog wilt komen!",
     "firstName": "Voornaam",
     "required": "(verplicht)",
     "lastName": "Achternaam",
