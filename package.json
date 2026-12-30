@@ -50,6 +50,7 @@
     "eslint-plugin-astro": "3.2.1",
     "eslint-plugin-jsx-a11y-x": "0.2.0",
     "globals": "17.14.0",
+    "nodemailer": "^11.1.0",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
     "satori": "0.63.2",

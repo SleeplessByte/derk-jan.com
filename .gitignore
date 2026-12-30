@@ -29,3 +29,6 @@ pnpm-debug.log*
 # AI stuff I don't use
 /.agents
 /.vscode/mcp.json
+
+# Stuff I don't want to share (yet?)
+/src/emails/2026-gay-cafe
