@@ -2,6 +2,10 @@
   command = "pnpm build"
   publish = "dist"
 
+# This address is also the public contact address on the Gay Café page.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "MAIL_FROM"
+
 [dev]
   command = "pnpm dev"
   port = 4321
