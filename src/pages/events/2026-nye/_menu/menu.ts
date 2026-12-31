@@ -1,6 +1,12 @@
 import type { Content } from "./diets";
 import type { Slot } from "./evening";
 
+/** Something to do. The page writes "om" and the time of `start` after the text. */
+interface Task {
+  text: string;
+  start?: { time: string; label: string; dish?: string };
+}
+
 export interface Dish {
   id: string;
   name: string;
@@ -10,6 +16,8 @@ export interface Dish {
   hasRecipe?: boolean;
   /** The id of the dish that some guests get this one instead of. */
   replaces?: string;
+  /** What the recipe does not say, because it is only for this evening. */
+  tonight?: Task[];
   /** For a dish without a recipe. */
   ingredients?: string[];
 }
@@ -22,13 +30,10 @@ export interface Course extends Slot {
   /** Dishes of a later course that need work during this one. */
   startEarly?: { dish: string; what: string }[];
   /** What to do in which order, when several dishes share the kitchen. */
-  plan?: {
-    text: string;
-    /** When to do it. The page writes "om" and the time after the text. */
-    start?: { time: string; label: string; dish?: string };
+  plan?: (Task & {
     /** The same label as in the recipe of the dish, so that both are one timer. */
     timer?: { dish: string; label: string; minutes: number };
-  }[];
+  })[];
 }
 
 export const COURSES: Course[] = [
@@ -101,6 +106,11 @@ export const COURSES: Course[] = [
         text: "met augurk, kappertjes en wasabimayonaise",
         contains: ["onion"],
         hasRecipe: true,
+        tonight: [
+          {
+            text: "Maak bij stap 12 twee grote rondjes voor wie geen tonijntartaar eet, en van de rest kleine rondjes.",
+          },
+        ],
       },
       {
         id: "tonijntartaar",
@@ -123,6 +133,13 @@ export const COURSES: Course[] = [
         text: "met truffelolie, pancetta en pittige kiemgroenten",
         contains: ["onion", "garlic", "meat"],
         hasRecipe: true,
+        tonight: [
+          { text: "Doe stap 1 tot en met 5 vooraf, vanaf 12:00." },
+          {
+            text: "Begin met stap 6",
+            start: { time: "18:45", label: "Begin om 18:45" },
+          },
+        ],
       },
       {
         id: "gnocchi",
@@ -131,6 +148,12 @@ export const COURSES: Course[] = [
         contains: ["meat", "lactose", "animal"],
         hasRecipe: true,
         replaces: "paddenstoelenrisotto",
+        tonight: [
+          {
+            text: "Begin met stap 6",
+            start: { time: "19:15", label: "Gnocchi koken", dish: "gnocchi" },
+          },
+        ],
       },
     ],
     // The mash also goes under the scallops, so it cannot wait for the main course.
@@ -197,6 +220,19 @@ export const COURSES: Course[] = [
         text: "met kikkererwten en pijnboompitten",
         contains: ["garlic", "beans", "gluten"],
         hasRecipe: true,
+        tonight: [
+          {
+            text: "Zorg dat de puree klaar is",
+            start: {
+              time: "19:40",
+              label: "Puree klaar",
+              dish: "zoete-aardappel-asperges",
+            },
+          },
+          {
+            text: "Een deel van de puree is voor het tussengerecht van 20:00. Maak hem liefst ’s middags al, want dan is het fornuis vrij voor de risotto.",
+          },
+        ],
       },
       {
         id: "kerriebloemkool",

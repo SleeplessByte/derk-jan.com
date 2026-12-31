@@ -30,11 +30,12 @@ The icons come from Streamline's Freehand Duotone set, which is licensed. Use on
 
 ## Recipes of an event
 
-The New Year's dinner has its own recipes in `src/pages/events/2026-nye/_recipes/<lang>/`, in the collection `dinnerRecipes`. They have the same format, but are only in Dutch, and [`recipes.ts`](../src/components/Recipes/recipes.ts) does not read them.
+The New Year's dinner shows the Dutch recipes on its own pages, with notes for its guests. The name of the file is the `id` of the dish in [`menu.ts`](../src/pages/events/2026-nye/_menu/menu.ts), so do not rename one without the other.
 
-- Keep the underscore in `_recipes`. Without it, Astro makes a public page of every `.mdx` file in `src/pages`.
-- The files are public on GitHub, so they name no guests and no allergies of a person. They say "een aparte portie zonder knoflook".
+- The files are public, so they name no guests and no allergies of a person. They say "een aparte portie zonder knoflook".
 - Take out a separate portion in a step _before_ the step that adds the ingredient.
+- Times and tasks of one evening do not belong in a recipe. They are in `tonight` of the dish in `menu.ts`, and name steps by number. Check them when the steps of the recipe change.
+- The recipe of the sweet potato does not name the scallops, because the guests can open it before that course is revealed.
 - The page can set `Astro.locals.ingredientNotes` before it renders the recipe. The first mention of an ingredient in each step then shows its notes, for example "(niet voor Noor)". They are outside the button, because the script for the number of people replaces the text in the button.
 
 ## Decisions

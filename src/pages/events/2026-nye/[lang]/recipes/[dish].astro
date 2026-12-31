@@ -43,9 +43,7 @@ const { diners, exceptions } = await readDiners();
 const verdict = judge(dish, diners, exceptions);
 Astro.locals.ingredientNotes = notesFor(dish.id, exceptions);
 
-const entry = dish.hasRecipe
-  ? await getEntry("dinnerRecipes", `nl/${dish.id}`)
-  : undefined;
+const entry = dish.hasRecipe ? await getEntry("recipes", `nl/${dish.id}`) : undefined;
 const recipe = entry && { ...entry.data, ...(await render(entry)) };
 const extracted = recipe?.remarkPluginFrontmatter as RecipeFrontmatter | undefined;
 const t = locales.nl;
@@ -89,9 +87,23 @@ const t = locales.nl;
             <h2 id="steps" slot="heading">
               {t.recipe.steps}
             </h2>
-            <recipe.Content
-              components={{ Ingredient, IngredientReference, StartTime, Timer }}
-            />
+            {dish.tonight && (
+              <div class="tonight">
+                <h3>Vanavond</h3>
+                {dish.tonight.map(({ text, start }) => (
+                  <p>
+                    {text}
+                    {start && (
+                      <>
+                        {" "}
+                        om <StartTime {...start} />
+                      </>
+                    )}
+                  </p>
+                ))}
+              </div>
+            )}
+            <recipe.Content components={{ Ingredient, IngredientReference, Timer }} />
           </CookingMode>
         </section>
         {recipe.sources && <Sources sources={recipe.sources} />}
@@ -153,6 +165,18 @@ const t = locales.nl;
       padding-block: 0.35rem;
       font-size: 1.05rem;
       line-height: 1.5;
+    }
+
+    & .tonight {
+      margin-block: 0.4rem 0.6rem;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--dinner-rule);
+      border-radius: 0.75rem;
+      background: var(--dinner-card);
+
+      & > h3 {
+        font-weight: 600;
+      }
     }
 
     & .steps {

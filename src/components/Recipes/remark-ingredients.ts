@@ -47,9 +47,7 @@ export type RecipeFrontmatter = {
   steps: string[];
 };
 
-// The recipes of an event are in a folder of its own.
-const RECIPE_PATH =
-  /\/src\/(?:recipes|pages\/events\/[^/]+\/_recipes)\/([^/]+)\/[^/]+$/;
+const RECIPE_PATH = /\/src\/recipes\/([^/]+)\/[^/]+$/;
 
 type File = { fail(reason: string, place?: Node): never };
 

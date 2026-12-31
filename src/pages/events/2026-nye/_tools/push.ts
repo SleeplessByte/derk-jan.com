@@ -25,7 +25,7 @@ const DATABASE = ".netlify/db";
 const DEV_SERVER_STATE = ".netlify/state.json";
 const MIGRATIONS = "netlify/database/migrations";
 const MESSAGES = "src/components/Recipes/i18n";
-const RECIPES = "src/pages/events/2026-nye/_recipes/nl";
+const RECIPES = "src/recipes/nl";
 const PAPER = "allergieen.html";
 const LINK_MINUTES = 15;
 
