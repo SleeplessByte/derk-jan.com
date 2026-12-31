@@ -16,6 +16,7 @@ import StartTime from "../../_components/StartTime/Component.astro";
 import Verdict from "../../_components/Verdict/Component.astro";
 import { notesFor, readDiners } from "../../_menu/content";
 import { judge } from "../../_menu/diets";
+import { clockTime, momentOf } from "../../_menu/evening";
 import { COURSES } from "../../_menu/menu";
 import { canSee } from "../../_menu/secrets";
 import { readState } from "../../_server/state";
@@ -29,7 +30,7 @@ const dish = course?.dishes.find(({ id }) => id === Astro.params.dish);
 
 const visitor = Astro.locals.visitor!;
 const isHost = visitor.role === "owner";
-const { course: current } = await readState(visitor);
+const { course: current, shifts } = await readState(visitor);
 
 if (!canSee(Astro.params.dish!, current, isHost)) {
   // The same for a dish that does not exist, because an address can be guessed.
@@ -48,10 +49,16 @@ const entry = dish.hasRecipe ? await getEntry("recipes", `nl/${dish.id}`) : unde
 const recipe = entry && { ...entry.data, ...(await render(entry)) };
 const extracted = recipe?.remarkPluginFrontmatter as RecipeFrontmatter | undefined;
 const t = locales.nl;
+// Only what this page shows, so that a cook keeps the page after other delays.
+const shown = [
+  course.id,
+  ...(dish.tonight ?? []).flatMap(({ start }) => start?.course ?? []),
+];
+const shownShifts = Object.fromEntries(shown.map((id) => [id, shifts[id]]));
 ---
 
 <Page title={dish.name}>
-  <main class="sheet">
+  <main class="sheet" data-shifts={JSON.stringify(shownShifts)}>
     <a href={`${EVENT_HOME}#${course.id}`} class="back unstyled-link">
       <svg viewBox="0 0 22 22" aria-hidden="true">
         <path d="M14 4L7 11L14 18"></path>
@@ -60,7 +67,7 @@ const t = locales.nl;
     </a>
     <h1>{dish.name}</h1>
     <p class="course">
-      {course.name}, {course.serve}
+      {course.name}, {clockTime(momentOf(course.serve, shifts[course.id]))}
     </p>
 
     <Verdict dish={dish} verdict={verdict} />
@@ -97,7 +104,7 @@ const t = locales.nl;
                     {start && (
                       <>
                         {" "}
-                        om <StartTime {...start} />
+                        om <StartTime start={start} shifts={shifts} />
                       </>
                     )}
                   </p>

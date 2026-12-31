@@ -416,7 +416,13 @@ async function push(client: pg.Client, { diners, exceptions, details }: Data) {
  * @param client the connection
  */
 async function clear(client: pg.Client) {
-  for (const table of ["timers", "progress", "exceptions", "shares"]) {
+  for (const table of [
+    "timers",
+    "progress",
+    "delays",
+    "exceptions",
+    "shares",
+  ]) {
     await client.query(`DELETE FROM ${table}`);
   }
   console.log("Deleted all exceptions, share links, guest sessions and timers");

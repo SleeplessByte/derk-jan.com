@@ -53,12 +53,10 @@
   },
   "timer": {
     "title": "Timers",
-    "start": "Start a timer of {duration}: {label}",
-    "startUntil": "Start a timer until then: {label}",
-    "show": {
-      "running": "The timer is running. Show {label}",
-      "paused": "The timer is paused. Show {label}"
-    },
+    "start": ", start a timer: {label}",
+    "startUntil": ", start a timer until then: {label}",
+    "cancel": "Stop the timer: {label}",
+    "left": "{until} ({time} left)",
     "expand": "All timers ({count})",
     "collapse": "Collapse",
     "pausedState": "paused",

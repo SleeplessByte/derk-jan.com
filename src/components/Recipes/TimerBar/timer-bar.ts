@@ -4,7 +4,6 @@ import {
   formatClock,
   formatTimeLeft,
   isFinished,
-  SHOW_TIMER,
   timeLeft,
   timerStore,
   watchTimers,
@@ -264,10 +263,6 @@ function start(root: HTMLElement, store: TimerStore) {
 
     return {
       element,
-      focus() {
-        element.scrollIntoView({ block: "nearest" });
-        (pause.hidden ? stop : pause).focus();
-      },
       render(current: TimerData, isRinging: boolean, now: number) {
         timer = current;
         const isDone = isFinished(timer, now);
@@ -388,11 +383,6 @@ function start(root: HTMLElement, store: TimerStore) {
     void startFromForm();
   });
 
-  const showTimer = ({ detail: id }: CustomEvent<number>) => {
-    setExpanded(true);
-    rows.get(id)?.focus();
-  };
-
   const size = new ResizeObserver(() => {
     document.documentElement.style.setProperty(
       "--timer-bar-size",
@@ -403,11 +393,9 @@ function start(root: HTMLElement, store: TimerStore) {
   root.hidden = false;
   size.observe(panel);
   watchTimers(store, render);
-  document.addEventListener(SHOW_TIMER, showTimer);
   document.addEventListener(
     "astro:before-swap",
     () => {
-      document.removeEventListener(SHOW_TIMER, showTimer);
       size.disconnect();
     },
     { once: true },

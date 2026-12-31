@@ -1,10 +1,21 @@
 import type { Content } from "./diets";
-import type { Slot } from "./evening";
+
+/** A planned time, for which the page offers a timer. */
+export interface Start {
+  /** The course that it moves along with, when that is delayed. */
+  course: string;
+  /** The time in Amsterdam, for example "18:45". */
+  time: string;
+  /** Without the time, because a delay changes that. */
+  label: string;
+  /** The id of the recipe, when the timer has to stay secret with it. */
+  dish?: string;
+}
 
 /** Something to do. The page writes "om" and the time of `start` after the text. */
 interface Task {
   text: string;
-  start?: { time: string; label: string; dish?: string };
+  start?: Start;
 }
 
 export interface Dish {
@@ -22,10 +33,14 @@ export interface Dish {
   ingredients?: string[];
 }
 
-/** Guests can read the id of a secret course in the page, so it names no dish. */
-export interface Course extends Slot {
-  /** The time in Amsterdam at which the cooks start. */
-  prepare?: string;
+export interface Course {
+  /** Guests can read this in the page of a secret course, so it names no dish. */
+  id: string;
+  name: string;
+  /** When the cooks start. */
+  prepare?: Start;
+  /** The time in Amsterdam at which it is on the table. */
+  serve: string;
   dishes: Dish[];
   /** Dishes of a later course that need work during this one. */
   startEarly?: { dish: string; what: string }[];
@@ -36,8 +51,14 @@ export interface Course extends Slot {
   })[];
 }
 
-// The recipe and the order of the kitchen show the same timer.
+// The recipe and the menu show the same timer.
+const RISOTTO_START = {
+  course: "tussen-1",
+  time: "18:45",
+  label: "Begin met het eerste warme tussengerecht",
+};
 const GNOCCHI_START = {
+  course: "tussen-1",
   time: "19:15",
   label: "Gnocchi koken",
   dish: "gnocchi",
@@ -104,7 +125,11 @@ export const COURSES: Course[] = [
   {
     id: "koud",
     name: "Koud voorgerecht",
-    prepare: "18:00",
+    prepare: {
+      course: "koud",
+      time: "18:00",
+      label: "Begin met het koude voorgerecht",
+    },
     serve: "18:30",
     dishes: [
       {
@@ -131,7 +156,7 @@ export const COURSES: Course[] = [
   {
     id: "tussen-1",
     name: "Warm tussengerecht",
-    prepare: "18:45",
+    prepare: RISOTTO_START,
     serve: "19:30",
     dishes: [
       {
@@ -144,7 +169,7 @@ export const COURSES: Course[] = [
           { text: "Doe stap 1 tot en met 5 vooraf, vanaf 12:00." },
           {
             text: "Begin met stap 6",
-            start: { time: "18:45", label: "Begin om 18:45" },
+            start: RISOTTO_START,
           },
         ],
       },
@@ -184,7 +209,11 @@ export const COURSES: Course[] = [
   {
     id: "tussen-2",
     name: "Warm tussengerecht",
-    prepare: "19:40",
+    prepare: {
+      course: "tussen-2",
+      time: "19:40",
+      label: "Begin met het tweede warme tussengerecht",
+    },
     serve: "20:00",
     dishes: [
       {
@@ -207,18 +236,26 @@ export const COURSES: Course[] = [
     plan: [
       {
         text: "Haal het vlees alvast uit de koelkast",
-        start: { time: "19:45", label: "Vlees uit de koelkast" },
+        start: {
+          course: "hoofd",
+          time: "19:45",
+          label: "Vlees uit de koelkast",
+        },
       },
       {
         text: "Zet de oven aan op 200 °C",
-        start: { time: "20:00", label: "Oven aanzetten" },
+        start: { course: "hoofd", time: "20:00", label: "Oven aanzetten" },
       },
     ],
   },
   {
     id: "hoofd",
     name: "Hoofdgerecht",
-    prepare: "20:15",
+    prepare: {
+      course: "hoofd",
+      time: "20:15",
+      label: "Begin met het hoofdgerecht",
+    },
     serve: "21:15",
     dishes: [
       {
@@ -231,13 +268,14 @@ export const COURSES: Course[] = [
           {
             text: "Zorg dat de puree klaar is",
             start: {
+              course: "tussen-2",
               time: "19:40",
               label: "Puree klaar",
               dish: "zoete-aardappel-asperges",
             },
           },
           {
-            text: "Een deel van de puree is voor het tussengerecht van 20:00. Maak hem liefst ’s middags al, want dan is het fornuis vrij voor de risotto.",
+            text: "Een deel van de puree is voor het tweede warme tussengerecht. Maak hem liefst ’s middags al, want dan is het fornuis vrij voor de risotto.",
           },
         ],
       },
@@ -307,6 +345,7 @@ export const COURSES: Course[] = [
       {
         text: "Doe de andere 2 bloemkolen in de airfryer",
         start: {
+          course: "hoofd",
           time: "20:25",
           label: "Bloemkool in de airfryer doen",
           dish: "kerriebloemkool",
@@ -325,7 +364,11 @@ export const COURSES: Course[] = [
   {
     id: "tussen-3",
     name: "Tussengerecht",
-    prepare: "22:00",
+    prepare: {
+      course: "tussen-3",
+      time: "22:00",
+      label: "Begin met het laatste tussengerecht",
+    },
     serve: "22:20",
     dishes: [
       {
@@ -340,7 +383,11 @@ export const COURSES: Course[] = [
   {
     id: "nagerecht",
     name: "Nagerecht",
-    prepare: "22:45",
+    prepare: {
+      course: "nagerecht",
+      time: "22:45",
+      label: "Begin met het nagerecht",
+    },
     serve: "23:15",
     dishes: [
       {

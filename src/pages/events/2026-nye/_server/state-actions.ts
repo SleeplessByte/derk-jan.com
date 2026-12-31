@@ -9,6 +9,7 @@ import {
   restartTimer,
   resumeTimer,
   setCourse,
+  setDelay,
   startTimer,
   stopTimer,
 } from "./state";
@@ -76,6 +77,17 @@ export const stateActions = {
     handler: async ({ course }, context) => {
       const visitor = requireOwner(context);
       await setCourse(course);
+      return readState(visitor);
+    },
+  }),
+  setDelay: defineAction({
+    input: z.object({
+      course: z.string().refine(isIdOf(COURSES)),
+      minutes: z.number().int().min(-30).max(240),
+    }),
+    handler: async ({ course, minutes }, context) => {
+      const visitor = requireOwner(context);
+      await setDelay(course, minutes);
       return readState(visitor);
     },
   }),

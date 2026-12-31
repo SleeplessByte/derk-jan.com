@@ -1,6 +1,8 @@
 ---
+import { toParts } from "../../../../../components/Recipes/freehand-icons";
+
 interface Props {
-  name: "cannot" | "own" | "asked" | "lock" | "hat";
+  name: "cannot" | "own" | "asked" | "lock" | "hat" | "delay";
   /** For an icon without visible text next to it. */
   title?: string;
 }
@@ -16,7 +18,7 @@ const access: Record<string, string> = title
 <svg
   data-component="dinner-icon"
   class={`--${name}`}
-  viewBox={name === "hat" ? "0 0 24 24" : "0 0 22 22"}
+  viewBox={name === "hat" || name === "delay" ? "0 0 24 24" : "0 0 22 22"}
   {...access}
 >
   {title && <title>{title}</title>}
@@ -33,6 +35,10 @@ const access: Record<string, string> = title
   {name === "lock" && (
     <path d="M4.5 10H17.5V18.5H4.5ZM7.5 10V7A3.5 3.5 0 0 1 14.5 7V10" />
   )}
+  {name === "delay" &&
+    toParts("Time-Hourglass-Triangle--Streamline-Freehand.svg").map(({ d, evenOdd }) => (
+      <path d={d} fill-rule={evenOdd ? "evenodd" : undefined} />
+    ))}
   {/* Chef Gear Hat, from Streamline Freehand Duotone. */}
   {name === "hat" && (
     <>
@@ -75,7 +81,8 @@ const access: Record<string, string> = title
       vertical-align: -0.12em;
     }
 
-    &.--hat {
+    &.--hat,
+    &.--delay {
       fill: currentColor;
       stroke: none;
     }

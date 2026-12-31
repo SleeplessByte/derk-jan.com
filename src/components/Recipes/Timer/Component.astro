@@ -1,8 +1,8 @@
 ---
 import "../theme.css";
-import { localeOf, messagesFor } from "../i18n";
+import { messagesFor } from "../i18n";
 import { fill } from "../i18n/fill";
-import { formatClock } from "../timers";
+import TimerIcon from "../TimerIcon.astro";
 import type { TimerMessages } from "./timer";
 
 type Props = {
@@ -13,28 +13,18 @@ type Props = {
 } & ({ minutes: number; until?: undefined } | { until: Date; minutes?: undefined });
 
 const { minutes, until, label, dish } = Astro.props;
-const lang = localeOf(Astro.params.lang);
-const t = messagesFor(lang).timer;
+const t = messagesFor(Astro.params.lang).timer;
 const seconds = minutes && Math.round(minutes * 60);
-const start = minutes
-  ? fill(t.start, {
-      label,
-      duration: new Intl.NumberFormat(lang, {
-        style: "unit",
-        unit: "minute",
-        unitDisplay: "long",
-      }).format(minutes),
-    })
-  : fill(t.startUntil, { label });
 const messages = {
-  start,
-  running: fill(t.show.running, { label }),
-  paused: fill(t.show.paused, { label }),
+  start: fill(until ? t.startUntil : t.start, { label }),
+  running: fill(until ? t.cancel : t.pause, { label }),
+  paused: fill(t.resume, { label }),
+  left: t.left,
 } satisfies TimerMessages;
 ---
 
 <!-- prettier-ignore -->
-<span data-component="timer" data-seconds={seconds} data-until={until?.getTime()} data-label={label} data-dish={dish === null ? "" : dish} data-messages={JSON.stringify(messages)}><slot /><button type="button" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.3 2.841A1.5 1.5 0 0 0 4 4.11v11.78a1.5 1.5 0 0 0 2.3 1.269l9.344-5.89a1.5 1.5 0 0 0 0-2.538L6.3 2.84Z"></path></svg><span class="clock" aria-hidden="true">{seconds && formatClock(seconds)}</span><span class="name sr-only"></span></button></span>
+<span data-component="timer" data-seconds={seconds} data-until={until?.getTime()} data-label={label} data-dish={dish === null ? "" : dish} data-messages={JSON.stringify(messages)}><span class="text"><slot /></span><button type="button" hidden><TimerIcon name={until ? "alarm" : "play"} class="start" /><TimerIcon name="pause" class="pause" /><span class="time"></span><span class="name sr-only"></span></button></span>
 
 <script>
   import { setupTimers } from "./timer";
@@ -49,7 +39,7 @@ const messages = {
       min-inline-size: 2.75rem;
       /* A large target that does not push the lines of the step apart. */
       margin-block: -0.625rem;
-      margin-inline-end: -0.375rem;
+      margin-inline: -0.25rem;
       padding-inline: 0.375rem;
       border-radius: 0.375rem;
       color: var(--recipe-accent);
@@ -85,23 +75,20 @@ const messages = {
 
       & > svg {
         display: inline-block;
-        inline-size: 1.1em;
-        block-size: 1.1em;
-        margin: 0 0.2em 0 0;
-        fill: currentColor;
-        vertical-align: -0.2em;
+        inline-size: 1.35em;
+        block-size: 1.35em;
+        margin: 0 0.25em 0 0;
+        vertical-align: -0.3em;
       }
 
-      &.--running,
-      &.--paused {
-        & > svg {
-          display: none;
-        }
+      &:not(.--running) > .pause,
+      &.--running > .start {
+        display: none;
+      }
 
-        & > .clock {
-          text-decoration: underline;
-          text-underline-offset: 0.2em;
-        }
+      & > .time {
+        text-decoration: underline dotted;
+        text-underline-offset: 0.25em;
       }
 
       &.--paused {

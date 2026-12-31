@@ -5,6 +5,8 @@ import type {
 import { sql } from "../../../../server/database";
 import type { Visitor } from "../../../../server/visitors";
 import { DISHES } from "../_menu/menu";
+import { momentOf } from "../_menu/evening";
+import { shiftsFor, STARTS, type Minutes } from "../_menu/schedule";
 import { canSee } from "../_menu/secrets";
 
 const MOST_TIMERS = 40;
@@ -14,6 +16,10 @@ export interface DinnerState {
   now: number;
   /** The id of the course that the evening is at. */
   course: string | null;
+  /** What the hosts chose for a course, which also moves the courses after it. */
+  delays: Minutes;
+  /** How many minutes later each course is than planned. */
+  shifts: Minutes;
   timers: TimerData[];
 }
 
@@ -22,14 +28,19 @@ export interface DinnerState {
  *
  * @param visitor who asks: the dish of a timer is left out for a guest who may
  *   not see that dish yet
- * @returns the clock, the course and the timers
+ * @returns the clock, the course, the delays and the timers
  */
 export async function readState(visitor: Visitor): Promise<DinnerState> {
-  const [{ now, course, timers }] = await sql<
-    Omit<DinnerState, "timers"> & { timers: Omit<TimerData, "dishName">[] }
+  const [{ now, course, delays, timers }] = await sql<
+    Pick<DinnerState, "now" | "course" | "delays"> & {
+      timers: Omit<TimerData, "dishName">[];
+    }
   >`
     SELECT (extract(epoch FROM now()) * 1000)::float8 AS now,
       (SELECT course FROM progress) AS course,
+      (
+        SELECT coalesce(json_object_agg(course, minutes), '{}') FROM delays
+      ) AS delays,
       (
         SELECT coalesce(json_agg(json_build_object(
           'id', id,
@@ -45,6 +56,8 @@ export async function readState(visitor: Visitor): Promise<DinnerState> {
   return {
     now,
     course,
+    delays,
+    shifts: shiftsFor(delays),
     timers: timers.map((timer) => {
       const dish = DISHES.find(({ id }) => id === timer.dish);
 
@@ -142,4 +155,36 @@ export async function setCourse(course: string) {
     INSERT INTO progress (course) VALUES (${course})
     ON CONFLICT (only_row) DO UPDATE
     SET course = excluded.course, changed_at = excluded.changed_at`;
+}
+
+/**
+ * Begin a course later or earlier than planned, and with it every course after
+ * it.
+ *
+ * A timer that runs until one of those times has to end at the new time.
+ *
+ * @param course the id of the course
+ * @param minutes how much later, or earlier when it is below zero
+ */
+export async function setDelay(course: string, minutes: number) {
+  await sql`
+    INSERT INTO delays (course, minutes)
+    VALUES (${course}, ${minutes}::integer)
+    ON CONFLICT (course) DO UPDATE SET minutes = excluded.minutes`;
+
+  const delays = await sql<{ course: string; minutes: number }>`
+    SELECT course, minutes FROM delays`;
+  const shifts = shiftsFor(
+    Object.fromEntries(delays.map((delay) => [delay.course, delay.minutes])),
+  );
+
+  await Promise.all(
+    STARTS.map(({ course, time, label, dish = null }) => {
+      const moment = momentOf(time, shifts[course]).toISOString();
+      return sql`
+        UPDATE timers SET ends_at = greatest(${moment}::timestamptz, now())
+        WHERE label = ${label} AND dish IS NOT DISTINCT FROM ${dish}::text
+          AND ends_at > now()`;
+    }),
+  );
 }

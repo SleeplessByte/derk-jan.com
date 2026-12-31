@@ -1,0 +1,49 @@
+---
+import { toParts } from "./freehand-icons";
+
+interface Props {
+  name: keyof typeof FILES;
+  class: string;
+  /** For a button without text. A script sets the title. */
+  titled?: boolean;
+}
+
+const FILES = {
+  play: "Multimedia-Controls-Button-Play--Streamline-Freehand.svg",
+  pause: "Multimedia-Controls-Button-Pause--Streamline-Freehand.svg",
+  alarm: "Alert-Alarm-Clock--Streamline-Freehand.svg",
+  bell: "Alert-Alarm-Bell--Streamline-Freehand.svg",
+};
+
+const { name, titled = false, class: className, ...rest } = Astro.props;
+
+// Astro only types WAI-ARIA 1.2 roles; this one is from the Graphics ARIA module.
+const access: Record<string, string> = titled
+  ? { role: "graphics-symbol" }
+  : { "aria-hidden": "true" };
+---
+
+<svg
+  data-component="timer-icon"
+  class={className}
+  viewBox="0 0 24 24"
+  {...access}
+  {...rest}
+>
+  {titled && <title />}
+  {toParts(FILES[name]).map(({ layer, d, evenOdd }) => (
+    <path class={layer} d={d} fill-rule={evenOdd ? "evenodd" : undefined} />
+  ))}
+</svg>
+
+<style>
+  [data-component="timer-icon"] {
+    & > .line {
+      fill: currentColor;
+    }
+
+    & > .accent {
+      fill: var(--recipe-ring);
+    }
+  }
+</style>

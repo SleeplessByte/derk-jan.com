@@ -18,6 +18,7 @@ const TIMEOUT = 10_000;
 interface DinnerSnapshot extends TimersSnapshot {
   /** The id of the course. Undefined until the first answer. */
   course: string | null | undefined;
+  shifts: DinnerState["shifts"];
   /**
    * When the phone sent the request, by its own clock. Undefined until the first
    * answer.
@@ -30,6 +31,7 @@ type Answer = { data?: DinnerState; error?: ActionError };
 const listeners = new Set<(snapshot: DinnerSnapshot) => void>();
 let snapshot: DinnerSnapshot = {
   course: undefined,
+  shifts: {},
   requestedAt: undefined,
   timers: [],
   status: "connecting",
@@ -98,8 +100,8 @@ function send(action: () => Promise<Answer>) {
 
     if (data) {
       readClock(data.now, sent, Date.now());
-      const { course, timers } = data;
-      publish({ course, timers, requestedAt: sent, status: "live" });
+      const { course, shifts, timers } = data;
+      publish({ course, shifts, timers, requestedAt: sent, status: "live" });
     } else if (!error || error.code === "INTERNAL_SERVER_ERROR") {
       publish({ status: "reconnecting" });
     }
@@ -198,6 +200,9 @@ export const dinner = {
   /** Only the owner may do this. */
   setCourse: (course: string) =>
     send(() => actions.dinner.setCourse({ course })),
+  /** Only the owner may do this. */
+  setDelay: (course: string, minutes: number) =>
+    send(() => actions.dinner.setDelay({ course, minutes })),
 } satisfies TimerStore & Record<string, unknown>;
 
 /** Keep one connection on the pages with a `<Live />`, and none on others. */

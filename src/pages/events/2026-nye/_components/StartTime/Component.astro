@@ -1,18 +1,19 @@
 ---
 import Timer from "../../../../../components/Recipes/Timer/Component.astro";
-import { momentOf } from "../../_menu/evening";
+import { clockTime, momentOf } from "../../_menu/evening";
+import type { Start } from "../../_menu/menu";
+import type { Minutes } from "../../_menu/schedule";
 
 interface Props {
-  /** The time in Amsterdam, for example "18:45". */
-  time: string;
-  label: string;
-  /** The id of the recipe, when the timer has to stay secret with it. */
-  dish?: string;
+  start: Start;
+  shifts: Minutes;
 }
 
-const { time, label, dish = null } = Astro.props;
+const { start, shifts } = Astro.props;
+const { course, time, label, dish = null } = start;
+const moment = momentOf(time, shifts[course]);
 ---
 
-<Timer until={momentOf(time)} label={label} dish={dish}>
-  {time}
+<Timer until={moment} label={label} dish={dish}>
+  {clockTime(moment)}
 </Timer>

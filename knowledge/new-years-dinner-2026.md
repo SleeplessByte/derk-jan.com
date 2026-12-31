@@ -28,6 +28,14 @@ A private page for the people who cook together: `src/pages/events/2026-nye/`, a
 
 - The menu card says what somebody gets, not what they miss. The exception has the `name` and `description` of the own version, and the card shows the difference after a tap on the icon. A `text` in `_menu/menu.ts` that names something the guest does not get needs one in the exception too.
 
+## Delays
+
+- `_menu/menu.ts` has the plan. A host can start the next course later or earlier on the menu, and every course after it moves along. The table `delays` has only what the hosts chose, and [`schedule.ts`](../src/pages/events/2026-nye/_menu/schedule.ts) calculates the times, so a delay can be taken back.
+- Nobody cooks or eats from 23:50 to 00:15. A course that would not be on the table for 15 minutes before the break begins after it, and the later ones move along.
+- A time that a timer runs until is a `Start` with a `course`. That is the course that it moves along with, which can be another one than where it is shown: the oven for the main course goes on during the course before it.
+- Do not put a time in the `label` of a `Start`, or in a text. The label finds the running timer after a delay.
+- A page has the delays of the times that it shows in `data-shifts`, and loads again when those change.
+
 ## Secret courses
 
 - Guests see the dishes of a course after the host marks it. The server leaves them out, so do not import `_menu/menu.ts` in code for the browser: it would put the whole menu in a public file. `_menu/evening.ts` has what may go to the browser.

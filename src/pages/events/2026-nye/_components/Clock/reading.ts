@@ -1,4 +1,10 @@
-import { MIDNIGHT, momentOf, type Slot } from "../../_menu/evening";
+import {
+  BREAK_START,
+  clockTime,
+  MIDNIGHT,
+  momentOf,
+  type Slot,
+} from "../../_menu/evening";
 
 const MINUTE = 60;
 const HOUR = 60 * MINUTE;
@@ -62,17 +68,31 @@ export function countdown(now: number) {
  * @param now the moment, in milliseconds
  * @param current the id of the course where the evening is
  * @param slots all courses
- * @returns the text, which is empty after the last course and after midnight
+ * @returns the text, which is empty after the last course
  */
 export function upNext(now: number, current: string | null, slots: Slot[]) {
+  const pause = BREAK_START.getTime();
+
+  if (now >= pause && now < MIDNIGHT.getTime()) {
+    return "pauze";
+  }
+
   const next =
     current === null
-      ? slots.find(({ serve }) => momentOf(serve).getTime() > now)
+      ? slots.find(({ serve }) => serve > now)
       : slots[slots.findIndex(({ id }) => id === current) + 1];
 
-  if (!next || now >= MIDNIGHT.getTime()) {
+  if (now < pause && (!next || next.serve > pause)) {
+    return `straks: pauze, ${clockTime(pause)}`;
+  }
+
+  if (!next) {
     return "";
   }
 
-  return `straks: ${next.name.toLowerCase()}, ${next.serve}`;
+  const name = next.name.toLowerCase();
+  // A time that has passed only says that the evening runs late.
+  return next.serve > now
+    ? `straks: ${name}, ${clockTime(next.serve)}`
+    : `straks: ${name}`;
 }

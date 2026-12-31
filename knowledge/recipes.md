@@ -27,7 +27,7 @@ Recipes are `src/recipes/<lang>/<id>.mdx`, in English (`en`) and Dutch (`nl`), a
 
 An ingredient without an icon gets a neutral one, so a missing icon never stops the build.
 
-The icons come from Streamline's Freehand Duotone set, which is licensed. Use only this set, and leave the files as downloaded: the build replaces its two colours and stops at any other colour. The accents are thin lines, so give their dark-mode colours a contrast of about 7:1.
+The icons, also those of the timers, come from Streamline's Freehand Duotone set, which is licensed. Use only this set, and leave the files as downloaded: the build replaces its two colours and stops at any other colour. The accents are thin lines, so give their dark-mode colours a contrast of about 7:1.
 
 ## Recipes of an event
 

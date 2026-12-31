@@ -1,6 +1,7 @@
 ---
 import "../theme.css";
 import { messagesFor } from "../i18n";
+import TimerIcon from "../TimerIcon.astro";
 
 interface Props {
   /** Where the recipes are, for the links: the id of a recipe comes after it. */
@@ -9,9 +10,6 @@ interface Props {
 
 const { recipes } = Astro.props;
 const t = messagesFor(Astro.params.lang).timer;
-
-// Astro only types WAI-ARIA 1.2 roles; this one is from the Graphics ARIA module.
-const iconRole: Record<string, string> = { role: "graphics-symbol" };
 ---
 
 <div
@@ -73,14 +71,8 @@ const iconRole: Record<string, string> = { role: "graphics-symbol" };
           <p class="state"></p>
         </div>
         <button type="button" class="pause pressable">
-          <svg class="pausing" viewBox="0 0 20 20" {...iconRole}>
-            <title></title>
-            <path d="M5.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75A.75.75 0 0 0 7.25 3h-1.5ZM12.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75a.75.75 0 0 0-.75-.75h-1.5Z"></path>
-          </svg>
-          <svg class="playing" viewBox="0 0 20 20" {...iconRole}>
-            <title></title>
-            <path d="M6.3 2.841A1.5 1.5 0 0 0 4 4.11v11.78a1.5 1.5 0 0 0 2.3 1.269l9.344-5.89a1.5 1.5 0 0 0 0-2.538L6.3 2.84Z"></path>
-          </svg>
+          <TimerIcon name="pause" class="pausing" titled />
+          <TimerIcon name="play" class="playing" titled />
         </button>
       </div>
       <button
@@ -97,13 +89,7 @@ const iconRole: Record<string, string> = { role: "graphics-symbol" };
   <template>
     <li class="timer">
       <p class="clock">
-        <svg class="bell" viewBox="0 0 20 20" aria-hidden="true">
-          <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
-            d="M10 2a6 6 0 0 0-6 6c0 1.887-.454 3.665-1.257 5.234a.75.75 0 0 0 .515 1.076 32.91 32.91 0 0 0 3.256.508 3.5 3.5 0 0 0 6.972 0 32.903 32.903 0 0 0 3.256-.508.75.75 0 0 0 .515-1.076A11.448 11.448 0 0 1 16 8a6 6 0 0 0-6-6ZM8.05 14.943a33.54 33.54 0 0 0 3.9 0 2 2 0 0 1-3.9 0Z"
-          ></path>
-        </svg>
+        <TimerIcon name="bell" class="bell" />
         <span class="time"></span>
       </p>
       <div class="about">
@@ -113,14 +99,8 @@ const iconRole: Record<string, string> = { role: "graphics-symbol" };
         </p>
       </div>
       <button type="button" class="pause pressable">
-        <svg class="pausing" viewBox="0 0 20 20" {...iconRole}>
-          <title></title>
-          <path d="M5.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75A.75.75 0 0 0 7.25 3h-1.5ZM12.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75a.75.75 0 0 0-.75-.75h-1.5Z"></path>
-        </svg>
-        <svg class="playing" viewBox="0 0 20 20" {...iconRole}>
-          <title></title>
-          <path d="M6.3 2.841A1.5 1.5 0 0 0 4 4.11v11.78a1.5 1.5 0 0 0 2.3 1.269l9.344-5.89a1.5 1.5 0 0 0 0-2.538L6.3 2.84Z"></path>
-        </svg>
+        <TimerIcon name="pause" class="pausing" titled />
+        <TimerIcon name="play" class="playing" titled />
       </button>
       <button type="button" class="command more pressable" aria-expanded="false">
         {t.more}

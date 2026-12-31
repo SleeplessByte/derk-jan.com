@@ -1,0 +1,30 @@
+---
+import { BREAK_START, clockTime } from "../../_menu/evening";
+import Ornament from "../Ornament/Component.astro";
+---
+
+<section data-component="dinner-break" aria-labelledby="break">
+  <h2 id="break">Op naar middernacht</h2>
+  <p>{clockTime(BREAK_START)}, even pauze</p>
+</section>
+<Ornament />
+
+<style>
+  [data-component="dinner-break"] {
+    padding-block: 1.25rem 1rem;
+
+    & > h2 {
+      font-family: var(--dinner-display);
+      font-size: 1.7rem;
+      line-height: 1.2;
+    }
+
+    & > p {
+      margin-block-start: 0.15rem;
+      color: var(--dinner-gold);
+      font-family: var(--dinner-slanted);
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+  }
+</style>

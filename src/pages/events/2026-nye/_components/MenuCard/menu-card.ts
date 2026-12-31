@@ -37,6 +37,23 @@ export function setupMenuCard() {
     });
   }
 
+  const delays = card.querySelector<HTMLElement>("[data-delays]");
+  const toggle = card.querySelector<HTMLElement>("#delay");
+
+  for (const button of delays?.querySelectorAll("button") ?? []) {
+    button.addEventListener("click", () => {
+      const minutes = Number(button.dataset.minutes);
+      // The page loads again with the new times, and then finds this by its id.
+      toggle!.focus();
+      void dinner.setDelay(delays!.dataset.delays!, minutes).then((isDone) => {
+        if (isDone) {
+          delays!.hidden = true;
+          toggle!.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+  }
+
   for (const button of card.querySelectorAll<HTMLButtonElement>(
     "[aria-controls]",
   )) {

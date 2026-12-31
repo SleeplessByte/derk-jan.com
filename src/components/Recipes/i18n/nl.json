@@ -53,12 +53,10 @@
   },
   "timer": {
     "title": "Timers",
-    "start": "Start een timer van {duration}: {label}",
-    "startUntil": "Start een timer tot dat moment: {label}",
-    "show": {
-      "running": "De timer loopt. Toon {label}",
-      "paused": "De timer is gepauzeerd. Toon {label}"
-    },
+    "start": ", start een timer: {label}",
+    "startUntil": ", start een timer tot dat moment: {label}",
+    "cancel": "Stop de timer: {label}",
+    "left": "{until} (nog {time})",
     "expand": "Alle timers ({count})",
     "collapse": "Inklappen",
     "pausedState": "gepauzeerd",

@@ -10,6 +10,7 @@ The colours of these parts are the `--recipe-*` variables in [`theme.css`](../sr
 ## Decisions
 
 - A timer has a unique label per recipe. This stops two cooks from starting the same step twice. Starting it again after its end replaces the finished one.
+- A tap on a time in a step starts the timer, and the next tap pauses it. For a time of the clock ("Begin om 18:45"), the next tap stops it: after a pause, it would end later than that time.
 - `stopTimer` has `onlyFinished`: a phone can still ring for some seconds after another cook added a minute, and its "Stop" must not remove the timer.
 - A hidden page does not ring and sends no requests. When it is shown, it waits for the newest timers before it rings, because somebody may have stopped the alarm.
 - The dinner sends the label of a timer as "Verrassing" to guests who may not see its dish yet. A timer without a dish keeps the label that somebody typed.

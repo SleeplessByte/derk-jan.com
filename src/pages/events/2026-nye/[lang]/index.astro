@@ -12,11 +12,8 @@ export const prerender = false;
 
 const visitor = Astro.locals.visitor!;
 const isHost = visitor.role === "owner";
-const [{ now, course }, { diners, exceptions }, { footer }] = await Promise.all([
-  readState(visitor),
-  readDiners(),
-  readDetails(),
-]);
+const [{ now, course, delays, shifts }, { diners, exceptions }, { footer }] =
+  await Promise.all([readState(visitor), readDiners(), readDetails()]);
 ---
 
 <Page title="Oud & Nieuw">
@@ -28,11 +25,13 @@ const [{ now, course }, { diners, exceptions }, { footer }] = await Promise.all(
         Deel met gasten
       </button>
     )}
-    <Clock now={now} course={course} />
+    <Clock now={now} course={course} shifts={shifts} />
   </header>
-  <main class="menu-page">
+  <main class="menu-page" data-shifts={JSON.stringify(shifts)}>
     <MenuCard
       course={course}
+      delays={delays}
+      shifts={shifts}
       name={visitor.name}
       isHost={isHost}
       diners={diners}

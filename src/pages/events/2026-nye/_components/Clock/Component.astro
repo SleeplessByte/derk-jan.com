@@ -1,16 +1,22 @@
 ---
 import { MIDNIGHT, momentOf, type Slot } from "../../_menu/evening";
+import type { Minutes } from "../../_menu/schedule";
 import { COURSES } from "../../_menu/menu";
 import { countdown, shareOf, upNext } from "./reading";
 
 interface Props {
   now: number;
   course: string | null;
+  shifts: Minutes;
 }
 
-const { now, course } = Astro.props;
+const { now, course, shifts } = Astro.props;
 const { value, text } = countdown(now);
-const slots: Slot[] = COURSES.map(({ id, name, serve }) => ({ id, name, serve }));
+const slots: Slot[] = COURSES.map(({ id, name, serve }) => ({
+  id,
+  name,
+  serve: momentOf(serve, shifts[id]).getTime(),
+}));
 
 const CENTER = { x: 170, y: 176 };
 const RADIUS = 140;
@@ -25,8 +31,10 @@ function pointAt(share: number, radius: number) {
 const line = (share: number, from: number, to: number) =>
   `M${pointAt(share, from)}L${pointAt(share, to)}`;
 
-const times = COURSES.map(({ serve }) => serve);
-const ticks = [...times.map((time) => momentOf(time).getTime()), MIDNIGHT.getTime()];
+const ticks = [
+  ...slots.map(({ serve }) => serve).filter((serve) => serve < MIDNIGHT.getTime()),
+  MIDNIGHT.getTime(),
+];
 const arc = `M${pointAt(0, RADIUS)}A${RADIUS} ${RADIUS} 0 0 1 ${pointAt(1, RADIUS)}`;
 
 const rays = Array.from({ length: 13 }, (_, ray) =>
@@ -82,7 +90,7 @@ const sparks = Array.from({ length: 10 }, (_, spark) => {
     <p class="text">{text}</p>
   </div>
   <p class="scale">
-    <span>{times[0]}</span>
+    <span>{COURSES[0].serve}</span>
     <span class="next">{upNext(now, course, slots)}</span>
     <span>00:00</span>
   </p>

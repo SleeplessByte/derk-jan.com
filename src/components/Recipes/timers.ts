@@ -46,15 +46,6 @@ export interface TimerStore {
   stop(timer: TimerData): Promise<boolean>;
 }
 
-/** The event that opens the timer bar at a timer. */
-export const SHOW_TIMER = "timers:show";
-
-declare global {
-  interface DocumentEventMap {
-    [SHOW_TIMER]: CustomEvent<number>;
-  }
-}
-
 let provide: (store: TimerStore) => void;
 
 /** A promise, because the scripts can run before the page provides its store. */

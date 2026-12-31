@@ -1,8 +1,7 @@
+import { fill } from "../i18n/fill";
 import {
-  formatClock,
   formatTimeLeft,
   isFinished,
-  SHOW_TIMER,
   timerStore,
   watchTimers,
   type TimerData,
@@ -13,6 +12,7 @@ export interface TimerMessages {
   start: string;
   running: string;
   paused: string;
+  left: string;
 }
 
 /** Give the times in the steps a button, on a page with a timer bar. */
@@ -41,8 +41,9 @@ export async function setupTimers() {
 
 function setupTimer(element: HTMLElement, store: TimerStore) {
   const button = element.querySelector("button")!;
-  const clock = button.querySelector(".clock")!;
+  const time = button.querySelector(".time")!;
   const name = button.querySelector(".name")!;
+  const text = element.querySelector<HTMLElement>(".text")!;
   const messages = JSON.parse(element.dataset.messages!) as TimerMessages;
   const label = element.dataset.label!;
   const { seconds, until } = element.dataset;
@@ -50,12 +51,14 @@ function setupTimer(element: HTMLElement, store: TimerStore) {
     element.closest<HTMLElement>("[data-dish]")?.dataset.dish || null;
   let current: TimerData | undefined;
 
-  button.hidden = false;
   button.addEventListener("click", () => {
-    if (current) {
-      document.dispatchEvent(
-        new CustomEvent(SHOW_TIMER, { detail: current.id }),
-      );
+    if (current?.endsAt === null) {
+      void store.resume(current.id);
+    } else if (current && until) {
+      // After a pause it would end too late.
+      void store.stop(current);
+    } else if (current) {
+      void store.pause(current.id);
     } else {
       // The store makes sure that two taps start one timer.
       void store.start({
@@ -75,24 +78,31 @@ function setupTimer(element: HTMLElement, store: TimerStore) {
         timer.label === label && timer.dish === dish && !isFinished(timer, now),
     );
     const isPaused = current?.endsAt === null;
-    let time = seconds ? formatClock(Number(seconds)) : "";
-    let text = messages.start;
+    const hasPassed = until !== undefined && Number(until) <= now;
+    const usual = text.textContent.trim();
+    let shown = usual;
+    let action = messages.start;
 
     if (current) {
-      time = formatTimeLeft(current, now);
-      text = isPaused ? messages.paused : messages.running;
+      const left = formatTimeLeft(current, now);
+      // "Begin om 0:45:00" would read as a time of the clock.
+      shown = until ? fill(messages.left, { until: usual, time: left }) : left;
+      action = isPaused ? messages.paused : messages.running;
     }
 
-    button.hidden = !current && until !== undefined && Number(until) <= now;
+    button.hidden = !current && hasPassed;
+    text.hidden = !button.hidden;
     button.classList.toggle("--running", current !== undefined && !isPaused);
     button.classList.toggle("--paused", isPaused);
+    // A time that changes every second is not a good name for a button.
+    time.ariaHidden = current ? "true" : null;
 
-    if (clock.textContent !== time) {
-      clock.textContent = time;
+    if (time.textContent !== shown) {
+      time.textContent = shown;
     }
 
-    if (name.textContent !== text) {
-      name.textContent = text;
+    if (name.textContent !== action) {
+      name.textContent = action;
     }
   };
 }

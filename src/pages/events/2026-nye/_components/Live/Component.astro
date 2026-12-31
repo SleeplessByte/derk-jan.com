@@ -1,7 +1,9 @@
 <div data-component="live" hidden></div>
 
 <script>
+  import { setupDelays } from "./delays";
   import { setupLive } from "./live";
 
   document.addEventListener("astro:page-load", setupLive);
+  document.addEventListener("astro:page-load", setupDelays);
 </script>
