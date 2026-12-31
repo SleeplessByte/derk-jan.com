@@ -319,8 +319,7 @@ const t = messagesFor(Astro.params.lang).timer;
         }
       }
 
-      /* 20rem is a phone at 125% zoom. */
-      @media (width < 22.5rem) {
+      @media (width < 36rem) {
         grid-template-columns: minmax(0, 1fr) auto auto;
 
         & > .about {
@@ -374,6 +373,25 @@ const t = messagesFor(Astro.params.lang).timer;
 
         &[hidden] {
           display: none;
+        }
+      }
+
+      @media (width < 36rem) {
+        display: grid;
+        grid-template-columns: auto auto 1fr;
+
+        /* The name can then also use the space below the button. */
+        & > .next:not([hidden]) {
+          display: contents;
+
+          & > .about {
+            padding-block-end: 0.5rem;
+          }
+        }
+
+        & > .expand {
+          grid-column: 3;
+          justify-self: end;
         }
       }
     }

@@ -353,8 +353,8 @@
     "garam masala": {
       "name": "garam masala"
     },
-    "oat milk": {
-      "name": "oat milk"
+    "coconut milk": {
+      "name": "coconut milk"
     },
     "chickpeas": {
       "name": "chickpeas"
@@ -448,8 +448,9 @@
     "sushi-grade salmon": {
       "name": "sushi-grade salmon"
     },
-    "plant-based salmon": {
-      "name": "plant-based salmon"
+    "carrot": {
+      "name": "carrot",
+      "plural": "carrots"
     },
     "prosecco": {
       "name": "prosecco"

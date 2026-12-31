@@ -13,9 +13,13 @@ export interface Start {
 }
 
 /** Something to do. The page writes "om" and the time of `start` after the text. */
-interface Task {
+export interface Task {
   text: string;
   start?: Start;
+  /** The same label as in the recipe of the dish, so that both are one timer. */
+  timer?: { dish: string; label: string; minutes: number };
+  /** For work long before the course: it began yesterday, or can be done today. */
+  ahead?: "yesterday" | "today";
 }
 
 export interface Dish {
@@ -45,10 +49,7 @@ export interface Course {
   /** Dishes of a later course that need work during this one. */
   startEarly?: { dish: string; what: string }[];
   /** What to do in which order, when several dishes share the kitchen. */
-  plan?: (Task & {
-    /** The same label as in the recipe of the dish, so that both are one timer. */
-    timer?: { dish: string; label: string; minutes: number };
-  })[];
+  plan?: Task[];
 }
 
 // The recipe and the menu show the same timer.
@@ -71,7 +72,7 @@ export const COURSES: Course[] = [
     serve: "17:00",
     dishes: [
       { id: "hummus", name: "Hummus", contains: ["garlic", "beans"] },
-      { id: "vleesjes", name: "Vleesjes", contains: ["meat"] },
+      { id: "vleesjes", name: "Vleesjes", contains: ["meat", "garlic"] },
       { id: "burrata", name: "Burrata", contains: ["lactose", "animal"] },
       {
         id: "pesto",
@@ -140,6 +141,10 @@ export const COURSES: Course[] = [
         hasRecipe: true,
         tonight: [
           {
+            text: "De wortels zijn al gegaard. Ga verder bij stap 6, en laat ze op tijd ontdooien.",
+            ahead: "yesterday",
+          },
+          {
             text: "Maak bij stap 12 twee grote rondjes voor wie geen tonijntartaar eet, en van de rest kleine rondjes.",
           },
         ],
@@ -166,7 +171,7 @@ export const COURSES: Course[] = [
         contains: ["onion", "garlic", "meat"],
         hasRecipe: true,
         tonight: [
-          { text: "Doe stap 1 tot en met 5 vooraf, vanaf 12:00." },
+          { text: "Doe stap 1 tot en met 5 vooraf.", ahead: "today" },
           {
             text: "Begin met stap 6",
             start: RISOTTO_START,
@@ -181,6 +186,10 @@ export const COURSES: Course[] = [
         hasRecipe: true,
         replaces: "paddenstoelenrisotto",
         tonight: [
+          {
+            text: "Doe stap 1 tot en met 5 vooraf, samen met de risotto.",
+            ahead: "today",
+          },
           {
             text: "Begin met stap 6",
             start: GNOCCHI_START,
@@ -222,6 +231,12 @@ export const COURSES: Course[] = [
         text: "met ’nduja en crème van witte bonen",
         contains: ["fish", "meat", "beans", "onion"],
         hasRecipe: true,
+        tonight: [
+          {
+            text: "Maak de crème alvast: stap 2 tot en met 5.",
+            ahead: "today",
+          },
+        ],
       },
       {
         id: "vegan-coquilles",
@@ -262,7 +277,7 @@ export const COURSES: Course[] = [
         id: "zoete-aardappel-asperges",
         name: "Zoete aardappel en asperges",
         text: "met kikkererwten en pijnboompitten",
-        contains: ["garlic", "beans", "gluten"],
+        contains: ["garlic", "beans"],
         hasRecipe: true,
         tonight: [
           {
@@ -276,6 +291,7 @@ export const COURSES: Course[] = [
           },
           {
             text: "Een deel van de puree is voor het tweede warme tussengerecht. Maak hem liefst ’s middags al, want dan is het fornuis vrij voor de risotto.",
+            ahead: "today",
           },
         ],
       },
@@ -292,6 +308,12 @@ export const COURSES: Course[] = [
         text: "met ponzu en wasabimayonaise",
         contains: [],
         hasRecipe: true,
+        tonight: [
+          {
+            text: "De pompoen staat sinds gisteren in de koelkast. Ga verder bij stap 5.",
+            ahead: "yesterday",
+          },
+        ],
       },
       {
         id: "tonijntataki",
@@ -313,6 +335,12 @@ export const COURSES: Course[] = [
         text: "met wasabi en crispy chili",
         contains: ["animal", "ginger", "garlic", "onion", "gluten"],
         hasRecipe: true,
+        tonight: [
+          {
+            text: "De eieren marineren sinds gisteren. Ga verder bij stap 4.",
+            ahead: "yesterday",
+          },
+        ],
       },
       {
         id: "gemarineerde-zalm",
@@ -320,6 +348,12 @@ export const COURSES: Course[] = [
         text: "met sojasaus, mirin en sesam",
         contains: ["fish", "onion"],
         hasRecipe: true,
+        tonight: [
+          {
+            text: "Stoom de wortel van stap 2 ruim van tevoren, want bij het hoofdgerecht is de airfryer bezet.",
+            ahead: "today",
+          },
+        ],
       },
     ],
     plan: [
@@ -377,6 +411,12 @@ export const COURSES: Course[] = [
         text: "met citroensorbetijs, prosecco en wodka",
         contains: [],
         hasRecipe: true,
+        tonight: [
+          {
+            text: "Doe stap 1 al: zet de prosecco, de wodka en de glazen 3 uur van tevoren koud.",
+            ahead: "today",
+          },
+        ],
       },
     ],
   },
@@ -392,7 +432,7 @@ export const COURSES: Course[] = [
     dishes: [
       {
         id: "nagerecht",
-        name: "Verrassing",
+        name: "Vegan cheesecake",
         text: "veilig voor iedereen",
         contains: [],
       },

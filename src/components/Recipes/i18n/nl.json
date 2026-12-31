@@ -353,8 +353,8 @@
     "garam masala": {
       "name": "garam masala"
     },
-    "oat milk": {
-      "name": "havermelk"
+    "coconut milk": {
+      "name": "kokosmelk"
     },
     "chickpeas": {
       "name": "kikkererwten"
@@ -448,8 +448,9 @@
     "sushi-grade salmon": {
       "name": "sushizalm"
     },
-    "plant-based salmon": {
-      "name": "plantaardige zalm"
+    "carrot": {
+      "name": "wortel",
+      "plural": "wortels"
     },
     "prosecco": {
       "name": "prosecco"

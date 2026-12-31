@@ -1,0 +1,136 @@
+---
+import { EVENT_HOME } from "../../../../../server/event";
+import { clockTime } from "../../_menu/evening";
+import { kitchenFrom } from "../../_menu/kitchen";
+import { DISHES } from "../../_menu/menu";
+import type { Minutes } from "../../_menu/schedule";
+import Task from "../Task/Component.astro";
+import Ahead from "./Ahead.astro";
+
+interface Props {
+  id: string;
+  /** The id of the course where the evening is. */
+  course: string | null;
+  shifts: Minutes;
+  /** The ids of the dishes whose work before the course is finished. */
+  prepared: string[];
+}
+
+const { id, course, shifts, prepared } = Astro.props;
+const { courses, ahead } = kitchenFrom(course, shifts);
+const begun = ahead.filter(({ task }) => task.ahead === "yesterday");
+const possible = ahead.filter(({ task }) => task.ahead === "today");
+const recipeOf = (dish: string) => `${EVENT_HOME}recipes/${dish}`;
+---
+
+{/* Only for the hosts, because it names the dishes of secret courses. */}
+<section
+  data-component="kitchen-now"
+  data-recipes={recipeOf("")}
+  id={id}
+  aria-labelledby={`${id}-title`}
+  hidden
+>
+  <h2 id={`${id}-title`}>Nu in de keuken</h2>
+  <p class="problem" role="status"></p>
+  <div class="part">
+    <h3>Al begonnen</h3>
+    <ul class="timers" role="list"></ul>
+    <Ahead work={begun} prepared={prepared} />
+  </div>
+  {courses.map(({ name, serve, from, dishes, startEarly, plan }) => (
+    <div class="part">
+      <h3>
+        {name} <span>op tafel om {clockTime(serve)}</span>
+      </h3>
+      <ul role="list">
+        {plan.map(({ task, from }) => (
+          <li data-show-from={from}>
+            <Task task={task} shifts={shifts} />
+          </li>
+        ))}
+        {startEarly?.map(({ dish, what }) => (
+          <li data-show-from={from}>
+            Begin alvast met {what}{" "}
+            <a href={recipeOf(dish)}>
+              {DISHES.find(({ id }) => id === dish)!.name.toLowerCase()}
+            </a>
+            .
+          </li>
+        ))}
+        {dishes.map(({ id, name }) => (
+          <li data-show-from={from}>
+            <a href={recipeOf(id)}>{name}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  <div class="part">
+    <h3>Kan nu al</h3>
+    <Ahead work={possible} prepared={prepared} />
+  </div>
+  <template>
+    <li>
+      <span class="left"></span> <span class="label"></span>
+    </li>
+  </template>
+</section>
+
+<script>
+  import { setupKitchenNow } from "./kitchen-now";
+
+  document.addEventListener("astro:page-load", setupKitchenNow);
+</script>
+
+<style>
+  [data-component="kitchen-now"] {
+    max-inline-size: 36rem;
+    margin: 0 auto 1.25rem;
+    padding: 0.9rem 1.1rem 1rem;
+    border: 1px solid var(--dinner-rule);
+    border-radius: 0.6rem;
+    background: var(--dinner-card);
+    text-align: start;
+
+    & > h2 {
+      font-family: var(--dinner-display);
+      font-size: 1.6rem;
+      line-height: 1.2;
+    }
+
+    & > .part {
+      margin-block-start: 0.8rem;
+      padding-block-start: 0.7rem;
+      border-block-start: 1px solid var(--dinner-line);
+
+      & > h3 {
+        font-weight: 600;
+
+        & > span {
+          color: var(--dinner-soft);
+          font-size: 0.95rem;
+          font-weight: 400;
+        }
+      }
+
+      & > ul > li {
+        padding-block: 0.3rem;
+        line-height: 1.5;
+      }
+    }
+
+    & > .problem {
+      color: var(--dinner-no);
+      font-weight: 600;
+    }
+
+    & .left {
+      display: inline-block;
+      min-inline-size: 3.25rem;
+      margin-inline-end: 0.35rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+</style>

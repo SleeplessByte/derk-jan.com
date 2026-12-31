@@ -36,6 +36,13 @@ A private page for the people who cook together: `src/pages/events/2026-nye/`, a
 - Do not put a time in the `label` of a `Start`, or in a text. The label finds the running timer after a delay.
 - A page has the delays of the times that it shows in `data-shifts`, and loads again when those change.
 
+## Kitchen list
+
+- The button with the chef's hat opens a list for the hosts only, because it names the dishes of secret courses. It is a panel in the page, not a dialog: a dialog would cover the timer bar, and then nobody could stop an alarm.
+- The list follows the plan, the delays and the marked course. Only the timers show what really started.
+- `ahead` of a task in `_menu/menu.ts` puts it in the list hours before the course: `"yesterday"` under what began already, and `"today"` under what can be done now. It has a checkbox, which both hosts share through the table `prepared`, and it stays in the list until its course begins. The table has one row per dish, so a dish can have only one such task.
+- `readState` leaves `prepared` empty for guests, because it has the ids of dishes of secret courses.
+
 ## Secret courses
 
 - Guests see the dishes of a course after the host marks it. The server leaves them out, so do not import `_menu/menu.ts` in code for the browser: it would put the whole menu in a public file. `_menu/evening.ts` has what may go to the browser.

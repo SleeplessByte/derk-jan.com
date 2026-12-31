@@ -1,6 +1,8 @@
 ---
 import { readState } from "../_server/state";
 import Clock from "../_components/Clock/Component.astro";
+import Icon from "../_components/Icon/Component.astro";
+import KitchenNow from "../_components/KitchenNow/Component.astro";
 import MenuCard from "../_components/MenuCard/Component.astro";
 import MotionToggle from "../_components/MotionToggle/Component.astro";
 import NotYou from "../_components/NotYou/Component.astro";
@@ -12,7 +14,7 @@ export const prerender = false;
 
 const visitor = Astro.locals.visitor!;
 const isHost = visitor.role === "owner";
-const [{ now, course, delays, shifts }, { diners, exceptions }, { footer }] =
+const [{ now, course, delays, shifts, prepared }, { diners, exceptions }, { footer }] =
   await Promise.all([readState(visitor), readDiners(), readDetails()]);
 ---
 
@@ -21,9 +23,28 @@ const [{ now, course, delays, shifts }, { diners, exceptions }, { footer }] =
     <h1>Oud &amp; Nieuw</h1>
     <p class="date">31 december 2026</p>
     {isHost && (
-      <button type="button" class="button --primary share pressable" data-open-share>
-        Deel met gasten
-      </button>
+      <>
+        <div class="host">
+          <button type="button" class="button --primary pressable" data-open-share>
+            Deel met gasten
+          </button>
+          <button
+            type="button"
+            class="button cook pressable"
+            id="open-kitchen"
+            aria-expanded="false"
+            aria-controls="kitchen-now"
+          >
+            <Icon name="hat" title="Nu in de keuken" />
+          </button>
+        </div>
+        <KitchenNow
+          id="kitchen-now"
+          course={course}
+          shifts={shifts}
+          prepared={prepared}
+        />
+      </>
     )}
     <Clock now={now} course={course} shifts={shifts} />
   </header>
@@ -62,8 +83,26 @@ const [{ now, course, delays, shifts }, { diners, exceptions }, { footer }] =
       font-style: italic;
     }
 
-    & > .share {
+    & > .host {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
       margin-block-end: 1rem;
+
+      & > .cook {
+        display: grid;
+        place-items: center;
+        padding-inline: 0.75rem;
+
+        &[aria-expanded="true"] {
+          border-color: var(--dinner-button);
+          background: var(--dinner-button);
+
+          & > :global(svg) {
+            color: var(--dinner-on-button);
+          }
+        }
+      }
     }
   }
 

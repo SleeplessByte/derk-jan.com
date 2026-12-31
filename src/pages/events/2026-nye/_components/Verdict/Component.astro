@@ -48,8 +48,8 @@ const rows: Row[] = [
   })),
   ...verdict.own.map(({ diners, note }) => ({
     icon: "own" as const,
-    who: list.format(diners),
-    what: `${isOne(diners) ? "krijgt" : "krijgen"} een eigen versie. ${note}`,
+    who: `${list.format(diners)}:`,
+    what: note,
   })),
   ...verdict.asked.map(({ diners, note }) => ({
     icon: "asked" as const,

@@ -1,5 +1,4 @@
 ---
-import Timer from "../../../../../components/Recipes/Timer/Component.astro";
 import { EVENT_HOME } from "../../../../../server/event";
 import type { EventDetails } from "../../_menu/content";
 import type { Diner, Exception } from "../../_menu/diets";
@@ -14,6 +13,7 @@ import Break from "./Break.astro";
 import Icon from "../Icon/Component.astro";
 import Ornament from "../Ornament/Component.astro";
 import StartTime from "../StartTime/Component.astro";
+import Task from "../Task/Component.astro";
 
 interface Props {
   /** The id of the course where the evening is. */
@@ -225,21 +225,9 @@ const afterBreak = courses.find(({ serve }) => serve > BREAK_START);
                     <>
                       <h3>Volgorde in de keuken</h3>
                       <ol>
-                        {one.plan.map(({ text, start, timer }) => (
+                        {one.plan.map((task) => (
                           <li>
-                            {text}
-                            {start && (
-                              <>
-                                {" "}
-                                om <StartTime start={start} shifts={shifts} />
-                              </>
-                            )}
-                            {timer && (
-                              <>
-                                {" "}
-                                <Timer {...timer}>{timer.minutes} minuten</Timer>
-                              </>
-                            )}
+                            <Task task={task} shifts={shifts} />
                           </li>
                         ))}
                       </ol>

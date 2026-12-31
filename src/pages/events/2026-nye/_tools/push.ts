@@ -420,6 +420,7 @@ async function clear(client: pg.Client) {
     "timers",
     "progress",
     "delays",
+    "prepared",
     "exceptions",
     "shares",
   ]) {

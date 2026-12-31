@@ -78,7 +78,7 @@ export function setupMenuCard() {
     }
 
     // The next answer comes soon, and loading now would remove the text.
-    if (document.activeElement?.matches("input")) {
+    if (document.activeElement?.matches("input:not([type=checkbox])")) {
       return;
     }
 

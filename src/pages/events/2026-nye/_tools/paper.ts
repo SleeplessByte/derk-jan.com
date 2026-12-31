@@ -73,7 +73,7 @@ function dishRow(dish: Dish, diners: Diner[], exceptions: Exception[]) {
     ),
     ...own.map(
       ({ diners, note }) =>
-        `<li><strong>Eigen versie voor ${join(diners)}:</strong> ${escape(note)}</li>`,
+        `<li><strong>Voor ${join(diners)}:</strong> ${escape(note)}</li>`,
     ),
   ];
   const contains = dish.contains.map((content) => CONTENT_NAMES[content]);

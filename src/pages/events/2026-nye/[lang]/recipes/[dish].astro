@@ -12,7 +12,7 @@ import Sources from "../../../../../components/Recipes/Sources.astro";
 import Timer from "../../../../../components/Recipes/Timer/Component.astro";
 import { EVENT_HOME } from "../../../../../server/event";
 import Page from "../../_components/Page/Component.astro";
-import StartTime from "../../_components/StartTime/Component.astro";
+import Task from "../../_components/Task/Component.astro";
 import Verdict from "../../_components/Verdict/Component.astro";
 import { notesFor, readDiners } from "../../_menu/content";
 import { judge } from "../../_menu/diets";
@@ -98,15 +98,9 @@ const shownShifts = Object.fromEntries(shown.map((id) => [id, shifts[id]]));
             {dish.tonight && (
               <div class="tonight">
                 <h3>Vanavond</h3>
-                {dish.tonight.map(({ text, start }) => (
+                {dish.tonight.map((task) => (
                   <p>
-                    {text}
-                    {start && (
-                      <>
-                        {" "}
-                        om <StartTime start={start} shifts={shifts} />
-                      </>
-                    )}
+                    <Task task={task} shifts={shifts} />
                   </p>
                 ))}
               </div>

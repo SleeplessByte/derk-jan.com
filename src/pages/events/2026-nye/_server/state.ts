@@ -20,6 +20,11 @@ export interface DinnerState {
   delays: Minutes;
   /** How many minutes later each course is than planned. */
   shifts: Minutes;
+  /**
+   * The dishes whose work before the course is finished. Empty for a guest,
+   * because it has dishes of secret courses.
+   */
+  prepared: string[];
   timers: TimerData[];
 }
 
@@ -31,8 +36,8 @@ export interface DinnerState {
  * @returns the clock, the course, the delays and the timers
  */
 export async function readState(visitor: Visitor): Promise<DinnerState> {
-  const [{ now, course, delays, timers }] = await sql<
-    Pick<DinnerState, "now" | "course" | "delays"> & {
+  const [{ now, course, delays, prepared, timers }] = await sql<
+    Pick<DinnerState, "now" | "course" | "delays" | "prepared"> & {
       timers: Omit<TimerData, "dishName">[];
     }
   >`
@@ -41,6 +46,7 @@ export async function readState(visitor: Visitor): Promise<DinnerState> {
       (
         SELECT coalesce(json_object_agg(course, minutes), '{}') FROM delays
       ) AS delays,
+      (SELECT coalesce(json_agg(dish), '[]') FROM prepared) AS prepared,
       (
         SELECT coalesce(json_agg(json_build_object(
           'id', id,
@@ -58,6 +64,7 @@ export async function readState(visitor: Visitor): Promise<DinnerState> {
     course,
     delays,
     shifts: shiftsFor(delays),
+    prepared: visitor.role === "owner" ? prepared : [],
     timers: timers.map((timer) => {
       const dish = DISHES.find(({ id }) => id === timer.dish);
 
@@ -155,6 +162,20 @@ export async function setCourse(course: string) {
     INSERT INTO progress (course) VALUES (${course})
     ON CONFLICT (only_row) DO UPDATE
     SET course = excluded.course, changed_at = excluded.changed_at`;
+}
+
+/**
+ * Save whether the work before the course is finished for a dish.
+ *
+ * @param dish the id of the dish
+ * @param isDone whether it is finished
+ */
+export async function setPrepared(dish: string, isDone: boolean) {
+  if (isDone) {
+    await sql`INSERT INTO prepared (dish) VALUES (${dish}) ON CONFLICT DO NOTHING`;
+  } else {
+    await sql`DELETE FROM prepared WHERE dish = ${dish}`;
+  }
 }
 
 /**

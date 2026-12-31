@@ -1,0 +1,28 @@
+---
+import Timer from "../../../../../components/Recipes/Timer/Component.astro";
+import type { Task } from "../../_menu/menu";
+import type { Minutes } from "../../_menu/schedule";
+import StartTime from "../StartTime/Component.astro";
+
+interface Props {
+  task: Task;
+  shifts: Minutes;
+}
+
+const { task, shifts } = Astro.props;
+const { text, start, timer } = task;
+---
+
+{text}
+{start && (
+  <>
+    {" "}
+    om <StartTime start={start} shifts={shifts} />
+  </>
+)}
+{timer && (
+  <>
+    {" "}
+    <Timer {...timer}>{timer.minutes} minuten</Timer>
+  </>
+)}
