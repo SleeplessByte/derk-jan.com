@@ -2,9 +2,9 @@
   command = "pnpm build"
   publish = "dist"
 
-# This address is also the public contact address on the Gay Café page.
+# Both are the public contact address on the Gay Café page.
 [build.environment]
-  SECRETS_SCAN_OMIT_KEYS = "MAIL_FROM"
+  SECRETS_SCAN_OMIT_KEYS = "MAIL_FROM,OWNER_EMAIL"
 
 [dev]
   command = "pnpm dev"
