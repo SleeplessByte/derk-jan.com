@@ -1,34 +1,13 @@
-import sugarCubes from "./icons/Alternative-Food-Sugar-Amount--Streamline-Freehand.svg?raw";
-import bottle from "./icons/Oil-Bottle-1--Streamline-Freehand.svg?raw";
-import shoyu from "./icons/Sauce-Shoyu-Japanese--Streamline-Freehand.svg?raw";
-import spiceBowl from "./icons/Seasoning-Food-Bowl--Streamline-Freehand.svg?raw";
-import pepperMill from "./icons/Seasoning-Pepper--Streamline-Freehand.svg?raw";
-import saltShaker from "./icons/Seasoning-Salt--Streamline-Freehand.svg?raw";
-import cucumber from "./icons/Vegetable-Cucumber-Slice-1--Streamline-Freehand.svg?raw";
-import beanPod from "./icons/Vegetables-Bean--Streamline-Freehand.svg?raw";
-import bellPepper from "./icons/Vegetables-Bellpepper--Streamline-Freehand.svg?raw";
-import oliveOilBottle from "./icons/Vegetables-Olive-Oil-Bottle--Streamline-Freehand.svg?raw";
-import onion from "./icons/Vegetables-Onion-1--Streamline-Freehand.svg?raw";
-import waterGlass from "./icons/Water-Glass-Half-Full--Streamline-Freehand.svg?raw";
 import type { IngredientId } from "./i18n";
+import icons from "./icons/icons.json";
 
-const sources = {
-  tempeh: beanPod,
-  "olive oil": oliveOilBottle,
-  "white wine vinegar": bottle,
-  "teriyaki sauce": shoyu,
-  water: waterGlass,
-  sugar: sugarCubes,
-  salt: saltShaker,
-  pepper: pepperMill,
-  cucumber,
-  "red onion": onion,
-  "red pepper": bellPepper,
-  cloves: spiceBowl,
-} satisfies Record<IngredientId, string>;
-
-const LINE = "#020202";
-const ACCENT = "#0c6fff";
+interface Source {
+  file: string;
+  /** The colour of the accent lines in light mode. */
+  light: string;
+  /** The colour of the accent lines in dark mode. */
+  dark: string;
+}
 
 interface Part {
   layer: "line" | "accent";
@@ -36,7 +15,31 @@ interface Part {
   evenOdd: boolean;
 }
 
-function toParts(name: string, svg: string): Part[] {
+const LINE = "#020202";
+const ACCENT = "#0c6fff";
+
+const sources: Partial<Record<IngredientId, Source>> = icons;
+
+// A missing icon must never stop the build, so there is a default.
+const fallback: Source = {
+  file: "Seasoning-Food-Bowl--Streamline-Freehand.svg",
+  light: "oklch(50% 0.05 250)",
+  dark: "oklch(80% 0.05 250)",
+};
+
+const files = import.meta.glob<string>("./icons/*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+function toParts(file: string): Part[] {
+  const svg = files[`./icons/${file}`];
+
+  if (!svg) {
+    throw new Error(`icons.json names ${file}, which is not in that folder.`);
+  }
+
   return Array.from(svg.matchAll(/<path\b([^>]*)>/g), ([, attributes]) => {
     const read = (attribute: string) =>
       attributes.match(new RegExp(`\\b${attribute}="([^"]*)"`))?.[1];
@@ -45,7 +48,7 @@ function toParts(name: string, svg: string): Part[] {
 
     if (d === undefined || (fill !== LINE && fill !== ACCENT)) {
       throw new Error(
-        `The icon of "${name}" has a path that is not ${LINE} or ${ACCENT}. Use an icon from Streamline Freehand Duotone.`,
+        `${file} has a path that is not ${LINE} or ${ACCENT}. Use an icon from Streamline Freehand Duotone.`,
       );
     }
 
@@ -57,6 +60,13 @@ function toParts(name: string, svg: string): Part[] {
   });
 }
 
-export const ingredientIcons = Object.fromEntries(
-  Object.entries(sources).map(([name, svg]) => [name, toParts(name, svg)]),
-) as Record<IngredientId, Part[]>;
+/**
+ * Get the icon of an ingredient.
+ *
+ * @param id the ingredient
+ * @returns the paths, and the colour of the accents for both colour schemes
+ */
+export function iconOf(id: IngredientId) {
+  const { file, light, dark } = sources[id] ?? fallback;
+  return { parts: toParts(file), accent: `light-dark(${light}, ${dark})` };
+}

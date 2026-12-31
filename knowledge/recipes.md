@@ -7,21 +7,35 @@ Recipes are `src/recipes/<lang>/<id>.mdx`, in English (`en`) and Dutch (`nl`), a
 - Write every recipe in every language, with the same file name. The amounts and the details (`difficulty`, `minutes`, `servings`, `diet`, `published`) must be the same in each. The build stops at a difference.
 - `description` is also the text of the link preview. `servings` is the number of people that the amounts are for. `published: false` makes a draft, which is only built in development.
 - Write the steps as one numbered list.
-- `<Ingredient>` marks the first use of an ingredient and puts it in the ingredients list. For a later mention, use `<IngredientReference>` with the same name. A recipe needs no imports.
+- `<Ingredient>` marks the first use of an ingredient and puts it in the ingredients list. For a later mention, use `<IngredientReference>` with the same name, or its plural. For another word, name the ingredient: `<IngredientReference to="winterwortel">wortel</IngredientReference>`. A recipe needs no imports.
+- Write an ingredient that must _not_ go in as plain text ("nog geen sjalot", "zonder sjalot"). A reference would highlight that step as one that uses it, and could show a note there.
 - The text of an `<Ingredient>` is its name in the recipe's language, exactly as in [`i18n/<lang>.json`](../src/components/Recipes/i18n/en.json).
 - The amount is one of these, as a number or arithmetic with `+ - * /`:
   - `count={0.5}`
   - `weight={200} unit="g"`
   - `volume={4 * 15} unit="ml"`
 - `simple:amount={4} simple:unit="tablespoon"` adds a kitchen measure. The steps then show only the measure, and the list shows both: `4 tablespoons (60 ml) olive oil`. The unit is a key of `units` in the messages, the same in every language.
+- An amount in plain text does not change with the number of people. Write a part ("de helft van"), or say for how many people it is ("40 g bij 14 personen").
+- `<Timer minutes={20} label="Bloemkool in de oven">20 minuten</Timer>` offers a timer in a step. The timers of all recipes can stand in one list, so the `label` must be clear without the recipe.
+- `sources` in the frontmatter is a list of `name` and `url`, for a recipe that is based on others. It must be the same in every language.
 
 ## Adding an ingredient
 
 1. Add it to `ingredients` in every language, with the English name as the key. An ingredient with a `count` needs a `plural`.
-2. Add an icon to [`icons/`](../src/components/Recipes/icons/) and [`ingredient-icons.ts`](../src/components/Recipes/ingredient-icons.ts).
-3. Add a colour to [`IngredientIcon.astro`](../src/components/Recipes/IngredientIcon.astro).
+2. Optional: add an icon to [`icons/`](../src/components/Recipes/icons/), and its file and colours to [`icons.json`](../src/components/Recipes/icons/icons.json). Look in the owner's Streamline archive first: an icon that is there does not have to be downloaded again.
+
+An ingredient without an icon gets a neutral one, so a missing icon never stops the build.
 
 The icons come from Streamline's Freehand Duotone set, which is licensed. Use only this set, and leave the files as downloaded: the build replaces its two colours and stops at any other colour. The accents are thin lines, so give their dark-mode colours a contrast of about 7:1.
+
+## Recipes of an event
+
+The New Year's dinner has its own recipes in `src/pages/events/2026-nye/_recipes/<lang>/`, in the collection `dinnerRecipes`. They have the same format, but are only in Dutch, and [`recipes.ts`](../src/components/Recipes/recipes.ts) does not read them.
+
+- Keep the underscore in `_recipes`. Without it, Astro makes a public page of every `.mdx` file in `src/pages`.
+- The files are public on GitHub, so they name no guests and no allergies of a person. They say "een aparte portie zonder knoflook".
+- Take out a separate portion in a step _before_ the step that adds the ingredient.
+- The page can set `Astro.locals.ingredientNotes` before it renders the recipe. The first mention of an ingredient in each step then shows its notes, for example "(niet voor Noor)". They are outside the button, because the script for the number of people replaces the text in the button.
 
 ## Decisions
 

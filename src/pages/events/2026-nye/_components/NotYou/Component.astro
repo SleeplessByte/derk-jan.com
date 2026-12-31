@@ -1,0 +1,26 @@
+---
+import { EVENT_HOME } from "../../../../../server/event";
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+---
+
+<form
+  method="post"
+  action={`${EVENT_HOME}logout`}
+  data-component="dinner-not-you"
+  data-astro-reload
+>
+  <button type="submit" class="quiet-button pressable">
+    Ben je niet {name}? Log uit
+  </button>
+</form>
+
+<style>
+  [data-component="dinner-not-you"] {
+    text-align: center;
+  }
+</style>

@@ -16,7 +16,9 @@
     "share": "Recept delen",
     "card": "Recept · derk-jan.com",
     "imageAlt": "{title}: {diet}, {minutes}, voor {people}.",
-    "thumbnailAlt": "Een kookpan waar groenten in springen."
+    "thumbnailAlt": "Een kookpan waar groenten in springen.",
+    "source": "Bron:",
+    "sources": "Bronnen:"
   },
   "summary": "{diet} · {minutes} · voor {people}",
   "minutes": "{count} minuten",
@@ -49,21 +51,417 @@
       "other": "{name}: stappen {steps}"
     }
   },
+  "timer": {
+    "title": "Timers",
+    "start": "Start een timer van {duration}: {label}",
+    "startUntil": "Start een timer tot dat moment: {label}",
+    "show": {
+      "running": "De timer loopt. Toon {label}",
+      "paused": "De timer is gepauzeerd. Toon {label}"
+    },
+    "expand": "Alle timers ({count})",
+    "collapse": "Inklappen",
+    "add": "Nieuwe timer",
+    "pausedState": "gepauzeerd",
+    "finishedState": "Klaar",
+    "since": "{time} geleden",
+    "pause": "Pauzeer {label}",
+    "resume": "Ga verder met {label}",
+    "more": "Meer",
+    "restart": "Opnieuw",
+    "extend": "+1 minuut",
+    "stop": "Stop",
+    "confirm": "Zeker weten?",
+    "form": {
+      "legend": "Nieuwe timer",
+      "label": "Waarvoor?",
+      "minutes": "Minuten",
+      "start": "Start",
+      "exists": "Er is al een timer met de naam “{label}”."
+    },
+    "sound": "Tik om geluid aan te zetten",
+    "connection": {
+      "reconnecting": "Geen verbinding. De timers lopen door op dit apparaat.",
+      "paused": "Tik om de timers bij te werken."
+    },
+    "failed": "Dat is niet gelukt. Probeer het nog een keer.",
+    "announce": {
+      "started": "Timer gestart: {label}, nog {duration}",
+      "changed": "{label}: nog {duration}",
+      "paused": "{label}: gepauzeerd, nog {duration}",
+      "stopped": "Timer gestopt: {label}",
+      "finished": "De timer is afgelopen: {label}",
+      "confirm": "Tik nog een keer om {label} te stoppen."
+    }
+  },
+  "cooking": {
+    "label": "Kookmodus",
+    "asleep": "Het scherm kan vanzelf uitgaan.",
+    "progress": "Stap {step} van {count}",
+    "finished": "Je hebt alle stappen gehad",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "last": "Klaar",
+    "done": "Klaar"
+  },
   "units": {
-    "tablespoon": { "name": "eetlepel", "plural": "eetlepels" }
+    "tablespoon": {
+      "name": "eetlepel",
+      "plural": "eetlepels"
+    },
+    "teaspoon": {
+      "name": "theelepel",
+      "plural": "theelepels"
+    },
+    "pinch": {
+      "name": "snufje",
+      "plural": "snufjes"
+    },
+    "sprig": {
+      "name": "takje",
+      "plural": "takjes"
+    }
   },
   "ingredients": {
-    "tempeh": { "name": "tempé" },
-    "olive oil": { "name": "olijfolie" },
-    "white wine vinegar": { "name": "witte wijnazijn" },
-    "teriyaki sauce": { "name": "teriyakisaus" },
-    "water": { "name": "water" },
-    "sugar": { "name": "suiker" },
-    "salt": { "name": "zout" },
-    "pepper": { "name": "peper" },
-    "cucumber": { "name": "komkommer", "plural": "komkommers" },
-    "red onion": { "name": "rode ui", "plural": "rode uien" },
-    "red pepper": { "name": "rode paprika", "plural": "rode paprika's" },
-    "cloves": { "name": "kruidnagels" }
+    "tempeh": {
+      "name": "tempé"
+    },
+    "olive oil": {
+      "name": "olijfolie"
+    },
+    "white wine vinegar": {
+      "name": "witte wijnazijn"
+    },
+    "teriyaki sauce": {
+      "name": "teriyakisaus"
+    },
+    "water": {
+      "name": "water"
+    },
+    "sugar": {
+      "name": "suiker"
+    },
+    "salt": {
+      "name": "zout"
+    },
+    "pepper": {
+      "name": "peper"
+    },
+    "cucumber": {
+      "name": "komkommer",
+      "plural": "komkommers"
+    },
+    "red onion": {
+      "name": "rode ui",
+      "plural": "rode uien"
+    },
+    "red pepper": {
+      "name": "rode paprika",
+      "plural": "rode paprika's"
+    },
+    "cloves": {
+      "name": "kruidnagels"
+    },
+    "puff pastry slice": {
+      "name": "plakje bladerdeeg",
+      "plural": "plakjes bladerdeeg"
+    },
+    "soft goat cheese": {
+      "name": "zachte geitenkaas"
+    },
+    "chives": {
+      "name": "bieslook"
+    },
+    "egg": {
+      "name": "ei",
+      "plural": "eieren"
+    },
+    "honey": {
+      "name": "honing"
+    },
+    "crispy chilli oil": {
+      "name": "crispy chili-olie"
+    },
+    "unsalted butter": {
+      "name": "ongezouten roomboter"
+    },
+    "salted butter": {
+      "name": "gezouten roomboter"
+    },
+    "garlic bulb": {
+      "name": "knoflookbol",
+      "plural": "knoflookbollen"
+    },
+    "chilli flakes": {
+      "name": "chilivlokken"
+    },
+    "sea salt": {
+      "name": "zeezout"
+    },
+    "milk": {
+      "name": "melk"
+    },
+    "baguette": {
+      "name": "stokbrood",
+      "plural": "stokbroden"
+    },
+    "spelt bread": {
+      "name": "speltbrood"
+    },
+    "gluten-free crackers": {
+      "name": "glutenvrije crackers"
+    },
+    "crackers": {
+      "name": "crackers"
+    },
+    "winter carrot": {
+      "name": "winterwortel",
+      "plural": "winterwortels"
+    },
+    "smoked salt": {
+      "name": "gerookt zout"
+    },
+    "shallot": {
+      "name": "sjalot",
+      "plural": "sjalotten"
+    },
+    "gherkin": {
+      "name": "augurk",
+      "plural": "augurken"
+    },
+    "capers": {
+      "name": "kappertjes"
+    },
+    "parsley": {
+      "name": "peterselie"
+    },
+    "wasabi mayonnaise": {
+      "name": "wasabimayonaise"
+    },
+    "gluten-free soy sauce": {
+      "name": "glutenvrije sojasaus"
+    },
+    "tuna": {
+      "name": "tonijn"
+    },
+    "ginger": {
+      "name": "gember"
+    },
+    "garlic clove": {
+      "name": "knoflookteen",
+      "plural": "knoflooktenen"
+    },
+    "lime": {
+      "name": "limoen",
+      "plural": "limoenen"
+    },
+    "sweet chilli sauce": {
+      "name": "sweet chilisaus"
+    },
+    "spring onion": {
+      "name": "lente-ui",
+      "plural": "lente-uien"
+    },
+    "sesame oil": {
+      "name": "sesamolie"
+    },
+    "black sesame seeds": {
+      "name": "zwart sesamzaad"
+    },
+    "white sesame seeds": {
+      "name": "wit sesamzaad"
+    },
+    "avocado": {
+      "name": "avocado",
+      "plural": "avocado's"
+    },
+    "risotto rice": {
+      "name": "risottorijst"
+    },
+    "mixed mushrooms": {
+      "name": "paddenstoelenmix"
+    },
+    "thyme": {
+      "name": "tijm"
+    },
+    "lemon": {
+      "name": "citroen",
+      "plural": "citroenen"
+    },
+    "vegetable stock cube": {
+      "name": "groentebouillonblokje",
+      "plural": "groentebouillonblokjes"
+    },
+    "dry white wine": {
+      "name": "droge witte wijn"
+    },
+    "vegan parmesan": {
+      "name": "vegan Parmezaanse kaas"
+    },
+    "spicy sprouts": {
+      "name": "pittige kiemgroenten"
+    },
+    "soy cream": {
+      "name": "sojaroom"
+    },
+    "vegan butter": {
+      "name": "vegan boter"
+    },
+    "truffle oil": {
+      "name": "truffelolie"
+    },
+    "pancetta": {
+      "name": "pancetta"
+    },
+    "gluten-free gnocchi": {
+      "name": "glutenvrije gnocchi"
+    },
+    "sun-dried tomatoes": {
+      "name": "zongedroogde tomaten"
+    },
+    "scallop": {
+      "name": "coquille",
+      "plural": "coquilles"
+    },
+    "vegan scallops": {
+      "name": "vegan coquilles"
+    },
+    "white beans": {
+      "name": "witte bonen"
+    },
+    "nduja": {
+      "name": "’nduja"
+    },
+    "chicken stock": {
+      "name": "kippenbouillon"
+    },
+    "sherry vinegar": {
+      "name": "sherryazijn"
+    },
+    "neutral oil": {
+      "name": "neutrale olie"
+    },
+    "sweet potato mash": {
+      "name": "zoete-aardappelpuree"
+    },
+    "sweet potato": {
+      "name": "zoete aardappel"
+    },
+    "nutritional yeast": {
+      "name": "edelgist"
+    },
+    "smoked paprika": {
+      "name": "gerookt paprikapoeder"
+    },
+    "garam masala": {
+      "name": "garam masala"
+    },
+    "oat milk": {
+      "name": "havermelk"
+    },
+    "chickpeas": {
+      "name": "kikkererwten"
+    },
+    "cumin": {
+      "name": "komijn"
+    },
+    "green asparagus spear": {
+      "name": "groene asperge",
+      "plural": "groene asperges"
+    },
+    "pine nuts": {
+      "name": "pijnboompitten"
+    },
+    "cauliflower": {
+      "name": "bloemkool",
+      "plural": "bloemkolen"
+    },
+    "curry powder": {
+      "name": "kerriepoeder"
+    },
+    "turmeric": {
+      "name": "kurkuma"
+    },
+    "cayenne pepper": {
+      "name": "cayennepeper"
+    },
+    "tahini": {
+      "name": "tahin"
+    },
+    "plant-based yoghurt": {
+      "name": "plantaardige yoghurt"
+    },
+    "maple syrup": {
+      "name": "ahornsiroop"
+    },
+    "sriracha": {
+      "name": "sriracha"
+    },
+    "butternut squash": {
+      "name": "flespompoen",
+      "plural": "flespompoenen"
+    },
+    "mirin": {
+      "name": "mirin"
+    },
+    "sushi vinegar": {
+      "name": "sushiazijn"
+    },
+    "orange": {
+      "name": "sinaasappel",
+      "plural": "sinaasappels"
+    },
+    "pumpkin seeds": {
+      "name": "pompoenpitten"
+    },
+    "steak": {
+      "name": "biefstuk"
+    },
+    "dark brown sugar": {
+      "name": "donkere basterdsuiker"
+    },
+    "cornflour": {
+      "name": "maïzena"
+    },
+    "truffle tapenade": {
+      "name": "truffeltapenade"
+    },
+    "dark gluten-free soy sauce": {
+      "name": "donkere glutenvrije sojasaus"
+    },
+    "light gluten-free soy sauce": {
+      "name": "lichte glutenvrije sojasaus"
+    },
+    "rice vinegar": {
+      "name": "rijstwijnazijn"
+    },
+    "gluten-free ketjap manis": {
+      "name": "glutenvrije ketjap manis"
+    },
+    "red chilli": {
+      "name": "rode peper",
+      "plural": "rode pepers"
+    },
+    "lactose-free mayonnaise": {
+      "name": "lactosevrije mayonaise"
+    },
+    "fresh wasabi": {
+      "name": "verse wasabi"
+    },
+    "sushi-grade salmon": {
+      "name": "sushizalm"
+    },
+    "plant-based salmon": {
+      "name": "plantaardige zalm"
+    },
+    "prosecco": {
+      "name": "prosecco"
+    },
+    "vodka": {
+      "name": "wodka"
+    },
+    "lemon sorbet": {
+      "name": "citroensorbetijs"
+    }
   }
 }

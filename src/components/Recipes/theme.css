@@ -1,0 +1,44 @@
+/* Tailwind only emits the theme variables that the site's utilities use. */
+@reference "../../styles/global.css";
+
+/* Without specificity, so that a page can set its own colours. */
+:where(:root) {
+  --recipe-ground: --theme(--color-white inline);
+  --recipe-text: --theme(--color-zinc-900 inline);
+  --recipe-muted: --theme(--color-zinc-600 inline);
+  --recipe-line: --theme(--color-zinc-200 inline);
+  --recipe-edge: --theme(--color-zinc-500 inline);
+  --recipe-accent: --theme(--color-pink-700 inline);
+  --recipe-on-accent: --theme(--color-white inline);
+  --recipe-ring: --theme(--color-pink-500 inline);
+  --recipe-no: --theme(--color-red-700 inline);
+  --recipe-hover: color-mix(in oklab, currentColor 9%, transparent);
+  --recipe-active: color-mix(in oklab, currentColor 17%, transparent);
+
+  @media (prefers-color-scheme: dark) {
+    --recipe-ground: --theme(--color-zinc-900 inline);
+    --recipe-text: --theme(--color-zinc-50 inline);
+    --recipe-muted: --theme(--color-zinc-400 inline);
+    --recipe-line: --theme(--color-zinc-700 inline);
+    --recipe-accent: --theme(--color-orange-400 inline);
+    --recipe-on-accent: --theme(--color-zinc-950 inline);
+    --recipe-ring: --theme(--color-yellow-500 inline);
+    --recipe-no: --theme(--color-red-400 inline);
+  }
+}
+
+/* A shadow, because it also tints a button that has a background. */
+.pressable {
+  transition: box-shadow 150ms;
+
+  /* Without hover, a tap would leave the hover state on. */
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      box-shadow: inset 0 0 0 100vmax var(--recipe-hover);
+    }
+  }
+
+  &:active:not(:disabled) {
+    box-shadow: inset 0 0 0 100vmax var(--recipe-active);
+  }
+}

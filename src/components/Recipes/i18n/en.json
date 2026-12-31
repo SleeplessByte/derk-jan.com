@@ -16,7 +16,9 @@
     "share": "Share recipe",
     "card": "Recipe · derk-jan.com",
     "imageAlt": "{title}: {diet}, {minutes}, for {people}.",
-    "thumbnailAlt": "A cooking pot with vegetables jumping into it."
+    "thumbnailAlt": "A cooking pot with vegetables jumping into it.",
+    "source": "Source:",
+    "sources": "Sources:"
   },
   "summary": "{diet} · {minutes} · for {people}",
   "minutes": "{count} minutes",
@@ -49,21 +51,417 @@
       "other": "{name}: steps {steps}"
     }
   },
+  "timer": {
+    "title": "Timers",
+    "start": "Start a timer of {duration}: {label}",
+    "startUntil": "Start a timer until then: {label}",
+    "show": {
+      "running": "The timer is running. Show {label}",
+      "paused": "The timer is paused. Show {label}"
+    },
+    "expand": "All timers ({count})",
+    "collapse": "Collapse",
+    "add": "New timer",
+    "pausedState": "paused",
+    "finishedState": "Done",
+    "since": "{time} ago",
+    "pause": "Pause {label}",
+    "resume": "Resume {label}",
+    "more": "More",
+    "restart": "Restart",
+    "extend": "+1 minute",
+    "stop": "Stop",
+    "confirm": "Sure?",
+    "form": {
+      "legend": "New timer",
+      "label": "What for?",
+      "minutes": "Minutes",
+      "start": "Start",
+      "exists": "There is already a timer called “{label}”."
+    },
+    "sound": "Tap to turn on the sound",
+    "connection": {
+      "reconnecting": "No connection. The timers keep running on this device.",
+      "paused": "Tap to update the timers."
+    },
+    "failed": "That did not work. Please try again.",
+    "announce": {
+      "started": "Timer started: {label}, {duration} left",
+      "changed": "{label}: {duration} left",
+      "paused": "{label}: paused, {duration} left",
+      "stopped": "Timer stopped: {label}",
+      "finished": "The timer is done: {label}",
+      "confirm": "Tap again to stop {label}."
+    }
+  },
+  "cooking": {
+    "label": "Cooking mode",
+    "asleep": "The screen may turn off by itself.",
+    "progress": "Step {step} of {count}",
+    "finished": "All steps are done",
+    "previous": "Previous",
+    "next": "Next",
+    "last": "Done",
+    "done": "Done"
+  },
   "units": {
-    "tablespoon": { "name": "tablespoon", "plural": "tablespoons" }
+    "tablespoon": {
+      "name": "tablespoon",
+      "plural": "tablespoons"
+    },
+    "teaspoon": {
+      "name": "teaspoon",
+      "plural": "teaspoons"
+    },
+    "pinch": {
+      "name": "pinch",
+      "plural": "pinches"
+    },
+    "sprig": {
+      "name": "sprig",
+      "plural": "sprigs"
+    }
   },
   "ingredients": {
-    "tempeh": { "name": "tempeh" },
-    "olive oil": { "name": "olive oil" },
-    "white wine vinegar": { "name": "white wine vinegar" },
-    "teriyaki sauce": { "name": "teriyaki sauce" },
-    "water": { "name": "water" },
-    "sugar": { "name": "sugar" },
-    "salt": { "name": "salt" },
-    "pepper": { "name": "pepper" },
-    "cucumber": { "name": "cucumber", "plural": "cucumbers" },
-    "red onion": { "name": "red onion", "plural": "red onions" },
-    "red pepper": { "name": "red pepper", "plural": "red peppers" },
-    "cloves": { "name": "cloves" }
+    "tempeh": {
+      "name": "tempeh"
+    },
+    "olive oil": {
+      "name": "olive oil"
+    },
+    "white wine vinegar": {
+      "name": "white wine vinegar"
+    },
+    "teriyaki sauce": {
+      "name": "teriyaki sauce"
+    },
+    "water": {
+      "name": "water"
+    },
+    "sugar": {
+      "name": "sugar"
+    },
+    "salt": {
+      "name": "salt"
+    },
+    "pepper": {
+      "name": "pepper"
+    },
+    "cucumber": {
+      "name": "cucumber",
+      "plural": "cucumbers"
+    },
+    "red onion": {
+      "name": "red onion",
+      "plural": "red onions"
+    },
+    "red pepper": {
+      "name": "red pepper",
+      "plural": "red peppers"
+    },
+    "cloves": {
+      "name": "cloves"
+    },
+    "puff pastry slice": {
+      "name": "puff pastry slice",
+      "plural": "puff pastry slices"
+    },
+    "soft goat cheese": {
+      "name": "soft goat cheese"
+    },
+    "chives": {
+      "name": "chives"
+    },
+    "egg": {
+      "name": "egg",
+      "plural": "eggs"
+    },
+    "honey": {
+      "name": "honey"
+    },
+    "crispy chilli oil": {
+      "name": "crispy chilli oil"
+    },
+    "unsalted butter": {
+      "name": "unsalted butter"
+    },
+    "salted butter": {
+      "name": "salted butter"
+    },
+    "garlic bulb": {
+      "name": "garlic bulb",
+      "plural": "garlic bulbs"
+    },
+    "chilli flakes": {
+      "name": "chilli flakes"
+    },
+    "sea salt": {
+      "name": "sea salt"
+    },
+    "milk": {
+      "name": "milk"
+    },
+    "baguette": {
+      "name": "baguette",
+      "plural": "baguettes"
+    },
+    "spelt bread": {
+      "name": "spelt bread"
+    },
+    "gluten-free crackers": {
+      "name": "gluten-free crackers"
+    },
+    "crackers": {
+      "name": "crackers"
+    },
+    "winter carrot": {
+      "name": "winter carrot",
+      "plural": "winter carrots"
+    },
+    "smoked salt": {
+      "name": "smoked salt"
+    },
+    "shallot": {
+      "name": "shallot",
+      "plural": "shallots"
+    },
+    "gherkin": {
+      "name": "gherkin",
+      "plural": "gherkins"
+    },
+    "capers": {
+      "name": "capers"
+    },
+    "parsley": {
+      "name": "parsley"
+    },
+    "wasabi mayonnaise": {
+      "name": "wasabi mayonnaise"
+    },
+    "gluten-free soy sauce": {
+      "name": "gluten-free soy sauce"
+    },
+    "tuna": {
+      "name": "tuna"
+    },
+    "ginger": {
+      "name": "ginger"
+    },
+    "garlic clove": {
+      "name": "garlic clove",
+      "plural": "garlic cloves"
+    },
+    "lime": {
+      "name": "lime",
+      "plural": "limes"
+    },
+    "sweet chilli sauce": {
+      "name": "sweet chilli sauce"
+    },
+    "spring onion": {
+      "name": "spring onion",
+      "plural": "spring onions"
+    },
+    "sesame oil": {
+      "name": "sesame oil"
+    },
+    "black sesame seeds": {
+      "name": "black sesame seeds"
+    },
+    "white sesame seeds": {
+      "name": "white sesame seeds"
+    },
+    "avocado": {
+      "name": "avocado",
+      "plural": "avocados"
+    },
+    "risotto rice": {
+      "name": "risotto rice"
+    },
+    "mixed mushrooms": {
+      "name": "mixed mushrooms"
+    },
+    "thyme": {
+      "name": "thyme"
+    },
+    "lemon": {
+      "name": "lemon",
+      "plural": "lemons"
+    },
+    "vegetable stock cube": {
+      "name": "vegetable stock cube",
+      "plural": "vegetable stock cubes"
+    },
+    "dry white wine": {
+      "name": "dry white wine"
+    },
+    "vegan parmesan": {
+      "name": "vegan parmesan"
+    },
+    "spicy sprouts": {
+      "name": "spicy sprouts"
+    },
+    "soy cream": {
+      "name": "soy cream"
+    },
+    "vegan butter": {
+      "name": "vegan butter"
+    },
+    "truffle oil": {
+      "name": "truffle oil"
+    },
+    "pancetta": {
+      "name": "pancetta"
+    },
+    "gluten-free gnocchi": {
+      "name": "gluten-free gnocchi"
+    },
+    "sun-dried tomatoes": {
+      "name": "sun-dried tomatoes"
+    },
+    "scallop": {
+      "name": "scallop",
+      "plural": "scallops"
+    },
+    "vegan scallops": {
+      "name": "vegan scallops"
+    },
+    "white beans": {
+      "name": "white beans"
+    },
+    "nduja": {
+      "name": "nduja"
+    },
+    "chicken stock": {
+      "name": "chicken stock"
+    },
+    "sherry vinegar": {
+      "name": "sherry vinegar"
+    },
+    "neutral oil": {
+      "name": "neutral oil"
+    },
+    "sweet potato mash": {
+      "name": "sweet potato mash"
+    },
+    "sweet potato": {
+      "name": "sweet potato"
+    },
+    "nutritional yeast": {
+      "name": "nutritional yeast"
+    },
+    "smoked paprika": {
+      "name": "smoked paprika"
+    },
+    "garam masala": {
+      "name": "garam masala"
+    },
+    "oat milk": {
+      "name": "oat milk"
+    },
+    "chickpeas": {
+      "name": "chickpeas"
+    },
+    "cumin": {
+      "name": "cumin"
+    },
+    "green asparagus spear": {
+      "name": "green asparagus spear",
+      "plural": "green asparagus spears"
+    },
+    "pine nuts": {
+      "name": "pine nuts"
+    },
+    "cauliflower": {
+      "name": "cauliflower",
+      "plural": "cauliflowers"
+    },
+    "curry powder": {
+      "name": "curry powder"
+    },
+    "turmeric": {
+      "name": "turmeric"
+    },
+    "cayenne pepper": {
+      "name": "cayenne pepper"
+    },
+    "tahini": {
+      "name": "tahini"
+    },
+    "plant-based yoghurt": {
+      "name": "plant-based yoghurt"
+    },
+    "maple syrup": {
+      "name": "maple syrup"
+    },
+    "sriracha": {
+      "name": "sriracha"
+    },
+    "butternut squash": {
+      "name": "butternut squash",
+      "plural": "butternut squashes"
+    },
+    "mirin": {
+      "name": "mirin"
+    },
+    "sushi vinegar": {
+      "name": "sushi vinegar"
+    },
+    "orange": {
+      "name": "orange",
+      "plural": "oranges"
+    },
+    "pumpkin seeds": {
+      "name": "pumpkin seeds"
+    },
+    "steak": {
+      "name": "steak"
+    },
+    "dark brown sugar": {
+      "name": "dark brown sugar"
+    },
+    "cornflour": {
+      "name": "cornflour"
+    },
+    "truffle tapenade": {
+      "name": "truffle tapenade"
+    },
+    "dark gluten-free soy sauce": {
+      "name": "dark gluten-free soy sauce"
+    },
+    "light gluten-free soy sauce": {
+      "name": "light gluten-free soy sauce"
+    },
+    "rice vinegar": {
+      "name": "rice vinegar"
+    },
+    "gluten-free ketjap manis": {
+      "name": "gluten-free ketjap manis"
+    },
+    "red chilli": {
+      "name": "red chilli",
+      "plural": "red chillies"
+    },
+    "lactose-free mayonnaise": {
+      "name": "lactose-free mayonnaise"
+    },
+    "fresh wasabi": {
+      "name": "fresh wasabi"
+    },
+    "sushi-grade salmon": {
+      "name": "sushi-grade salmon"
+    },
+    "plant-based salmon": {
+      "name": "plant-based salmon"
+    },
+    "prosecco": {
+      "name": "prosecco"
+    },
+    "vodka": {
+      "name": "vodka"
+    },
+    "lemon sorbet": {
+      "name": "lemon sorbet"
+    }
   }
 }

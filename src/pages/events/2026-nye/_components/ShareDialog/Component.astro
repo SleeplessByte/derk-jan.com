@@ -1,0 +1,108 @@
+<dialog data-component="share-dialog" aria-labelledby="share-dialog-title">
+  <div class="sheet">
+    <h2 id="share-dialog-title">Deel met gasten</h2>
+    <p>
+      Wie de link opent en een naam van de gastenlijst invult, kan het menu volgen en de
+      timers bedienen.
+    </p>
+    <div class="without-link" hidden>
+      <button type="button" class="button --primary start pressable">
+        Maak een link die 24 uur werkt
+      </button>
+    </div>
+    <div class="with-link" hidden>
+      <img class="code" alt="QR-code van de deellink" width="320" height="320" />
+      <label for="share-dialog-link">Link</label>
+      <input id="share-dialog-link" class="address" readonly />
+      <button type="button" class="button --primary copy pressable">
+        Link kopiëren
+      </button>
+      <p class="end"></p>
+      <button type="button" class="button stop pressable">
+        Toegang nu intrekken
+      </button>
+    </div>
+    <p class="message" role="status"></p>
+    <button type="button" class="button close pressable">
+      Sluiten
+    </button>
+  </div>
+</dialog>
+
+<script>
+  import { setUpShareDialog } from "./share";
+
+  document.addEventListener("astro:page-load", setUpShareDialog);
+</script>
+
+<style>
+  [data-component="share-dialog"] {
+    inline-size: min(26rem, 100vw - 2rem);
+    max-block-size: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--dinner-rule);
+    border-radius: 0.75rem;
+    background: var(--dinner-card);
+    color: var(--dinner-ink);
+
+    &::backdrop {
+      /* Older browsers do not pass on the variables of the dialog. */
+      --share-shade: rgb(0 0 0 / 60%);
+
+      background: var(--share-shade);
+    }
+
+    & > .sheet {
+      display: grid;
+      gap: 1rem;
+      padding: 1.5rem;
+
+      & > h2 {
+        font-family: var(--dinner-display);
+        font-size: 1.9rem;
+        line-height: 1.2;
+      }
+
+      & > p {
+        color: var(--dinner-soft);
+
+        /* Hidden, it would not be announced when it gets its text. */
+        &.message:empty {
+          margin-block-start: -1rem;
+        }
+      }
+
+      & > .with-link:not([hidden]) {
+        display: grid;
+        gap: 0.75rem;
+
+        & > .code {
+          justify-self: center;
+          inline-size: min(20rem, 100%);
+          block-size: auto;
+          border-radius: 0.5rem;
+        }
+
+        & > label {
+          font-weight: 600;
+        }
+
+        & > .address {
+          min-block-size: 2.75rem;
+          padding-inline: 0.75rem;
+          border: 1px solid var(--dinner-edge);
+          border-radius: 0.375rem;
+          background: transparent;
+          color: inherit;
+          font-size: 1rem;
+        }
+
+        & > .end {
+          color: var(--dinner-soft);
+        }
+      }
+    }
+  }
+</style>

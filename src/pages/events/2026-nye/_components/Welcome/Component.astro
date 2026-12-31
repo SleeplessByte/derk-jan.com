@@ -1,0 +1,74 @@
+---
+import Ornament from "../Ornament/Component.astro";
+import Page from "../Page/Component.astro";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<Page title={title} disable-client-router>
+  <main data-component="welcome">
+    <Ornament />
+    <h1>{title}</h1>
+    <slot />
+  </main>
+</Page>
+
+<style is:global>
+  [data-component="welcome"] {
+    display: grid;
+    align-content: center;
+    gap: 1.1rem;
+    min-block-size: 100dvh;
+    padding-block: 2rem;
+    padding-inline: max(1.75rem, 50% - 12rem);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    text-align: center;
+
+    & > h1 {
+      font-family: var(--dinner-display);
+      font-size: 2.6rem;
+      line-height: 1.1;
+    }
+
+    & > p {
+      color: var(--dinner-soft);
+    }
+
+    & > form {
+      display: grid;
+      gap: 0.4rem;
+      margin-block-start: 0.5rem;
+      text-align: start;
+
+      & > label {
+        font-weight: 600;
+      }
+
+      & > input {
+        min-block-size: 3.25rem;
+        padding-inline: 0.9rem;
+        border: 1px solid var(--dinner-edge);
+        border-radius: 0.6rem;
+        background: var(--dinner-field);
+        color: inherit;
+        /* Below 16px, iPhones zoom in on a field. */
+        font-size: 1.125rem;
+      }
+
+      & > .error {
+        padding-inline-start: 0.8rem;
+        border-inline-start: 4px solid var(--dinner-gold);
+      }
+
+      & > .button {
+        min-block-size: 3.25rem;
+        margin-block-start: 0.5rem;
+      }
+    }
+  }
+</style>

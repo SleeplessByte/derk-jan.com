@@ -47,6 +47,12 @@
   to = "/events/2026-gay-cafe/en/success"
   status = 301
 
+# Only in Dutch for now.
+[[redirects]]
+  from = "/events/2026-nye/"
+  to = "/events/2026-nye/nl/"
+  status = 302
+
 # Recipe links from before the recipes had a language.
 [[redirects]]
   from = "/recipes/"

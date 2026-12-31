@@ -1,0 +1,88 @@
+import {
+  ActionError,
+  defineAction,
+  type ActionAPIContext,
+} from "astro:actions";
+import { z } from "astro/zod";
+import { requireOwner, requireVisitor } from "../../../../server/visitors";
+import { COURSES, DISHES } from "../_menu/menu";
+import {
+  extendTimer,
+  pauseTimer,
+  readState,
+  restartTimer,
+  resumeTimer,
+  setCourse,
+  startTimer,
+  stopTimer,
+} from "./state";
+
+const isIdOf = (items: { id: string }[]) => (id: string) =>
+  items.some((item) => item.id === id);
+
+const byId = z.object({ id: z.int32().positive() });
+
+/**
+ * Make the action for a change that needs only the id of a timer.
+ *
+ * @param change what to do with the timer
+ * @returns the action
+ */
+const changeTimer = (change: (id: number) => Promise<void>) =>
+  defineAction({
+    input: byId,
+    handler: async ({ id }, context) => {
+      const visitor = requireVisitor(context);
+      await change(id);
+      return readState(visitor);
+    },
+  });
+
+export const stateActions = {
+  readState: defineAction({
+    handler: (_input: unknown, context: ActionAPIContext) => {
+      return readState(requireVisitor(context));
+    },
+  }),
+  startTimer: defineAction({
+    input: z.object({
+      label: z.string().trim().min(1).max(80),
+      seconds: z.number().int().min(1).max(86_400),
+      dish: z.string().refine(isIdOf(DISHES)).nullable().default(null),
+    }),
+    handler: async (timer, context) => {
+      const visitor = requireVisitor(context);
+      await startTimer(timer);
+      const state = await readState(visitor);
+
+      if (!state.timers.some(({ label }) => label === timer.label)) {
+        throw new ActionError({
+          code: "CONFLICT",
+          message: "There are too many timers",
+        });
+      }
+
+      return state;
+    },
+  }),
+  pauseTimer: changeTimer(pauseTimer),
+  resumeTimer: changeTimer(resumeTimer),
+  restartTimer: changeTimer(restartTimer),
+  extendTimer: changeTimer(extendTimer),
+  stopTimer: defineAction({
+    input: byId.extend({ onlyFinished: z.boolean().default(false) }),
+    handler: async ({ id, onlyFinished }, context) => {
+      const visitor = requireVisitor(context);
+      await stopTimer(id, onlyFinished);
+      return readState(visitor);
+    },
+  }),
+  setCourse: defineAction({
+    input: z.object({ course: z.string().refine(isIdOf(COURSES)).nullable() }),
+    handler: async ({ course }, context) => {
+      requireOwner(context);
+      await setCourse(course);
+      return readState(requireVisitor(context));
+    },
+  }),
+};

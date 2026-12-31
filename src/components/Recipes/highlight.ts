@@ -5,7 +5,7 @@ type UsedIn = Messages["highlight"]["usedIn"];
 
 /**
  * Highlight an ingredient in the list and in every step while it is hovered,
- * focused or pressed.
+ * focused with the keyboard, or pressed.
  *
  * A cook then sees where it is needed again.
  */
@@ -32,11 +32,11 @@ export function setupHighlight() {
   let focused: string | undefined;
 
   function render() {
-    const shown = hovered ?? focused ?? pressed;
+    const pointedAt = hovered ?? focused;
 
     for (const button of buttons) {
       const name = button.dataset.ingredientName;
-      button.classList.toggle("--highlighted", name === shown);
+      button.classList.toggle("--highlighted", name === pointedAt);
       button.setAttribute("aria-pressed", String(name === pressed));
     }
   }
@@ -64,8 +64,12 @@ export function setupHighlight() {
       render();
     });
     button.addEventListener("focus", () => {
-      focused = name;
-      render();
+      // A click gives focus too, and would keep the highlight on after a
+      // second click.
+      if (button.matches(":focus-visible")) {
+        focused = name;
+        render();
+      }
     });
     button.addEventListener("blur", () => {
       focused = undefined;

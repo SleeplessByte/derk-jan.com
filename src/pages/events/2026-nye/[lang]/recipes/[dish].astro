@@ -1,0 +1,209 @@
+---
+import { getEntry, render } from "astro:content";
+import { formatPeople } from "../../../../../components/Recipes/amount";
+import CookingMode from "../../../../../components/Recipes/CookingMode/Component.astro";
+import { locales } from "../../../../../components/Recipes/i18n";
+import Ingredient from "../../../../../components/Recipes/Ingredient.astro";
+import IngredientList from "../../../../../components/Recipes/IngredientList.astro";
+import IngredientReference from "../../../../../components/Recipes/IngredientReference.astro";
+import type { RecipeFrontmatter } from "../../../../../components/Recipes/remark-ingredients";
+import Sources from "../../../../../components/Recipes/Sources.astro";
+import Timer from "../../../../../components/Recipes/Timer/Component.astro";
+import { EVENT_HOME } from "../../../../../server/event";
+import Page from "../../_components/Page/Component.astro";
+import StartTime from "../../_components/StartTime/Component.astro";
+import Verdict from "../../_components/Verdict/Component.astro";
+import { notesFor, readDiners } from "../../_menu/content";
+import { judge } from "../../_menu/diets";
+import { COURSES } from "../../_menu/menu";
+import { canSee } from "../../_menu/secrets";
+import { readState } from "../../_server/state";
+
+export const prerender = false;
+
+const course = COURSES.find(({ dishes }) =>
+  dishes.some(({ id }) => id === Astro.params.dish),
+);
+const dish = course?.dishes.find(({ id }) => id === Astro.params.dish);
+
+const visitor = Astro.locals.visitor!;
+const isHost = visitor.role === "owner";
+const { course: current } = await readState(visitor);
+
+if (!canSee(Astro.params.dish!, current, isHost)) {
+  // The same for a dish that does not exist, because an address can be guessed.
+  return Astro.rewrite(`${EVENT_HOME}secret`);
+}
+
+if (!course || !dish) {
+  return new Response("Dit gerecht staat niet op het menu.", { status: 404 });
+}
+
+const { diners, exceptions } = await readDiners();
+const verdict = judge(dish, diners, exceptions);
+Astro.locals.ingredientNotes = notesFor(dish.id, exceptions);
+
+const entry = dish.hasRecipe
+  ? await getEntry("dinnerRecipes", `nl/${dish.id}`)
+  : undefined;
+const recipe = entry && { ...entry.data, ...(await render(entry)) };
+const extracted = recipe?.remarkPluginFrontmatter as RecipeFrontmatter | undefined;
+const t = locales.nl;
+---
+
+<Page title={dish.name}>
+  <main id="content" class="sheet">
+    <a href={`${EVENT_HOME}#${course.id}`} class="back unstyled-link">
+      <svg viewBox="0 0 22 22" aria-hidden="true">
+        <path d="M14 4L7 11L14 18"></path>
+      </svg>
+      Menu
+    </a>
+    <h1>{dish.name}</h1>
+    <p class="course">
+      {course.name}, {course.serve}
+    </p>
+
+    <Verdict dish={dish} verdict={verdict} />
+
+    {dish.ingredients && (
+      <section aria-labelledby="ingredients">
+        <h2 id="ingredients">{t.recipe.ingredients}</h2>
+        <ul role="list">
+          {dish.ingredients.map((ingredient) => (
+            <li>{ingredient}</li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {recipe && extracted && (
+      <article>
+        <section aria-labelledby="ingredients">
+          <h2 id="ingredients">{t.recipe.ingredients}</h2>
+          <p class="facts">Voor {formatPeople(recipe.servings, t.people)}</p>
+          <IngredientList ingredients={extracted.ingredients} />
+        </section>
+        <section class="steps" aria-labelledby="steps">
+          <CookingMode dish={dish.id}>
+            <h2 id="steps" slot="heading">
+              {t.recipe.steps}
+            </h2>
+            <recipe.Content
+              components={{ Ingredient, IngredientReference, StartTime, Timer }}
+            />
+          </CookingMode>
+        </section>
+        {recipe.sources && <Sources sources={recipe.sources} />}
+      </article>
+    )}
+  </main>
+</Page>
+
+<style>
+  .sheet {
+    max-inline-size: 38rem;
+    margin-inline: auto;
+    padding: 0.75rem 1.4rem 7rem;
+
+    & > .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      min-block-size: 2.75rem;
+
+      & > svg {
+        inline-size: 1rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    }
+
+    & > h1 {
+      margin-block: 0.25rem;
+      font-family: var(--dinner-display);
+      font-size: 2.5rem;
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+
+    & > .course {
+      color: var(--dinner-soft);
+      font-family: var(--dinner-slanted);
+      font-style: italic;
+    }
+
+    & h2:not(:global(.sr-only)) {
+      margin-block: 1.9rem 0.4rem;
+      font-family: var(--dinner-display);
+      font-size: 1.75rem;
+      line-height: 1.2;
+    }
+
+    & .facts {
+      margin-block-end: 0.4rem;
+      color: var(--dinner-soft);
+    }
+
+    & section > ul > li,
+    & :global([data-component="ingredient-list"] li) {
+      padding-block: 0.35rem;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    & .steps {
+      & :global([data-component="cooking-mode"] > .top) {
+        margin-block: 1.9rem 0.4rem;
+
+        & > :global(h2) {
+          margin: 0;
+        }
+      }
+
+      & :global(ol) {
+        counter-reset: step;
+        padding: 0;
+        list-style: none;
+      }
+
+      & :global(ol > li) {
+        position: relative;
+        padding-block: 0.75rem;
+        padding-inline-start: 2.4rem;
+        font-size: 1.05rem;
+        line-height: 1.6;
+      }
+
+      & :global(ol > li::before) {
+        content: counter(step);
+        counter-increment: step;
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block-start: 0.7rem;
+        color: var(--dinner-gold);
+        font-family: var(--dinner-display);
+        font-size: 1.9rem;
+        line-height: 1;
+      }
+
+      /* The list has them already, and here they would be in the way. */
+      & :global([data-component="ingredient-icon"]) {
+        display: none;
+      }
+
+      & :global([data-component="ingredient-button"] strong) {
+        font-weight: inherit;
+      }
+    }
+
+    & :global([data-component="recipe-sources"]) {
+      margin-block-start: 1.5rem;
+      color: var(--dinner-soft);
+      font-size: 0.95rem;
+    }
+  }
+</style>

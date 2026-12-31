@@ -1,0 +1,231 @@
+---
+import { MIDNIGHT, momentOf, type Slot } from "../../_menu/evening";
+import { COURSES } from "../../_menu/menu";
+import { countdown, shareOf, upNext } from "./reading";
+
+interface Props {
+  now: number;
+  course: string | null;
+}
+
+const { now, course } = Astro.props;
+const { value, text } = countdown(now);
+const slots: Slot[] = COURSES.map(({ id, name, serve }) => ({ id, name, serve }));
+
+const CENTER = { x: 170, y: 176 };
+const RADIUS = 140;
+
+function pointAt(share: number, radius: number) {
+  const angle = Math.PI * (1 - share);
+  const x = CENTER.x + radius * Math.cos(angle);
+  const y = CENTER.y - radius * Math.sin(angle);
+  return `${x.toFixed(1)} ${y.toFixed(1)}`;
+}
+
+const line = (share: number, from: number, to: number) =>
+  `M${pointAt(share, from)}L${pointAt(share, to)}`;
+
+const times = COURSES.map(({ serve }) => serve);
+const ticks = [...times.map((time) => momentOf(time).getTime()), MIDNIGHT.getTime()];
+const arc = `M${pointAt(0, RADIUS)}A${RADIUS} ${RADIUS} 0 0 1 ${pointAt(1, RADIUS)}`;
+
+const rays = Array.from({ length: 13 }, (_, ray) =>
+  line(ray / 12, 156, ray % 2 ? 176 : 166),
+);
+
+const bursts = [
+  { x: 52, y: 26, size: 20, wait: 0 },
+  { x: 288, y: 18, size: 24, wait: 0.7 },
+  { x: 120, y: -8, size: 15, wait: 1.3 },
+  { x: 222, y: -12, size: 18, wait: 1.9 },
+];
+const sparks = Array.from({ length: 10 }, (_, spark) => {
+  const angle = (spark / 10) * 2 * Math.PI;
+  const [x, y] = [Math.cos(angle), Math.sin(angle)];
+  return `M${(x * 0.35).toFixed(2)} ${(y * 0.35).toFixed(2)}L${x.toFixed(2)} ${y.toFixed(2)}`;
+}).join("");
+---
+
+<div
+  data-component="dinner-clock"
+  class:list={{ "--midnight": now >= MIDNIGHT.getTime() }}
+  data-slots={JSON.stringify(slots)}
+  data-course={course}
+  style={`--share: ${shareOf(now)}`}
+>
+  <svg viewBox="0 0 340 196" aria-hidden="true">
+    <path class="track" d={arc}></path>
+    <path class="passed" d={arc} pathLength="1"></path>
+    <path
+      class="ticks"
+      d={ticks.map((tick) => line(shareOf(tick), 133, 147)).join("")}
+    ></path>
+    <g class="party">
+      {rays.map((ray, index) => (
+        <path
+          class="ray"
+          d={ray}
+          pathLength="1"
+          style={`--wait: ${Math.abs(index - 6) * 0.08}s`}
+        />
+      ))}
+      {bursts.map(({ x, y, size, wait }) => (
+        <g transform={`translate(${x} ${y}) scale(${size})`}>
+          <path class="burst" d={sparks} style={`--wait: ${wait}s`} />
+        </g>
+      ))}
+    </g>
+    <circle class="hand" cx={CENTER.x - RADIUS} cy={CENTER.y} r="8"></circle>
+  </svg>
+  <div class="reading">
+    <p class="value">{value}</p>
+    <p class="text">{text}</p>
+  </div>
+  <p class="scale">
+    <span>{times[0]}</span>
+    <span class="next">{upNext(now, course, slots)}</span>
+    <span>00:00</span>
+  </p>
+</div>
+
+<script>
+  import { setupClock } from "./clock";
+
+  document.addEventListener("astro:page-load", setupClock);
+</script>
+
+<style>
+  [data-component="dinner-clock"] {
+    position: relative;
+    inline-size: min(100%, 22rem);
+    margin-inline: auto;
+    text-align: center;
+
+    & > svg {
+      display: block;
+      inline-size: 100%;
+      fill: none;
+      overflow: visible;
+
+      & > .track {
+        stroke: var(--dinner-line);
+        stroke-width: 2;
+      }
+
+      & > .passed {
+        stroke: var(--dinner-gold);
+        stroke-width: 3;
+        stroke-dasharray: var(--share) 1;
+      }
+
+      & > .ticks {
+        stroke: var(--dinner-edge);
+        stroke-width: 2;
+      }
+
+      & > .party {
+        visibility: hidden;
+        stroke: var(--dinner-gold);
+        stroke-width: 2;
+        stroke-linecap: round;
+
+        & .burst {
+          stroke-width: 0.1;
+        }
+      }
+
+      & > .hand {
+        fill: var(--dinner-gold);
+        stroke: var(--dinner-ground);
+        stroke-width: 3;
+        transform-origin: 170px 176px;
+        rotate: calc(var(--share) * 180deg);
+      }
+    }
+
+    & > .reading {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 2.2rem;
+
+      & > .value {
+        font-family: var(--dinner-display);
+        font-size: 3.75rem;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+
+      & > .text {
+        margin-block-start: 0.35rem;
+        color: var(--dinner-soft);
+        font-size: 0.95rem;
+      }
+    }
+
+    & > .scale {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-start: 0.25rem;
+      color: var(--dinner-soft);
+      font-size: 0.85rem;
+    }
+
+    &.--midnight > svg {
+      & > .party {
+        visibility: visible;
+      }
+
+      & > .hand {
+        display: none;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        & .ray {
+          stroke-dasharray: 1;
+          animation: shoot 2.4s var(--wait) ease-out infinite backwards
+            var(--dinner-motion);
+        }
+
+        & .burst {
+          animation: burst 2.6s var(--wait) ease-out infinite backwards
+            var(--dinner-motion);
+        }
+      }
+    }
+  }
+
+  @keyframes shoot {
+    from {
+      stroke-dashoffset: 1;
+    }
+
+    30%,
+    70% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+
+    to {
+      stroke-dashoffset: -1;
+      opacity: 0;
+    }
+  }
+
+  @keyframes burst {
+    from {
+      opacity: 0;
+      scale: 0.1;
+    }
+
+    25% {
+      opacity: 1;
+    }
+
+    60%,
+    to {
+      opacity: 0;
+      scale: 1.15;
+    }
+  }
+</style>

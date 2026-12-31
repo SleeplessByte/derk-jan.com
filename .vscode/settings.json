@@ -38,6 +38,7 @@
     "nums",
     "oklch",
     "pescetarian",
+    "prerendered",
     "rasterises",
     "readback",
     "recaptcha",
@@ -70,5 +71,6 @@
   "prettier.prettierPath": "./node_modules/prettier",
   "[mdx]": {
     "editor.defaultFormatter": "unifiedjs.vscode-mdx"
-  }
+  },
+  "cSpell.language": "en,nl-NL"
 }

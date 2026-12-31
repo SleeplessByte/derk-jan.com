@@ -47,6 +47,10 @@ export type RecipeFrontmatter = {
   steps: string[];
 };
 
+// The recipes of an event are in a folder of its own.
+const RECIPE_PATH =
+  /\/src\/(?:recipes|pages\/events\/[^/]+\/_recipes)\/([^/]+)\/[^/]+$/;
+
 type File = { fail(reason: string, place?: Node): never };
 
 // Each recipe names its ingredients in its own language.
@@ -64,7 +68,7 @@ const ingredientIds = Object.fromEntries(
  * @returns the transformer, which puts them in `remarkPluginFrontmatter`
  */
 export const remarkIngredients: RemarkPlugin = () => (tree, file) => {
-  const folder = /\/src\/recipes\/([^/]+)\//.exec(file.path)?.[1];
+  const folder = RECIPE_PATH.exec(file.path)?.[1];
 
   if (!folder) {
     return;
@@ -93,22 +97,60 @@ export const remarkIngredients: RemarkPlugin = () => (tree, file) => {
     ];
   }
 
-  const ids = new Map(
-    [...ingredients.values()].map(({ id, name }) => [name, id]),
+  const byText = new Map<string, IngredientData>();
+
+  for (const data of ingredients.values()) {
+    byText.set(data.name, data);
+
+    // "Pel de eieren" reads better than "pel de ei".
+    if (data.plural) {
+      byText.set(data.plural, data);
+    }
+  }
+
+  const blocks = root.children!.flatMap((node) =>
+    node === steps ? steps.children! : [node],
   );
 
-  for (const node of elementsNamed(root, "IngredientReference")) {
-    const name = toString(node);
-    const id = ids.get(name);
+  for (const block of blocks) {
+    // One note for each ingredient is enough in a step.
+    const noted = new Set<IngredientId>();
 
-    if (!id) {
-      file.fail(`"${name}" is not an <Ingredient> of this recipe.`, node);
+    for (const node of elementsNamed(
+      block,
+      "Ingredient",
+      "IngredientReference",
+    )) {
+      const ingredient = ingredients.get(node);
+
+      if (ingredient) {
+        noted.add(ingredient.id);
+        continue;
+      }
+
+      const text = toString(node);
+      const name = readName(node, file) ?? text;
+      const data = byText.get(name);
+
+      if (!data) {
+        return file.fail(
+          `"${name}" is not an <Ingredient> of this recipe.`,
+          node,
+        );
+      }
+
+      node.attributes = [
+        { type: "mdxJsxAttribute", name: "name", value: data.name },
+        { type: "mdxJsxAttribute", name: "text", value: text },
+        { type: "mdxJsxAttribute", name: "icon", value: data.id },
+        {
+          type: "mdxJsxAttribute",
+          name: "note",
+          value: noted.has(data.id) ? "no" : "yes",
+        },
+      ];
+      noted.add(data.id);
     }
-
-    node.attributes = [
-      { type: "mdxJsxAttribute", name: "name", value: name },
-      { type: "mdxJsxAttribute", name: "icon", value: id },
-    ];
   }
 
   const extracted: RecipeFrontmatter = {
@@ -138,12 +180,39 @@ function idsByName(lang: Locale) {
   return ids;
 }
 
-function elementsNamed(node: Node, name: string): Node[] {
-  if (node.type === "mdxJsxTextElement" && node.name === name) {
+function elementsNamed(node: Node, ...names: string[]): Node[] {
+  if (node.type === "mdxJsxTextElement" && names.includes(node.name ?? "")) {
     return [node];
   }
 
-  return (node.children ?? []).flatMap((child) => elementsNamed(child, name));
+  return (node.children ?? []).flatMap((child) =>
+    elementsNamed(child, ...names),
+  );
+}
+
+/**
+ * Read which ingredient an `<IngredientReference>` is about, when its text is
+ * another word for it.
+ *
+ * @param node the element
+ * @param file the recipe, to report a mistake in
+ * @returns the name in `to`, or nothing when the text is the name
+ */
+function readName(node: Node, file: File) {
+  let to: string | undefined;
+
+  for (const { name, value } of node.attributes ?? []) {
+    if (name !== "to" || typeof value !== "string") {
+      return file.fail(
+        `<IngredientReference> has no prop ${name ?? "spread"}.`,
+        node,
+      );
+    }
+
+    to = value;
+  }
+
+  return to;
 }
 
 function textOf(
@@ -201,7 +270,7 @@ function readIngredient(node: Node, file: File, lang: Locale) {
 
   if (!id) {
     file.fail(
-      `"${name}" is not an ingredient in ${messages}. Add it in every language, with an icon in src/components/Recipes/ingredient-icons.ts.`,
+      `"${name}" is not an ingredient in ${messages}. Add it in every language.`,
       node,
     );
   }

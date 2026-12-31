@@ -85,7 +85,8 @@ async function checkTranslations(recipes: Recipe[]) {
 async function sharedPartsOf({
   entry,
 }: Recipe): Promise<Record<string, unknown>> {
-  const { difficulty, minutes, servings, diet, published } = entry.data;
+  const { difficulty, minutes, servings, diet, sources, published } =
+    entry.data;
   const { remarkPluginFrontmatter } = await render(entry);
   const { ingredients } = remarkPluginFrontmatter as RecipeFrontmatter;
 
@@ -94,6 +95,7 @@ async function sharedPartsOf({
     minutes,
     servings,
     diet,
+    sources,
     published,
     ...Object.fromEntries(
       ingredients.map(({ id, count, metric, measure }) => [

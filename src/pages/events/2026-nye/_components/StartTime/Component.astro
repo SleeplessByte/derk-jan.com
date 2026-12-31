@@ -1,0 +1,18 @@
+---
+import Timer from "../../../../../components/Recipes/Timer/Component.astro";
+import { momentOf } from "../../_menu/evening";
+
+interface Props {
+  /** The time in Amsterdam, for example "18:45". */
+  time: string;
+  label: string;
+  /** The id of the recipe, when the timer has to stay secret with it. */
+  dish?: string;
+}
+
+const { time, label, dish = null } = Astro.props;
+---
+
+<Timer until={momentOf(time)} label={label} dish={dish}>
+  {time}
+</Timer>

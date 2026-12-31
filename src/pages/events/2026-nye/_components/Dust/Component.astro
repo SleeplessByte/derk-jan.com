@@ -1,0 +1,146 @@
+---
+interface Props {
+  /** How many lines of dishes the dust hides. */
+  rows: number;
+  /** Where the firework is in its loop when the page loads, in seconds. */
+  start: number;
+}
+
+const { rows, start } = Astro.props;
+
+const WIDTH = 300;
+const ROW = 30;
+const height = 34 + rows * ROW;
+
+const between = (from: number, to: number) => from + Math.random() * (to - from);
+
+/**
+ * Pick a number that is often near the middle, so that the dust looks like a cloud.
+ *
+ * @param middle the middle
+ * @param spread a third of the largest distance to the middle
+ * @returns the number
+ */
+const around = (middle: number, spread: number) =>
+  middle + (between(-1, 1) + between(-1, 1) + between(-1, 1)) * spread;
+
+const drawMote = () => {
+  const row = Math.floor(Math.random() * rows);
+  const x = around(WIDTH / 2, 45).toFixed(1);
+  const y = around(22 + row * ROW, 7).toFixed(1);
+  return `M${x} ${y}h0`;
+};
+
+// Whole layers move, because hundreds of loose specks are too much for a phone.
+const layers = Array.from({ length: 8 }, (_, layer) => ({
+  path: Array.from({ length: 4 + rows * 2 }, drawMote).join(""),
+  size: [1.6, 2.2, 3, 4.2][layer % 4],
+  style: [
+    `--x: ${between(-9, 9).toFixed(1)}px`,
+    `--y: ${between(-7, 7).toFixed(1)}px`,
+    `--time: ${between(3, 7).toFixed(1)}s`,
+    `--wait: ${between(-7, 0).toFixed(1)}s`,
+  ].join("; "),
+}));
+
+const sparks = Array.from({ length: 12 }, (_, spark) => {
+  const angle = (spark / 12) * 2 * Math.PI;
+  const end = spark % 2 ? 7 : 10;
+  const at = (radius: number) =>
+    `${(Math.cos(angle) * radius).toFixed(1)} ${(Math.sin(angle) * radius).toFixed(1)}`;
+  return `M${at(end * 0.4)}L${at(end * 0.8)}M${at(end)}h0`;
+}).join("");
+---
+
+<div
+  data-component="dinner-dust"
+  aria-hidden="true"
+  style={`aspect-ratio: ${WIDTH} / ${height}`}
+>
+  {layers.map(({ path, size, style }) => (
+    <svg class="motes" viewBox={`0 0 ${WIDTH} ${height}`} style={style}>
+      <path d={path} stroke-width={size} />
+    </svg>
+  ))}
+  <svg
+    class="firework"
+    viewBox="-12 -12 24 24"
+    style={`--wait: ${-start}s; inset-inline-start: ${between(12, 68).toFixed(0)}%`}
+  >
+    <path d={sparks} stroke-width="0.8"></path>
+  </svg>
+</div>
+
+<style>
+  [data-component="dinner-dust"] {
+    position: relative;
+    inline-size: min(100%, 300px);
+    margin-inline: auto;
+
+    & > svg {
+      position: absolute;
+      fill: none;
+      stroke: var(--dinner-gold);
+      stroke-linecap: round;
+    }
+
+    & > .motes {
+      inset: 0;
+      opacity: 0.6;
+    }
+
+    & > .firework {
+      inset-block-start: calc(50% - 2.75rem);
+      inline-size: 5.5rem;
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      & > .motes {
+        animation: drift var(--time) var(--wait) ease-in-out infinite alternate
+          var(--dinner-motion);
+      }
+
+      & > .firework {
+        animation: firework 24s var(--wait) ease-out infinite var(--dinner-motion);
+      }
+    }
+  }
+
+  @keyframes drift {
+    from {
+      opacity: 0.15;
+      translate: calc(-1 * var(--x)) calc(-1 * var(--y));
+    }
+
+    50% {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0.25;
+      translate: var(--x) var(--y);
+    }
+  }
+
+  @keyframes firework {
+    from {
+      opacity: 0;
+      scale: 0.1;
+    }
+
+    2% {
+      opacity: 1;
+    }
+
+    5% {
+      opacity: 1;
+    }
+
+    8%,
+    to {
+      opacity: 0;
+      scale: 1;
+    }
+  }
+</style>

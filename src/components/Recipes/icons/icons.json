@@ -1,0 +1,507 @@
+{
+  "tempeh": {
+    "file": "Vegetables-Bean--Streamline-Freehand.svg",
+    "light": "oklch(54% 0.09 70)",
+    "dark": "oklch(78% 0.09 75)"
+  },
+  "olive oil": {
+    "file": "Vegetables-Olive-Oil-Bottle--Streamline-Freehand.svg",
+    "light": "oklch(53% 0.12 112)",
+    "dark": "oklch(80% 0.14 112)"
+  },
+  "white wine vinegar": {
+    "file": "Oil-Bottle-1--Streamline-Freehand.svg",
+    "light": "oklch(56% 0.1 88)",
+    "dark": "oklch(86% 0.12 95)"
+  },
+  "teriyaki sauce": {
+    "file": "Sauce-Shoyu-Japanese--Streamline-Freehand.svg",
+    "light": "oklch(42% 0.09 35)",
+    "dark": "oklch(74% 0.1 40)"
+  },
+  "water": {
+    "file": "Water-Glass-Half-Full--Streamline-Freehand.svg",
+    "light": "oklch(58% 0.15 245)",
+    "dark": "oklch(76% 0.12 240)"
+  },
+  "sugar": {
+    "file": "Alternative-Food-Sugar-Amount--Streamline-Freehand.svg",
+    "light": "oklch(56% 0.02 80)",
+    "dark": "oklch(92% 0.01 90)"
+  },
+  "salt": {
+    "file": "Seasoning-Salt--Streamline-Freehand.svg",
+    "light": "oklch(54% 0.03 245)",
+    "dark": "oklch(86% 0.02 245)"
+  },
+  "pepper": {
+    "file": "Seasoning-Pepper--Streamline-Freehand.svg",
+    "light": "oklch(45% 0.03 60)",
+    "dark": "oklch(78% 0.02 60)"
+  },
+  "cucumber": {
+    "file": "Vegetable-Cucumber-Slice-1--Streamline-Freehand.svg",
+    "light": "oklch(56% 0.15 145)",
+    "dark": "oklch(78% 0.17 145)"
+  },
+  "red onion": {
+    "file": "Vegetables-Onion-1--Streamline-Freehand.svg",
+    "light": "oklch(50% 0.18 350)",
+    "dark": "oklch(76% 0.14 350)"
+  },
+  "red pepper": {
+    "file": "Vegetables-Bellpepper--Streamline-Freehand.svg",
+    "light": "oklch(58% 0.21 28)",
+    "dark": "oklch(74% 0.16 28)"
+  },
+  "cloves": {
+    "file": "Seasoning-Food-Bowl--Streamline-Freehand.svg",
+    "light": "oklch(48% 0.09 50)",
+    "dark": "oklch(76% 0.09 55)"
+  },
+  "soft goat cheese": {
+    "file": "Farming-Milk-Goat-Container--Streamline-Freehand.svg",
+    "light": "oklch(54% 0.05 85)",
+    "dark": "oklch(90% 0.04 90)"
+  },
+  "chives": {
+    "file": "Vegetable-Chive--Streamline-Freehand.svg",
+    "light": "oklch(52% 0.14 138)",
+    "dark": "oklch(78% 0.16 138)"
+  },
+  "egg": {
+    "file": "Animal-Products-Egg--Streamline-Freehand.svg",
+    "light": "oklch(56% 0.12 72)",
+    "dark": "oklch(84% 0.13 82)"
+  },
+  "honey": {
+    "file": "Candy-Honey-Jar--Streamline-Freehand.svg",
+    "light": "oklch(56% 0.12 72)",
+    "dark": "oklch(80% 0.15 78)"
+  },
+  "crispy chilli oil": {
+    "file": "Vegetable-Jalapeno-3--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.2 32)",
+    "dark": "oklch(74% 0.16 35)"
+  },
+  "unsalted butter": {
+    "file": "Appliances-Butter-Lid--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.11 95)",
+    "dark": "oklch(88% 0.12 98)"
+  },
+  "salted butter": {
+    "file": "Appliances-Butter-Lid--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.11 85)",
+    "dark": "oklch(86% 0.14 90)"
+  },
+  "garlic bulb": {
+    "file": "Vegetable-Garlic-1--Streamline-Freehand.svg",
+    "light": "oklch(54% 0.06 330)",
+    "dark": "oklch(84% 0.05 330)"
+  },
+  "chilli flakes": {
+    "file": "Seasoning-Chilli--Streamline-Freehand.svg",
+    "light": "oklch(54% 0.2 29)",
+    "dark": "oklch(74% 0.155 30)"
+  },
+  "sea salt": {
+    "file": "Seasoning-Salt--Streamline-Freehand.svg",
+    "light": "oklch(54% 0.05 225)",
+    "dark": "oklch(85% 0.05 225)"
+  },
+  "milk": {
+    "file": "Milk-Carton--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.09 240)",
+    "dark": "oklch(84% 0.07 240)"
+  },
+  "baguette": {
+    "file": "Bread-Baguette--Streamline-Freehand.svg",
+    "light": "oklch(54% 0.11 62)",
+    "dark": "oklch(79% 0.11 68)"
+  },
+  "spelt bread": {
+    "file": "Bread-Loaf--Streamline-Freehand.svg",
+    "light": "oklch(50% 0.09 55)",
+    "dark": "oklch(75% 0.09 60)"
+  },
+  "gluten-free crackers": {
+    "file": "Chef-Gear-Biscuits--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.11 80)",
+    "dark": "oklch(82% 0.11 85)"
+  },
+  "crackers": {
+    "file": "Chef-Gear-Biscuits--Streamline-Freehand.svg",
+    "light": "oklch(54% 0.1 68)",
+    "dark": "oklch(80% 0.1 72)"
+  },
+  "winter carrot": {
+    "file": "Vegetables-Carrot--Streamline-Freehand.svg",
+    "light": "oklch(57% 0.155 48)",
+    "dark": "oklch(77% 0.15 55)"
+  },
+  "smoked salt": {
+    "file": "Seasoning-Salt--Streamline-Freehand.svg",
+    "light": "oklch(48% 0.03 60)",
+    "dark": "oklch(78% 0.03 65)"
+  },
+  "shallot": {
+    "file": "Vegetable-Onion-Slice-2--Streamline-Freehand.svg",
+    "light": "oklch(52% 0.12 10)",
+    "dark": "oklch(77% 0.1 10)"
+  },
+  "gherkin": {
+    "file": "Vegetables-Pickle-Cucumber--Streamline-Freehand.svg",
+    "light": "oklch(52% 0.12 128)",
+    "dark": "oklch(78% 0.14 125)"
+  },
+  "parsley": {
+    "file": "Vegetables-Parsley--Streamline-Freehand.svg",
+    "light": "oklch(51% 0.15 142)",
+    "dark": "oklch(76% 0.17 142)"
+  },
+  "wasabi mayonnaise": {
+    "file": "Oil-Bottle--Streamline-Freehand.svg",
+    "light": "oklch(54% 0.12 125)",
+    "dark": "oklch(84% 0.13 122)"
+  },
+  "gluten-free soy sauce": {
+    "file": "Sauce-Shoyu-Japanese--Streamline-Freehand.svg",
+    "light": "oklch(42% 0.07 45)",
+    "dark": "oklch(74% 0.08 50)"
+  },
+  "tuna": {
+    "file": "Sport-Fish-Tuna--Streamline-Freehand.svg",
+    "light": "oklch(50% 0.17 15)",
+    "dark": "oklch(74% 0.13 12)"
+  },
+  "ginger": {
+    "file": "Vegetable-Ginger--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.1 78)",
+    "dark": "oklch(81% 0.1 82)"
+  },
+  "garlic clove": {
+    "file": "Vegetables-Garlic-Clove--Streamline-Freehand.svg",
+    "light": "oklch(54% 0.05 320)",
+    "dark": "oklch(85% 0.04 320)"
+  },
+  "lime": {
+    "file": "Fruit-Orange-Slice--Streamline-Freehand.svg",
+    "light": "oklch(54% 0.145 130)",
+    "dark": "oklch(82% 0.18 128)"
+  },
+  "sweet chilli sauce": {
+    "file": "Sauce-Tabasco--Streamline-Freehand.svg",
+    "light": "oklch(56% 0.18 35)",
+    "dark": "oklch(75% 0.15 38)"
+  },
+  "spring onion": {
+    "file": "Vegetables-Spring-Onion--Streamline-Freehand.svg",
+    "light": "oklch(54% 0.15 145)",
+    "dark": "oklch(79% 0.17 145)"
+  },
+  "sesame oil": {
+    "file": "Oil-Olive--Streamline-Freehand.svg",
+    "light": "oklch(52% 0.11 65)",
+    "dark": "oklch(78% 0.12 68)"
+  },
+  "black sesame seeds": {
+    "file": "Gardening-Seed-Hand--Streamline-Freehand.svg",
+    "light": "oklch(32% 0.02 285)",
+    "dark": "oklch(74% 0.02 285)"
+  },
+  "white sesame seeds": {
+    "file": "Gardening-Seed-Hand--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.06 85)",
+    "dark": "oklch(90% 0.05 90)"
+  },
+  "avocado": {
+    "file": "Fruit-Avocado--Streamline-Freehand.svg",
+    "light": "oklch(54% 0.12 118)",
+    "dark": "oklch(81% 0.14 118)"
+  },
+  "risotto rice": {
+    "file": "Asian-Food-Rice--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.04 95)",
+    "dark": "oklch(91% 0.03 95)"
+  },
+  "mixed mushrooms": {
+    "file": "Vegetable-Mushroom-Cremini--Streamline-Freehand.svg",
+    "light": "oklch(50% 0.07 58)",
+    "dark": "oklch(77% 0.07 62)"
+  },
+  "thyme": {
+    "file": "Vegetable-Thyme--Streamline-Freehand.svg",
+    "light": "oklch(50% 0.08 145)",
+    "dark": "oklch(78% 0.09 145)"
+  },
+  "lemon": {
+    "file": "Fruit-Lemon--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.11 98)",
+    "dark": "oklch(89% 0.16 102)"
+  },
+  "vegetable stock cube": {
+    "file": "Stove-Boiling-Soup--Streamline-Freehand.svg",
+    "light": "oklch(54% 0.11 105)",
+    "dark": "oklch(81% 0.13 105)"
+  },
+  "dry white wine": {
+    "file": "Wine-Glass--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.1 100)",
+    "dark": "oklch(88% 0.11 102)"
+  },
+  "vegan parmesan": {
+    "file": "Animal-Products-Cheese--Streamline-Freehand.svg",
+    "light": "oklch(56% 0.115 82)",
+    "dark": "oklch(86% 0.12 88)"
+  },
+  "spicy sprouts": {
+    "file": "Organic-Plant-Grow-Dirt--Streamline-Freehand.svg",
+    "light": "oklch(50% 0.15 350)",
+    "dark": "oklch(76% 0.14 350)"
+  },
+  "soy cream": {
+    "file": "Milk-Carton--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.07 105)",
+    "dark": "oklch(87% 0.07 105)"
+  },
+  "vegan butter": {
+    "file": "Appliances-Butter-Lid--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.11 110)",
+    "dark": "oklch(86% 0.12 110)"
+  },
+  "truffle oil": {
+    "file": "Oil-Olive--Streamline-Freehand.svg",
+    "light": "oklch(47% 0.06 75)",
+    "dark": "oklch(76% 0.07 80)"
+  },
+  "pancetta": {
+    "file": "Restaurant-Reservation-Bacon-Meat-Statiion--Streamline-Freehand.svg",
+    "light": "oklch(56% 0.18 18)",
+    "dark": "oklch(77% 0.13 16)"
+  },
+  "gluten-free gnocchi": {
+    "file": "Pasta-Bowl--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.09 85)",
+    "dark": "oklch(85% 0.09 88)"
+  },
+  "sun-dried tomatoes": {
+    "file": "Vegetables-Tomato-Slice--Streamline-Freehand.svg",
+    "light": "oklch(49% 0.17 28)",
+    "dark": "oklch(74% 0.15 30)"
+  },
+  "scallop": {
+    "file": "Seafood-Shell--Streamline-Freehand.svg",
+    "light": "oklch(56% 0.1 45)",
+    "dark": "oklch(83% 0.08 50)"
+  },
+  "vegan scallops": {
+    "file": "Seafood-Shell--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.09 110)",
+    "dark": "oklch(83% 0.09 110)"
+  },
+  "white beans": {
+    "file": "Vegetable-Kidney-Bean--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.05 80)",
+    "dark": "oklch(88% 0.04 85)"
+  },
+  "nduja": {
+    "file": "Breakfast-German-Sausage--Streamline-Freehand.svg",
+    "light": "oklch(51% 0.19 30)",
+    "dark": "oklch(74% 0.155 32)"
+  },
+  "chicken stock": {
+    "file": "Stove-Boiling-Soup--Streamline-Freehand.svg",
+    "light": "oklch(56% 0.115 80)",
+    "dark": "oklch(83% 0.13 82)"
+  },
+  "sherry vinegar": {
+    "file": "Oil-Bottle-1--Streamline-Freehand.svg",
+    "light": "oklch(47% 0.11 45)",
+    "dark": "oklch(75% 0.11 50)"
+  },
+  "neutral oil": {
+    "file": "Oil-Bottle-1--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.11 98)",
+    "dark": "oklch(87% 0.13 100)"
+  },
+  "sweet potato mash": {
+    "file": "Vegetable-Sweet-Potato-Yam--Streamline-Freehand.svg",
+    "light": "oklch(56% 0.145 50)",
+    "dark": "oklch(79% 0.13 58)"
+  },
+  "sweet potato": {
+    "file": "Vegetable-Sweet-Potato-Yam--Streamline-Freehand.svg",
+    "light": "oklch(53% 0.15 42)",
+    "dark": "oklch(75% 0.14 48)"
+  },
+  "nutritional yeast": {
+    "file": "Seasoning-Food-Bowl--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.11 90)",
+    "dark": "oklch(87% 0.14 95)"
+  },
+  "smoked paprika": {
+    "file": "Seasoning-Food-Bowl--Streamline-Freehand.svg",
+    "light": "oklch(50% 0.17 33)",
+    "dark": "oklch(74% 0.16 36)"
+  },
+  "garam masala": {
+    "file": "Seasoning-Food-Bowl--Streamline-Freehand.svg",
+    "light": "oklch(46% 0.09 58)",
+    "dark": "oklch(75% 0.1 62)"
+  },
+  "oat milk": {
+    "file": "Milk-Carton--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.08 75)",
+    "dark": "oklch(84% 0.07 80)"
+  },
+  "chickpeas": {
+    "file": "Vegetable-Lima-Bean--Streamline-Freehand.svg",
+    "light": "oklch(56% 0.1 78)",
+    "dark": "oklch(84% 0.1 82)"
+  },
+  "cumin": {
+    "file": "Seasoning-Food-Bowl--Streamline-Freehand.svg",
+    "light": "oklch(50% 0.08 72)",
+    "dark": "oklch(77% 0.09 76)"
+  },
+  "green asparagus spear": {
+    "file": "Vegetables-Asparagus--Streamline-Freehand.svg",
+    "light": "oklch(52% 0.13 135)",
+    "dark": "oklch(79% 0.15 132)"
+  },
+  "pine nuts": {
+    "file": "Gardening-Seed-Hand--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.09 78)",
+    "dark": "oklch(86% 0.08 85)"
+  },
+  "cauliflower": {
+    "file": "Vegetables-Cauliflower--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.05 100)",
+    "dark": "oklch(90% 0.05 100)"
+  },
+  "curry powder": {
+    "file": "Seasoning-Food-Bowl--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.11 85)",
+    "dark": "oklch(83% 0.15 88)"
+  },
+  "turmeric": {
+    "file": "Seasoning-Food-Bowl--Streamline-Freehand.svg",
+    "light": "oklch(56% 0.12 68)",
+    "dark": "oklch(81% 0.16 75)"
+  },
+  "cayenne pepper": {
+    "file": "Seasoning-Chilli--Streamline-Freehand.svg",
+    "light": "oklch(56% 0.19 35)",
+    "dark": "oklch(74% 0.16 38)"
+  },
+  "maple syrup": {
+    "file": "Season-Autumn-Fall--Streamline-Freehand.svg",
+    "light": "oklch(52% 0.14 48)",
+    "dark": "oklch(76% 0.14 55)"
+  },
+  "sriracha": {
+    "file": "Oil-Bottle--Streamline-Freehand.svg",
+    "light": "oklch(56% 0.21 28)",
+    "dark": "oklch(74% 0.155 28)"
+  },
+  "butternut squash": {
+    "file": "Vegetables-Butternut-Slice--Streamline-Freehand.svg",
+    "light": "oklch(56% 0.13 58)",
+    "dark": "oklch(81% 0.14 68)"
+  },
+  "mirin": {
+    "file": "Champagne-Bottle--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.1 82)",
+    "dark": "oklch(85% 0.11 85)"
+  },
+  "sushi vinegar": {
+    "file": "Oil-Bottle-1--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.06 110)",
+    "dark": "oklch(87% 0.06 110)"
+  },
+  "orange": {
+    "file": "Fruit-Orange-Grapefruit-1--Streamline-Freehand.svg",
+    "light": "oklch(57% 0.15 50)",
+    "dark": "oklch(78% 0.155 60)"
+  },
+  "pumpkin seeds": {
+    "file": "Gardening-Seed-Hand--Streamline-Freehand.svg",
+    "light": "oklch(51% 0.1 130)",
+    "dark": "oklch(79% 0.12 128)"
+  },
+  "steak": {
+    "file": "Barbecue-Steak--Streamline-Freehand.svg",
+    "light": "oklch(50% 0.17 22)",
+    "dark": "oklch(74% 0.15 22)"
+  },
+  "dark brown sugar": {
+    "file": "Alternative-Food-Sugar-Amount--Streamline-Freehand.svg",
+    "light": "oklch(44% 0.08 50)",
+    "dark": "oklch(74% 0.09 55)"
+  },
+  "cornflour": {
+    "file": "Cake-Sifter--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.08 95)",
+    "dark": "oklch(90% 0.08 98)"
+  },
+  "dark gluten-free soy sauce": {
+    "file": "Sauce-Shoyu-Japanese--Streamline-Freehand.svg",
+    "light": "oklch(36% 0.06 40)",
+    "dark": "oklch(73% 0.06 42)"
+  },
+  "light gluten-free soy sauce": {
+    "file": "Sauce-Shoyu-Japanese--Streamline-Freehand.svg",
+    "light": "oklch(49% 0.1 55)",
+    "dark": "oklch(77% 0.11 60)"
+  },
+  "rice vinegar": {
+    "file": "Oil-Bottle-1--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.05 90)",
+    "dark": "oklch(89% 0.05 95)"
+  },
+  "gluten-free ketjap manis": {
+    "file": "Sauce-Shoyu-Japanese--Streamline-Freehand.svg",
+    "light": "oklch(38% 0.08 30)",
+    "dark": "oklch(73% 0.09 32)"
+  },
+  "red chilli": {
+    "file": "Seasoning-Chilli--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.22 27)",
+    "dark": "oklch(74% 0.155 26)"
+  },
+  "lactose-free mayonnaise": {
+    "file": "Oil-Bottle--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.08 98)",
+    "dark": "oklch(91% 0.08 100)"
+  },
+  "fresh wasabi": {
+    "file": "Vegetable-Wasabi-Plant--Streamline-Freehand.svg",
+    "light": "oklch(52% 0.13 132)",
+    "dark": "oklch(80% 0.16 130)"
+  },
+  "sushi-grade salmon": {
+    "file": "Seafood-Salmon-Fillet--Streamline-Freehand.svg",
+    "light": "oklch(57% 0.16 38)",
+    "dark": "oklch(77% 0.14 40)"
+  },
+  "plant-based salmon": {
+    "file": "Seafood-Salmon-Fillet--Streamline-Freehand.svg",
+    "light": "oklch(57% 0.15 48)",
+    "dark": "oklch(80% 0.13 55)"
+  },
+  "prosecco": {
+    "file": "Champagne-Glass--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.11 90)",
+    "dark": "oklch(87% 0.12 95)"
+  },
+  "vodka": {
+    "file": "Champagne-Bottle--Streamline-Freehand.svg",
+    "light": "oklch(53% 0.06 235)",
+    "dark": "oklch(84% 0.06 230)"
+  },
+  "lemon sorbet": {
+    "file": "Ice-Cream-Sundae-Bowl--Streamline-Freehand.svg",
+    "light": "oklch(55% 0.11 100)",
+    "dark": "oklch(91% 0.13 105)"
+  }
+}

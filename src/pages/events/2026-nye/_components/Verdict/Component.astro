@@ -1,0 +1,102 @@
+---
+import { EVENT_HOME } from "../../../../../server/event";
+import { CONTENT_NAMES, type Verdict, type VerdictKind } from "../../_menu/diets";
+import { DISHES, type Dish } from "../../_menu/menu";
+import Icon from "../Icon/Component.astro";
+
+interface Props {
+  dish: Dish;
+  verdict: Verdict;
+}
+
+const { dish, verdict } = Astro.props;
+const list = new Intl.ListFormat("nl");
+const isOne = (names: string[]) => names.length === 1;
+const findDish = (id: string | undefined) => DISHES.find((other) => other.id === id);
+
+interface Row {
+  icon: VerdictKind;
+  who: string;
+  what: string;
+  /** Another dish, which follows the text. */
+  link?: Dish;
+  after?: string;
+}
+
+const rows: Row[] = [
+  ...(verdict.only
+    ? [
+        {
+          icon: "own" as const,
+          who: `Alleen voor ${list.format(verdict.only)}`,
+          what: "in plaats van",
+          link: findDish(dish.replaces),
+        },
+      ]
+    : []),
+  ...verdict.cannot.map(({ diner, because }) => ({
+    icon: "cannot" as const,
+    who: diner,
+    what: `eet dit niet: ${list.format(because.map((content) => CONTENT_NAMES[content]))}`,
+  })),
+  ...verdict.replaced.map(({ diners, dish, note }) => ({
+    icon: "own" as const,
+    who: list.format(diners),
+    what: `${isOne(diners) ? "krijgt" : "krijgen"} iets anders:`,
+    link: findDish(dish),
+    after: note,
+  })),
+  ...verdict.own.map(({ diners, note }) => ({
+    icon: "own" as const,
+    who: list.format(diners),
+    what: `${isOne(diners) ? "krijgt" : "krijgen"} een eigen versie. ${note}`,
+  })),
+  ...verdict.asked.map(({ diners, note }) => ({
+    icon: "asked" as const,
+    who: `Navragen bij ${list.format(diners)}:`,
+    what: note,
+  })),
+];
+---
+
+<div data-component="dinner-verdict">
+  <h2 class="sr-only">Wie kan dit eten?</h2>
+  {rows.length === 0 && <p>Iedereen kan dit eten.</p>}
+  {rows.length > 0 && (
+    <ul role="list">
+      {rows.map(({ icon, who, what, link, after }) => (
+        <li class:list={{ "--cannot": icon === "cannot" }}>
+          <Icon name={icon} />
+          <p>
+            <strong>{who}</strong> {what}{" "}
+            {link && (
+              <a href={`${EVENT_HOME}recipes/${link.id}`}>{link.name.toLowerCase()}</a>
+            )}
+            {after && `. ${after}`}
+          </p>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>
+
+<style>
+  [data-component="dinner-verdict"] {
+    margin-block: 1.1rem 0;
+    padding: 0.7rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--dinner-card);
+    font-size: 1.05rem;
+    line-height: 1.45;
+
+    & li {
+      display: flex;
+      gap: 0.85rem;
+      padding-block: 0.5rem;
+
+      &.--cannot {
+        color: var(--dinner-no);
+      }
+    }
+  }
+</style>

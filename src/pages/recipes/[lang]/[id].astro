@@ -10,6 +10,8 @@ import { getRecipes, type Recipe } from "../../../components/Recipes/recipes";
 import type { RecipeFrontmatter } from "../../../components/Recipes/remark-ingredients";
 import Servings from "../../../components/Recipes/Servings.astro";
 import Share from "../../../components/Recipes/Share.astro";
+import Sources from "../../../components/Recipes/Sources.astro";
+import Timer from "../../../components/Recipes/Timer/Component.astro";
 import LinkPreview from "../../../components/LinkPreview.astro";
 import HtmlLayout from "../../../layouts/HtmlLayout.astro";
 import "../../../styles/transitions.css";
@@ -28,7 +30,7 @@ interface Props {
 const { lang, slug, entry } = Astro.props.recipe;
 const t = locales[lang];
 const otherLocales = localeList.filter((other) => other !== lang);
-const { title, description, difficulty, minutes, servings, diet } = entry.data;
+const { title, description, difficulty, minutes, servings, diet, sources } = entry.data;
 const { Content, remarkPluginFrontmatter } = await render(entry);
 const { ingredients, steps } = remarkPluginFrontmatter as RecipeFrontmatter;
 
@@ -65,6 +67,7 @@ const structuredData = {
   totalTime: `PT${minutes}M`,
   recipeYield: people,
   suitableForDiet: SCHEMA_DIETS[diet],
+  isBasedOn: sources?.map(({ url }) => url),
   recipeIngredient: ingredients.map((ingredient) =>
     formatIngredient(ingredient, 1, { lang, metric: true }),
   ),
@@ -162,8 +165,9 @@ const structuredData = {
 
       <section aria-labelledby="steps">
         <h2 id="steps">{t.recipe.steps}</h2>
-        <Content components={{ Ingredient, IngredientReference }} />
+        <Content components={{ Ingredient, IngredientReference, Timer }} />
       </section>
+      {sources && <Sources sources={sources} />}
     </article>
   </main>
 </HtmlLayout>

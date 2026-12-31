@@ -1,0 +1,43 @@
+---
+import { EVENT_HOME } from "../../../../../server/event";
+import { sendLoginLink } from "../../../../../server/login";
+import { publicOrigin } from "../../../../../server/origin";
+import Welcome from "../../_components/Welcome/Component.astro";
+
+export const prerender = false;
+
+const { netlify, visitor } = Astro.locals;
+if (visitor) {
+  return Astro.redirect(EVENT_HOME);
+}
+
+const isSent = Astro.request.method === "POST";
+if (isSent) {
+  const form = await Astro.request.formData();
+  const sending = sendLoginLink(String(form.get("email")), publicOrigin(Astro)).catch(
+    (error: unknown) => console.error("The login mail failed", error),
+  );
+  // If the page waited for the mail, its response time would show which address is right.
+  netlify.context.waitUntil(sending);
+}
+const hasEnded = Astro.url.searchParams.has("ended");
+---
+
+{isSent ? (
+  <Welcome title="Kijk in je mail">
+    <p>Als het adres klopt, is er een inloglink onderweg. Die is 15 minuten geldig.</p>
+  </Welcome>
+) : (
+  <Welcome title={hasEnded ? "Je hebt geen toegang meer" : "Oud & Nieuw"}>
+    <p>
+      {hasEnded
+        ? "Ben je te gast? Vraag om een nieuwe link of QR-code."
+        : "Ben je te gast? Open de link of scan de QR-code die je hebt gekregen."}
+    </p>
+    <form method="post" action={`${EVENT_HOME}login`}>
+      <label for="email">E-mailadres van de gastheer</label>
+      <input id="email" name="email" type="email" autocomplete="email" required />
+      <button class="button --primary pressable">Stuur me een inloglink</button>
+    </form>
+  </Welcome>
+)}

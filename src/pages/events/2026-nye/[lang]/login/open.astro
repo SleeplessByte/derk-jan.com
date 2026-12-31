@@ -1,0 +1,55 @@
+---
+import { EVENT_HOME } from "../../../../../server/event";
+import { isLoginLink, openLoginLink } from "../../../../../server/login";
+import { startSession } from "../../../../../server/visitors";
+import Welcome from "../../_components/Welcome/Component.astro";
+import { readHosts } from "../../_server/guest-list";
+
+export const prerender = false;
+
+const hosts = await readHosts();
+let token = Astro.url.searchParams.get("token");
+
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const host = hosts.find(({ id }) => id === form.get("host"));
+  token = String(form.get("token"));
+  if (host) {
+    const session = await openLoginLink(token, host.id);
+    if (session) {
+      startSession(Astro.cookies, session.token, session.expires);
+      return Astro.redirect(EVENT_HOME, 303);
+    }
+  }
+}
+
+// Only a link that works shows the names of the hosts.
+const isValid = token !== null && (await isLoginLink(token));
+---
+
+{!isValid && (
+  <Welcome title="Deze link is verlopen">
+    <p>Een inloglink werkt één keer en is 15 minuten geldig.</p>
+    <p>
+      <a href={`${EVENT_HOME}login`}>Vraag een nieuwe aan</a>
+    </p>
+  </Welcome>
+)}
+{isValid && hosts.length === 0 && (
+  <Welcome title="Er is nog geen gastenlijst">
+    <p>Zet die eerst in de database, en open daarna deze link opnieuw.</p>
+  </Welcome>
+)}
+{isValid && hosts.length > 0 && (
+  <Welcome title="Selecteer wie jij bent">
+    {/* Mail scanners open links, but do not press buttons. */}
+    <form method="post" action={`${EVENT_HOME}login/open`}>
+      <input type="hidden" name="token" value={token} />
+      {hosts.map(({ id, name }) => (
+        <button name="host" value={id} class="button pressable">
+          {name}
+        </button>
+      ))}
+    </form>
+  </Welcome>
+)}

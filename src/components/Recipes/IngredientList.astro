@@ -2,6 +2,7 @@
 import { formatIngredient, type IngredientData } from "./amount";
 import { localeOf, locales } from "./i18n";
 import IngredientButton from "./IngredientButton.astro";
+import IngredientNote from "./IngredientNote.astro";
 
 interface Props {
   ingredients: IngredientData[];
@@ -21,6 +22,7 @@ const t = locales[lang].highlight;
             {formatIngredient(ingredient, 1, { lang, metric: true })}
           </span>
         </IngredientButton>
+        <IngredientNote id={ingredient.id} />
       </li>
     ))}
   </ul>
@@ -37,6 +39,12 @@ const t = locales[lang].highlight;
 
     & > li {
       padding-inline-start: 0;
+
+      /* Under the name instead of under the icon. */
+      & > :global([data-component="ingredient-note"]) {
+        display: block;
+        margin-inline-start: 2.1em;
+      }
     }
   }
 </style>

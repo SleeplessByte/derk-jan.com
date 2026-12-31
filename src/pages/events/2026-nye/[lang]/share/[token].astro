@@ -1,0 +1,69 @@
+---
+import { EVENT_HOME } from "../../../../../server/event";
+import { isShareActive, joinShare, NAME_LENGTH } from "../../../../../server/shares";
+import { startSession } from "../../../../../server/visitors";
+import Welcome from "../../_components/Welcome/Component.astro";
+import { findOnGuestList, isWrongName } from "../../_server/guest-list";
+
+export const prerender = false;
+
+// This also keeps the owner from becoming a guest of their own link.
+if (Astro.locals.visitor) {
+  return Astro.redirect(EVENT_HOME);
+}
+
+const token = Astro.params.token!;
+let isOpen = await isShareActive(token);
+let typed: string | undefined;
+let problem: string | undefined;
+
+if (isOpen && Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  typed = String(form.get("name")).trim().slice(0, NAME_LENGTH);
+  const guest = await findOnGuestList(typed);
+  if (await isWrongName(typed)) {
+    problem = "Zo noemen we jou niet.";
+  } else if (guest) {
+    const session = await joinShare(token, guest.id);
+    if (session) {
+      startSession(Astro.cookies, session.token, session.expires);
+      return Astro.redirect(EVENT_HOME, 303);
+    }
+    isOpen = false;
+  } else {
+    problem =
+      "Deze naam staat niet op de gastenlijst. Vul alleen je voornaam in, of vraag het aan de gastheer.";
+  }
+}
+---
+
+{isOpen ? (
+  <Welcome title="Kom binnen">
+    <p>We koken vanavond samen. Hoe heet je?</p>
+    <form method="post">
+      <label for="name">Je voornaam</label>
+      <input
+        id="name"
+        name="name"
+        maxlength={NAME_LENGTH}
+        autocomplete="given-name"
+        pattern=".*\S.*"
+        title="Vul je naam in"
+        value={typed}
+        aria-invalid={problem ? "true" : undefined}
+        aria-describedby={problem ? "name-error" : undefined}
+        required
+      />
+      {problem && (
+        <p id="name-error" class="error" role="alert">
+          {problem}
+        </p>
+      )}
+      <button class="button --primary pressable">Naar het menu</button>
+    </form>
+  </Welcome>
+) : (
+  <Welcome title="Deze link werkt niet meer">
+    <p>Vraag om een nieuwe link of QR-code.</p>
+  </Welcome>
+)}

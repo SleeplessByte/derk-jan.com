@@ -1,0 +1,22 @@
+<svg data-component="dinner-ornament" viewBox="0 0 120 12" aria-hidden="true">
+  <path class="lines" d="M0 6H48M72 6H120"></path>
+  <path class="diamond" d="M60 1L65 6L60 11L55 6Z"></path>
+</svg>
+
+<style>
+  [data-component="dinner-ornament"] {
+    display: block;
+    inline-size: 7.5rem;
+    margin-inline: auto;
+    fill: none;
+
+    & > .lines {
+      stroke: var(--dinner-rule);
+    }
+
+    & > .diamond {
+      stroke: var(--dinner-gold);
+      stroke-width: 1.5;
+    }
+  }
+</style>

@@ -1,0 +1,452 @@
+---
+import "../theme.css";
+import { messagesFor } from "../i18n";
+
+interface Props {
+  /** Where the recipes are, for the links: the id of a recipe comes after it. */
+  recipes: string;
+}
+
+const { recipes } = Astro.props;
+const t = messagesFor(Astro.params.lang).timer;
+
+// Astro only types WAI-ARIA 1.2 roles; this one is from the Graphics ARIA module.
+const iconRole: Record<string, string> = { role: "graphics-symbol" };
+---
+
+<div
+  data-component="timer-bar"
+  data-recipes={recipes}
+  data-messages={JSON.stringify(t)}
+  hidden
+>
+  <section class="panel" aria-labelledby="timer-bar-title">
+    <h2 id="timer-bar-title" class="sr-only">
+      {t.title}
+    </h2>
+    <button type="button" class="command sound pressable" hidden>
+      {t.sound}
+    </button>
+    <p class="connection" role="status"></p>
+    <div id="timer-bar-all">
+      <ul class="timers" role="list"></ul>
+      <form hidden>
+        <fieldset>
+          <legend>{t.form.legend}</legend>
+          <div class="fields">
+            <div class="field --wide">
+              <label for="timer-bar-label">{t.form.label}</label>
+              <input
+                id="timer-bar-label"
+                name="label"
+                type="text"
+                maxlength="80"
+                autocomplete="off"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="timer-bar-minutes">{t.form.minutes}</label>
+              <input
+                id="timer-bar-minutes"
+                name="minutes"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                max="1440"
+                required
+              />
+            </div>
+            <button type="submit" class="command --main pressable">
+              {t.form.start}
+            </button>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+    <p class="problem" role="status"></p>
+    <div class="summary">
+      <div class="next timer">
+        <p class="clock"></p>
+        <div class="about">
+          <p class="name"></p>
+          <p class="state"></p>
+        </div>
+        <button type="button" class="pause pressable">
+          <svg class="pausing" viewBox="0 0 20 20" {...iconRole}>
+            <title></title>
+            <path d="M5.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75A.75.75 0 0 0 7.25 3h-1.5ZM12.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75a.75.75 0 0 0-.75-.75h-1.5Z"></path>
+          </svg>
+          <svg class="playing" viewBox="0 0 20 20" {...iconRole}>
+            <title></title>
+            <path d="M6.3 2.841A1.5 1.5 0 0 0 4 4.11v11.78a1.5 1.5 0 0 0 2.3 1.269l9.344-5.89a1.5 1.5 0 0 0 0-2.538L6.3 2.84Z"></path>
+          </svg>
+        </button>
+      </div>
+      <button
+        type="button"
+        class="command expand pressable"
+        aria-expanded="false"
+        aria-controls="timer-bar-all"
+      ></button>
+    </div>
+    <p class="changes sr-only" role="status"></p>
+    <p class="finished sr-only" role="alert"></p>
+  </section>
+
+  <template>
+    <li class="timer">
+      <p class="clock">
+        <svg class="bell" viewBox="0 0 20 20" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M10 2a6 6 0 0 0-6 6c0 1.887-.454 3.665-1.257 5.234a.75.75 0 0 0 .515 1.076 32.91 32.91 0 0 0 3.256.508 3.5 3.5 0 0 0 6.972 0 32.903 32.903 0 0 0 3.256-.508.75.75 0 0 0 .515-1.076A11.448 11.448 0 0 1 16 8a6 6 0 0 0-6-6ZM8.05 14.943a33.54 33.54 0 0 0 3.9 0 2 2 0 0 1-3.9 0Z"
+          ></path>
+        </svg>
+        <span class="time"></span>
+      </p>
+      <div class="about">
+        <p class="name"></p>
+        <p class="origin">
+          <span class="state"></span>
+        </p>
+      </div>
+      <button type="button" class="pause pressable">
+        <svg class="pausing" viewBox="0 0 20 20" {...iconRole}>
+          <title></title>
+          <path d="M5.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75A.75.75 0 0 0 7.25 3h-1.5ZM12.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75a.75.75 0 0 0-.75-.75h-1.5Z"></path>
+        </svg>
+        <svg class="playing" viewBox="0 0 20 20" {...iconRole}>
+          <title></title>
+          <path d="M6.3 2.841A1.5 1.5 0 0 0 4 4.11v11.78a1.5 1.5 0 0 0 2.3 1.269l9.344-5.89a1.5 1.5 0 0 0 0-2.538L6.3 2.84Z"></path>
+        </svg>
+      </button>
+      <button type="button" class="command more pressable" aria-expanded="false">
+        {t.more}
+        <span class="label sr-only"></span>
+      </button>
+      <div class="actions">
+        <button type="button" class="command stop pressable">
+          <span class="text">{t.stop}</span>
+          <span class="label sr-only"></span>
+        </button>
+        <button type="button" class="command extend pressable">
+          {t.extend}
+          <span class="label sr-only"></span>
+        </button>
+        <button type="button" class="command restart pressable">
+          {t.restart}
+          <span class="label sr-only"></span>
+        </button>
+      </div>
+    </li>
+  </template>
+</div>
+
+<script>
+  import { setupTimerBar } from "./timer-bar";
+
+  document.addEventListener("astro:page-load", setupTimerBar);
+</script>
+
+<style>
+  /* The script sets --timer-bar-size to the height of the panel. */
+  :global(html) {
+    scroll-padding-block-end: var(--timer-bar-size, 0);
+  }
+
+  [data-component="timer-bar"] {
+    /* Keeps the end of the page free, because the panel is out of the flow. */
+    block-size: var(--timer-bar-size);
+
+    @media print {
+      display: none;
+    }
+
+    & p {
+      margin: 0;
+    }
+
+    & .panel {
+      position: fixed;
+      inset-inline: 0;
+      inset-block-end: 0;
+      z-index: 20;
+      max-block-size: 100dvh;
+      overflow-y: auto;
+      padding: 0.25rem max(1rem, calc((100% - 40rem) / 2));
+      padding-block-end: max(0.25rem, env(safe-area-inset-bottom));
+      border-block-start: 1px solid var(--recipe-line);
+      background: var(--recipe-ground);
+      color: var(--recipe-text);
+      font-size: 1rem;
+      line-height: 1.4;
+
+      /* A zoomed page or a phone on its side has to keep room for the recipe. */
+      @media (height < 30rem) {
+        max-block-size: 60dvh;
+      }
+    }
+
+    & button,
+    & input,
+    & a {
+      &:focus-visible {
+        outline: 2px solid var(--recipe-ring);
+        outline-offset: -2px;
+      }
+    }
+
+    & .command {
+      min-block-size: 2.75rem;
+      min-inline-size: 2.75rem;
+      padding-inline: 0.5rem;
+      border-radius: 0.375rem;
+      font-weight: 600;
+      cursor: pointer;
+
+      &.--main {
+        padding-inline: 1.25rem;
+        background: var(--recipe-accent);
+        color: var(--recipe-on-accent);
+
+        &:focus-visible {
+          outline-offset: 2px;
+        }
+      }
+    }
+
+    & .sound {
+      display: block;
+      margin-inline: auto;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    & .connection,
+    & .problem {
+      text-align: center;
+
+      &:not(:empty) {
+        padding-block: 0.5rem;
+      }
+    }
+
+    & .connection {
+      color: var(--recipe-muted);
+    }
+
+    & .problem {
+      font-weight: 600;
+    }
+
+    & .timer {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      align-items: center;
+      column-gap: 0.75rem;
+
+      & > .clock {
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+        min-inline-size: 5.5rem;
+        font-size: 1.875rem;
+        font-weight: 700;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+
+        & > .bell {
+          inline-size: 1.5rem;
+          block-size: 1.5rem;
+        }
+      }
+
+      & > .about {
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+
+        & > .name {
+          font-weight: 600;
+        }
+
+        & > .origin,
+        & > .state {
+          color: var(--recipe-muted);
+          font-size: 0.9375rem;
+        }
+
+        & :global(.dish) {
+          display: inline-block;
+          min-block-size: 1.5rem;
+          margin-inline-end: 0.5rem;
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+        }
+      }
+
+      & > .pause {
+        display: grid;
+        place-items: center;
+        inline-size: 2.75rem;
+        block-size: 2.75rem;
+        border-radius: 0.375rem;
+        cursor: pointer;
+
+        /* The display above would override the hidden attribute. */
+        &[hidden] {
+          display: none;
+        }
+
+        & > .playing {
+          display: none;
+        }
+      }
+
+      & svg {
+        inline-size: 1.75rem;
+        block-size: 1.75rem;
+        fill: currentColor;
+      }
+
+      &:not(.--finished) .bell {
+        display: none;
+      }
+
+      &.--paused {
+        & > .clock {
+          font-weight: 400;
+          color: var(--recipe-muted);
+        }
+
+        & > .pause {
+          & > .pausing {
+            display: none;
+          }
+
+          & > .playing {
+            display: block;
+          }
+        }
+      }
+
+      &.--ringing > .clock > .bell {
+        transform-origin: top;
+
+        @media (prefers-reduced-motion: no-preference) {
+          animation: timer-bar-bell 0.5s ease-in-out infinite alternate;
+        }
+      }
+
+      /* 20rem is a phone at 125% zoom. */
+      @media (width < 22.5rem) {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+
+        & > .about {
+          grid-row: 2;
+          grid-column: 1 / -1;
+        }
+      }
+    }
+
+    & .timers > .timer {
+      padding-block: 0.625rem;
+      border-block-end: 1px solid var(--recipe-line);
+
+      & > .actions {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 0.5rem;
+        margin-inline: -0.5rem;
+
+        &[hidden] {
+          display: none;
+        }
+      }
+
+      &.--finished > .actions {
+        margin: 0.375rem 0 0;
+      }
+    }
+
+    & .summary {
+      position: sticky;
+      inset-block-end: -0.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      column-gap: 0.5rem;
+      background: var(--recipe-ground);
+
+      & > .next {
+        flex: 1 1 10rem;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        border-radius: 0.375rem;
+        cursor: pointer;
+
+        & > .clock {
+          min-inline-size: 0;
+          font-size: 1.5rem;
+        }
+
+        &[hidden] {
+          display: none;
+        }
+      }
+    }
+
+    & form {
+      padding-block: 0.75rem;
+      border-block-end: 1px solid var(--recipe-line);
+    }
+
+    & legend {
+      font-weight: 600;
+    }
+
+    & .fields {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+
+    & .field {
+      flex: 1 1 5rem;
+
+      &.--wide {
+        flex: 3 1 9rem;
+      }
+
+      & > label {
+        color: var(--recipe-muted);
+        font-size: 0.9375rem;
+      }
+
+      /* Below 1rem, an iPhone zooms in on the field. */
+      & > input {
+        inline-size: 100%;
+        min-block-size: 2.75rem;
+        padding: 0.25rem 0.5rem;
+        border: 0;
+        border-block-end: 1px solid var(--recipe-edge);
+        background: transparent;
+        color: inherit;
+        font-size: 1rem;
+      }
+    }
+  }
+
+  @keyframes timer-bar-bell {
+    from {
+      rotate: -14deg;
+    }
+
+    to {
+      rotate: 14deg;
+    }
+  }
+</style>

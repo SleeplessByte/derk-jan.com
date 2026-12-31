@@ -1,16 +1,21 @@
 ---
 import type { IngredientId } from "./i18n";
 import IngredientButton from "./IngredientButton.astro";
+import IngredientNote from "./IngredientNote.astro";
 
 /** Set by remark-ingredients.ts. */
 interface Props {
   icon: IngredientId;
   name: string;
+  /** The name, its plural, or another word for it. */
+  text: string;
+  note: "yes" | "no";
 }
 
-const { icon, name } = Astro.props;
+const { icon, name, text, note } = Astro.props;
 ---
 
 <IngredientButton icon={icon} name={name} variant="inline">
-  <strong>{name}</strong>
+  <strong>{text}</strong>
 </IngredientButton>
+{note === "yes" && <IngredientNote id={icon} />}

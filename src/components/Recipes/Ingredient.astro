@@ -2,6 +2,7 @@
 import { formatIngredient, type IngredientData } from "./amount";
 import { localeOf } from "./i18n";
 import IngredientButton from "./IngredientButton.astro";
+import IngredientNote from "./IngredientNote.astro";
 
 interface Props {
   /** The ingredient as JSON, from remark-ingredients.ts. */
@@ -16,3 +17,4 @@ const ingredient = JSON.parse(data) as IngredientData;
 <IngredientButton icon={ingredient.id} name={ingredient.name} variant="inline">
   <strong data-ingredient={data}>{formatIngredient(ingredient, 1, { lang })}</strong>
 </IngredientButton>
+<IngredientNote id={ingredient.id} />

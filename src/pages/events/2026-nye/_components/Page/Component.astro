@@ -1,0 +1,139 @@
+---
+import { Font } from "astro:assets";
+import TimerBar from "../../../../../components/Recipes/TimerBar/Component.astro";
+import HtmlLayout from "../../../../../layouts/HtmlLayout.astro";
+import { EVENT_HOME, EVENT_LANG } from "../../../../../server/event";
+import Live from "../Live/Component.astro";
+
+interface Props {
+  title: string;
+  "disable-client-router"?: boolean;
+}
+
+const { title, "disable-client-router": disableClientRouter } = Astro.props;
+---
+
+<HtmlLayout
+  title={title}
+  description="Het menu van Oud & Nieuw."
+  lang={EVENT_LANG}
+  theme-color="#16213e"
+  disable-client-router={disableClientRouter}
+>
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+    <Font cssVariable="--font-caslon-display" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-caslon-text" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-gelasio" preload={[{ subset: "latin" }]} />
+  </Fragment>
+  <div data-component="dinner-page">
+    <slot />
+    {/* The login pages are for people without access. */}
+    {!disableClientRouter && (
+      <>
+        <Live />
+        <TimerBar recipes={`${EVENT_HOME}recipes/`} />
+      </>
+    )}
+  </div>
+</HtmlLayout>
+
+<style is:global>
+  /* On the root, so that the bar with timers and the dialogs can use it too. */
+  :root:has([data-component="dinner-page"]) {
+    --dinner-display: var(--font-caslon-display);
+    --dinner-text: var(--font-caslon-text);
+    --dinner-slanted: var(--font-gelasio);
+
+    --dinner-ground: light-dark(#eef1f6, #0b1222);
+    --dinner-card: light-dark(#ffffff, #111a2f);
+    --dinner-ink: light-dark(#16213e, #f2ecdc);
+    --dinner-soft: light-dark(#505b78, #b3bcd2);
+    --dinner-gold: light-dark(#7a5c10, #e5c97f);
+    --dinner-no: light-dark(#b3261e, #ff9a90);
+    --dinner-rule: light-dark(#b9a166, #8a7540);
+    --dinner-line: light-dark(#d5dae6, #2a3654);
+    --dinner-edge: light-dark(#6b7591, #8a96b5);
+    --dinner-here: light-dark(#f3ead0, #1d2947);
+    --dinner-field: light-dark(#ffffff, #18233d);
+    --dinner-button: light-dark(#16213e, #e5c97f);
+    --dinner-on-button: light-dark(#ffffff, #111a2f);
+
+    /* The animations that go on without an end use this. */
+    --dinner-motion: running;
+
+    &.--still {
+      --dinner-motion: paused;
+    }
+
+    --recipe-ground: var(--dinner-ground);
+    --recipe-text: var(--dinner-ink);
+    --recipe-muted: var(--dinner-soft);
+    --recipe-line: var(--dinner-line);
+    --recipe-edge: var(--dinner-edge);
+    --recipe-accent: var(--dinner-button);
+    --recipe-on-accent: var(--dinner-on-button);
+    --recipe-ring: var(--dinner-gold);
+    --recipe-no: var(--dinner-no);
+
+    background: var(--dinner-ground);
+  }
+
+  [data-component="dinner-page"] {
+    min-block-size: 100dvh;
+    background: var(--dinner-ground);
+    color: var(--dinner-ink);
+
+    & :focus-visible {
+      outline: 2px solid var(--dinner-gold);
+      outline-offset: 2px;
+    }
+
+    & a:any-link:not(.unstyled-link) {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--dinner-gold);
+      text-underline-offset: 0.2em;
+    }
+
+    & [data-component="timer-bar"] {
+      --recipe-ground: light-dark(#16213e, #1c2744);
+      --recipe-text: light-dark(#ffffff, #f2ecdc);
+      --recipe-muted: light-dark(#c3cbe0, #b3bcd2);
+      --recipe-line: #3a466b;
+      --recipe-edge: #8a96b5;
+      --recipe-accent: #ffd977;
+      --recipe-on-accent: #111a2f;
+      --recipe-ring: #ffd977;
+    }
+
+    & .quiet-button {
+      min-block-size: 2.75rem;
+      padding-inline: 0.5rem;
+      border-radius: 0.6rem;
+      color: var(--dinner-soft);
+      font-size: 0.9rem;
+      text-decoration: underline;
+      text-decoration-color: var(--dinner-edge);
+      text-underline-offset: 0.3em;
+      cursor: pointer;
+    }
+
+    & .button {
+      min-block-size: 2.75rem;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--dinner-edge);
+      border-radius: 0.6rem;
+      background: var(--dinner-field);
+      color: var(--dinner-ink);
+      font-weight: 600;
+      cursor: pointer;
+
+      &.--primary {
+        border-color: var(--dinner-button);
+        background: var(--dinner-button);
+        color: var(--dinner-on-button);
+      }
+    }
+  }
+</style>

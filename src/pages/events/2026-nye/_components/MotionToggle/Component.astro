@@ -1,0 +1,24 @@
+<button
+  type="button"
+  class="quiet-button pressable"
+  data-component="dinner-motion-toggle"
+>
+  Zet de animaties stil
+</button>
+
+<script>
+  import { setupMotionToggle } from "./motion-toggle";
+
+  document.addEventListener("astro:page-load", setupMotionToggle);
+</script>
+
+<style>
+  [data-component="dinner-motion-toggle"] {
+    display: block;
+    margin: 0.75rem auto 0;
+
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,222 @@
+---
+import "../theme.css";
+import { messagesFor } from "../i18n";
+
+interface Props {
+  /** The id of the recipe. The timers in the steps belong to it. */
+  dish: string;
+}
+
+const { dish } = Astro.props;
+const t = messagesFor(Astro.params.lang).cooking;
+
+const CHECK =
+  "M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z";
+---
+
+<div data-component="cooking-mode" data-dish={dish} data-messages={JSON.stringify(t)}>
+  <div class="top">
+    <slot name="heading" />
+    <label class="switch pressable" hidden>
+      <span class="box">
+        <input type="checkbox" />
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d={CHECK}></path>
+        </svg>
+      </span>
+      {t.label}
+    </label>
+  </div>
+  <div class="steps">
+    <slot />
+  </div>
+  <div class="controls" hidden>
+    <p>
+      <span class="position" role="status"></span>
+      <span class="asleep">{t.asleep}</span>
+    </p>
+    <button type="button" class="previous pressable">
+      {t.previous}
+    </button>
+    <button type="button" class="next pressable">
+      {t.next}
+    </button>
+  </div>
+  <template>
+    <span class="cooking-mode-mark">
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d={CHECK}></path>
+      </svg>
+      <span class="sr-only">{t.done}:</span>
+    </span>
+  </template>
+</div>
+
+<script>
+  import { setupCookingMode } from "./cooking-mode";
+
+  document.addEventListener("astro:page-load", setupCookingMode);
+</script>
+
+<style>
+  [data-component="cooking-mode"] {
+    & button:focus-visible {
+      outline: 2px solid var(--recipe-ring);
+      outline-offset: -2px;
+    }
+
+    & > .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+    }
+
+    & .switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-block-size: 2.75rem;
+      padding-inline: 0.9rem;
+      border: 1px solid var(--recipe-edge);
+      border-radius: 0.6rem;
+      color: var(--recipe-text);
+      font-weight: 600;
+      cursor: pointer;
+
+      &[hidden] {
+        display: none;
+      }
+
+      &:has(:focus-visible) {
+        outline: 2px solid var(--recipe-ring);
+        outline-offset: 2px;
+      }
+
+      & > .box {
+        display: grid;
+
+        & > * {
+          grid-area: 1 / 1;
+          inline-size: 1.25rem;
+          block-size: 1.25rem;
+          margin: 0;
+        }
+
+        & > input {
+          appearance: none;
+          border: 2px solid var(--recipe-accent);
+          border-radius: 0.3rem;
+          background: none;
+          box-shadow: none;
+          outline: none;
+          cursor: pointer;
+
+          &:checked {
+            background: var(--recipe-accent);
+          }
+        }
+
+        & > svg {
+          visibility: hidden;
+          fill: var(--recipe-on-accent);
+          pointer-events: none;
+        }
+
+        & > :checked + svg {
+          visibility: visible;
+        }
+      }
+    }
+
+    &.--on > .steps :global(ol > li) {
+      /* The site sets the margin of a list item with !important. */
+      padding-block: 0.625rem;
+      scroll-margin-block-start: 1rem;
+      color: var(--recipe-muted);
+      line-height: 1.5;
+      cursor: pointer;
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--recipe-text);
+        }
+      }
+    }
+
+    &.--on > .steps :global(ol > li[aria-current]) {
+      padding-block: 1.25rem;
+      color: var(--recipe-text);
+      font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+      line-height: 1.4;
+      cursor: auto;
+    }
+
+    & :global(.cooking-mode-mark > svg) {
+      display: inline-block;
+      inline-size: 1.25em;
+      block-size: 1.25em;
+      margin: 0 0.25em 0 0;
+      fill: var(--recipe-accent);
+      vertical-align: -0.25em;
+    }
+
+    & > .controls {
+      position: sticky;
+      inset-block-end: var(--timer-bar-size, 0);
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 0.5rem;
+      padding-block: 0.25rem;
+      border-block-start: 1px solid var(--recipe-line);
+      background: var(--recipe-ground);
+      color: var(--recipe-text);
+      font-size: 1rem;
+      line-height: 1.4;
+
+      &[hidden] {
+        display: none;
+      }
+
+      @media (height < 30rem) {
+        position: static;
+      }
+
+      & > p {
+        flex: 1 1 5rem;
+        margin: 0;
+
+        & > .asleep {
+          display: block;
+          color: var(--recipe-muted);
+          font-size: 0.875rem;
+
+          &[hidden] {
+            display: none;
+          }
+        }
+      }
+
+      & > button {
+        min-block-size: 3.5rem;
+        padding-inline: 0.75rem;
+        border-radius: 0.375rem;
+        font-size: clamp(1.125rem, 5vw, 1.25rem);
+        cursor: pointer;
+
+        &:disabled {
+          color: var(--recipe-muted);
+          cursor: auto;
+        }
+
+        &.next:not(:disabled) {
+          color: var(--recipe-accent);
+          font-weight: 700;
+        }
+      }
+    }
+  }
+</style>

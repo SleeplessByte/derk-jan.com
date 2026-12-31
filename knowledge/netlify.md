@@ -14,3 +14,13 @@
 
 - Netlify only detects forms in static HTML, when it deploys. Keep pages with a form prerendered.
 - Two pages can post to the same form `name`, and Netlify keeps one list of submissions. Keep the field names and values the same on both pages, in every language.
+
+## Database
+
+- Netlify applies the files in `netlify/database/migrations/` at every deploy. Never change a file that is applied; add a new one.
+- Deploy previews and branch deploys get a copy of the live database, so they have to stay off while it holds private data.
+- The database is in Frankfurt. The functions should be there too, which is a setting of the Netlify project.
+- `events`, `guests` and `guest_events` are for every event. `events.details` has what this repository may not have, such as an address. A person has one row in `guests`, with the diet, so that it is known at the next event. Deleting a person or an event deletes the rows in `guest_events` too.
+- `guest_events` can get more columns for an event that sends invitations: `invited_at`, `attended` and `thanked_at`.
+- The other tables are only for the [New Year's dinner](new-years-dinner-2026.md).
+- The site reads `NETLIFY_DB_URL`, which Netlify sets. `DATABASE_URL` in `.env` is only for scripts that write to the live database.

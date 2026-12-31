@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { localeOf, locales } from "./i18n";
+
+interface Props {
+  sources: NonNullable<CollectionEntry<"recipes">["data"]["sources"]>;
+}
+
+const { sources } = Astro.props;
+const lang = localeOf(Astro.params.lang);
+const t = locales[lang].recipe;
+const label = sources.length === 1 ? t.source : t.sources;
+
+// The names and the separators alternate.
+const parts = new Intl.ListFormat(lang)
+  .formatToParts(sources.map(({ name }) => name))
+  .map(({ type, value }, index) => ({
+    value,
+    url: type === "element" ? sources[index / 2].url : undefined,
+  }));
+---
+
+<p data-component="recipe-sources">
+  {label} {parts.map(({ value, url }) => (url ? <a href={url}>{value}</a> : value))}
+</p>

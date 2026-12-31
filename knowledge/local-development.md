@@ -5,7 +5,11 @@
 - `pnpm dev` serves http://localhost:4321. Astro does not start a second dev server in the same project, so use the one that runs. Do not stop or replace it without asking.
 - Restart it after a change to `netlify.toml`, which is only read at the start.
 - Astro restarts itself when `astro.config.mjs` changes, but not when a file that the config imports changes, such as a remark plugin. `touch astro.config.mjs` makes it reload.
+- After a change to the ingredient names in `i18n/`, recipes can come out empty, because the remark plugin still has the old names. Save `astro.config.mjs`, and the dev server restarts itself.
+- An action can keep using an old version of a file that it imports. Save `src/actions/index.ts` to load it again.
 - `MissingBlobsEnvironmentError`: the old Netlify emulation removed the blobs context of the new one. A [patch](../patches/@netlify__vite-plugin@3.0.1.patch) prevents this when Astro restarts. The error can still appear after `node_modules` changes; then restart the dev server by hand.
+- `504 (Outdated Optimize Dep)`: Vite found a new dependency on the first visit, and the scripts of that page do not run. Reload, and add the dependency to `optimizeDeps.include` in [`astro.config.mjs`](../astro.config.mjs).
+- The local database is in `.netlify/db`, and only one process can open it. Scripts use the connection of the dev server when that runs. After a change to a migration that was applied, delete that folder and restart the dev server.
 
 ## Building
 

@@ -38,11 +38,17 @@ const { icon, name, variant } = Astro.props;
 
   [data-component="ingredient-button"] {
     --ingredient-highlight: --theme(--color-yellow-200 inline);
-    --ingredient-highlight-text: --theme(--color-zinc-950 inline);
+    --ingredient-pressed: --theme(--color-yellow-300 inline);
+    --ingredient-pressed-text: --theme(--color-zinc-950 inline);
+    --ingredient-active: --theme(--color-yellow-400 inline);
     --ingredient-ring: --theme(--color-pink-500 inline);
 
     @media (prefers-color-scheme: dark) {
-      --ingredient-highlight: --theme(--color-yellow-300 inline);
+      --ingredient-highlight: color-mix(
+        in oklab,
+        var(--ingredient-pressed) 28%,
+        transparent
+      );
       --ingredient-ring: --theme(--color-yellow-500 inline);
     }
 
@@ -69,15 +75,26 @@ const { icon, name, variant } = Astro.props;
     }
 
     &.--highlighted {
-      color-scheme: light;
       background: var(--ingredient-highlight);
       box-shadow: 0 0 0 0.2em var(--ingredient-highlight);
+    }
+
+    &[aria-pressed="true"],
+    &:active:not(:disabled) {
+      color-scheme: light;
+      background: var(--ingredient-pressed);
+      box-shadow: 0 0 0 0.2em var(--ingredient-pressed);
 
       /* The prose styles give <strong> a colour of its own. */
       &,
       & :global(strong) {
-        color: var(--ingredient-highlight-text);
+        color: var(--ingredient-pressed-text);
       }
+    }
+
+    &:active:not(:disabled) {
+      background: var(--ingredient-active);
+      box-shadow: 0 0 0 0.2em var(--ingredient-active);
     }
 
     /* Tailwind's preflight makes every svg a block. */

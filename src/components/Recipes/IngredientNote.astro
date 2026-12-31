@@ -1,0 +1,54 @@
+---
+import type { IngredientId } from "./i18n";
+
+interface Props {
+  id: IngredientId;
+}
+
+const notes = Astro.locals.ingredientNotes?.[Astro.props.id];
+---
+
+{notes?.map(({ kind, text }) => (
+  <Fragment>
+    {" "}
+    <strong
+      data-component="ingredient-note"
+      class:list={{ "--without": kind === "without" }}
+    >
+      <svg viewBox="0 0 22 22" aria-hidden="true">
+        {kind === "without" ? (
+          <>
+            <circle cx="11" cy="11" r="8.5" />
+            <path d="M5 5L17 17" />
+          </>
+        ) : (
+          <path d="M7.5 8C7.5 4.5 14.5 4.5 14.5 8.3C14.5 11 11 11 11 13.5M11 17.4V17.6" />
+        )}
+      </svg>
+      <span>({text})</span>
+    </strong>
+  </Fragment>
+))}
+
+<style>
+  [data-component="ingredient-note"] {
+    font-weight: 700;
+
+    &.--without {
+      color: var(--recipe-no);
+    }
+
+    & > svg {
+      display: inline-block;
+      inline-size: 1em;
+      block-size: 1em;
+      margin-inline-end: 0.3em;
+      vertical-align: -0.12em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+</style>

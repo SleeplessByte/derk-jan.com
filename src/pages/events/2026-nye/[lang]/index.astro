@@ -1,0 +1,74 @@
+---
+import { readState } from "../_server/state";
+import Clock from "../_components/Clock/Component.astro";
+import MenuCard from "../_components/MenuCard/Component.astro";
+import MotionToggle from "../_components/MotionToggle/Component.astro";
+import NotYou from "../_components/NotYou/Component.astro";
+import Page from "../_components/Page/Component.astro";
+import ShareDialog from "../_components/ShareDialog/Component.astro";
+import { readDetails, readDiners } from "../_menu/content";
+
+export const prerender = false;
+
+const visitor = Astro.locals.visitor!;
+const isHost = visitor.role === "owner";
+const [{ now, course }, { diners, exceptions }, { footer }] = await Promise.all([
+  readState(visitor),
+  readDiners(),
+  readDetails(),
+]);
+---
+
+<Page title="Oud & Nieuw">
+  <header class="heading">
+    <h1>Oud &amp; Nieuw</h1>
+    <p class="date">31 december 2026</p>
+    {isHost && (
+      <button type="button" class="button --primary share pressable" data-open-share>
+        Deel met gasten
+      </button>
+    )}
+    <Clock now={now} course={course} />
+  </header>
+  <main id="content" class="menu-page">
+    <MenuCard
+      course={course}
+      name={visitor.name}
+      isHost={isHost}
+      diners={diners}
+      exceptions={exceptions}
+      footer={footer}
+    />
+    <MotionToggle />
+    <NotYou name={visitor.name} />
+  </main>
+  {isHost && <ShareDialog />}
+</Page>
+
+<style>
+  .heading {
+    padding: 1.75rem 1rem 1rem;
+    text-align: center;
+
+    & > h1 {
+      font-family: var(--dinner-display);
+      font-size: 2.75rem;
+      line-height: 1.1;
+    }
+
+    & > .date {
+      margin-block: 0.25rem 1rem;
+      color: var(--dinner-soft);
+      font-family: var(--dinner-slanted);
+      font-style: italic;
+    }
+
+    & > .share {
+      margin-block-end: 1rem;
+    }
+  }
+
+  .menu-page {
+    padding: 0 0.75rem 7rem;
+  }
+</style>

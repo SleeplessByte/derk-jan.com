@@ -15,17 +15,30 @@ const articles = defineCollection({
   }),
 });
 
-const recipes = defineCollection({
-  loader: glob({ pattern: "*/*.mdx", base: "./src/recipes" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    difficulty: z.enum(["easy", "medium", "hard"]),
-    minutes: z.number().int().positive(),
-    servings: z.number().int().positive(),
-    diet: z.enum(["vegan", "vegetarian", "pescetarian", "omnivore"]),
-    published: z.optional(z.boolean()),
-  }),
+const recipeSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  difficulty: z.enum(["easy", "medium", "hard"]),
+  minutes: z.number().int().positive(),
+  servings: z.number().int().positive(),
+  diet: z.enum(["vegan", "vegetarian", "pescetarian", "omnivore"]),
+  sources: z.optional(
+    z.array(z.object({ name: z.string(), url: z.url() })).min(1),
+  ),
+  published: z.optional(z.boolean()),
 });
 
-export const collections = { articles, recipes };
+const recipes = defineCollection({
+  loader: glob({ pattern: "*/*.mdx", base: "./src/recipes" }),
+  schema: recipeSchema,
+});
+
+const dinnerRecipes = defineCollection({
+  loader: glob({
+    pattern: "*/*.mdx",
+    base: "./src/pages/events/2026-nye/_recipes",
+  }),
+  schema: recipeSchema,
+});
+
+export const collections = { articles, recipes, dinnerRecipes };
