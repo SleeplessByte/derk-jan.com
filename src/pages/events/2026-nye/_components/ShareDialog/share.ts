@@ -20,7 +20,7 @@ const formatMoment = (moment: number) =>
  *
  * Runs after every navigation, and only the owner has the dialog.
  */
-export function setUpShareDialog() {
+export function setupShareDialog() {
   const dialog = document.querySelector<HTMLDialogElement>(
     "[data-component='share-dialog']",
   );
@@ -39,7 +39,7 @@ export function setUpShareDialog() {
   const stop = find(".stop");
 
   /**
-   * Run an action, and tell it when that fails.
+   * Run an action, and show a message when it fails.
    *
    * @param run what to do
    */

@@ -1,11 +1,15 @@
 // Sends who eats what to the local database, or with --production to Netlify.
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { applyMigrations, NetlifyDB } from "@netlify/database-dev";
 import pg from "pg";
 import { EVENT_HOME, EVENT_SLUG } from "../../../../server/event.ts";
-import { createToken, hashToken } from "../../../../server/tokens.ts";
+import {
+  createToken,
+  hashToken,
+  LOGIN_MINUTES,
+} from "../../../../server/tokens.ts";
 import {
   avoidedBy,
   CONTENT_NAMES,
@@ -27,7 +31,6 @@ const MIGRATIONS = "netlify/database/migrations";
 const MESSAGES = "src/components/Recipes/i18n";
 const RECIPES = "src/recipes/nl";
 const PAPER = "allergieen.html";
-const LINK_MINUTES = 15;
 
 /** An exception as it is in the file, for several diners at once. */
 type SharedException = Omit<
@@ -151,8 +154,9 @@ function findMistakes({ diners, exceptions }: EventData) {
       }
     }
 
-    const recipe = join(RECIPES, `${id}.mdx`);
-    const inRecipe = existsSync(recipe) ? namesInRecipe(recipe) : undefined;
+    const inRecipe = dish?.hasRecipe
+      ? namesInRecipe(join(RECIPES, `${id}.mdx`))
+      : undefined;
     for (const ingredient of ingredients) {
       if (!Object.hasOwn(english, ingredient)) {
         mistakes.push(`${where}: unknown ingredient "${ingredient}"`);
@@ -239,15 +243,6 @@ function printTable({ diners: everybody, exceptions }: Data) {
     return [dish.id, Object.fromEntries(cells)] as const;
   });
   console.table(Object.fromEntries(table));
-
-  const withoutRecipe = DISHES.filter(
-    ({ id, hasRecipe }) => hasRecipe && !existsSync(join(RECIPES, `${id}.mdx`)),
-  );
-  if (withoutRecipe.length) {
-    console.warn(
-      `No recipe yet, so their ingredients are not checked: ${withoutRecipe.map(({ id }) => id).join(", ")}`,
-    );
-  }
 }
 
 /**
@@ -432,10 +427,10 @@ async function addLoginLink(client: pg.Client, origin: string) {
   await client.query(
     `INSERT INTO owner_tokens (hash, purpose, expires_at)
      VALUES ($1, 'login', now() + make_interval(mins => $2))`,
-    [hashToken(token), LINK_MINUTES],
+    [hashToken(token), LOGIN_MINUTES],
   );
   console.log(
-    `Works once, for ${LINK_MINUTES} minutes:\n${origin}${EVENT_HOME}login/open?token=${token}`,
+    `Works once, for ${LOGIN_MINUTES} minutes:\n${origin}${EVENT_HOME}login/open?token=${token}`,
   );
 }
 
@@ -492,6 +487,7 @@ async function main() {
     return;
   }
   if (values["login-link"]) {
+    // The live site redirects every other address to this one.
     const origin = production
       ? "https://www.derk-jan.com"
       : "http://localhost:4321";

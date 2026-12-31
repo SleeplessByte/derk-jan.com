@@ -61,7 +61,6 @@
     },
     "expand": "Alle timers ({count})",
     "collapse": "Inklappen",
-    "add": "Nieuwe timer",
     "pausedState": "gepauzeerd",
     "finishedState": "Klaar",
     "since": "{time} geleden",

@@ -81,16 +81,23 @@ export function servingsFor(
   const missed = new Map<string, Dish[]>();
 
   for (const dish of dishes.filter(({ replaces }) => !replaces)) {
-    const { cannot, replaced } = judge(dish, [diner], exceptions);
+    const { replaced } = judge(dish, [diner], exceptions);
     const other = dishes.find(({ id }) => id === replaced[0]?.dish);
+
+    if (other && !other.replaces) {
+      missed.set(other.id, [...(missed.get(other.id) ?? []), dish]);
+      continue;
+    }
+
+    // The dish that somebody gets instead can conflict with the diet too.
+    const eaten = other ?? dish;
+    const { cannot } = judge(eaten, [diner], exceptions);
 
     if (cannot.length > 0) {
       const because = cannot[0].because.map(
         (content) => CONTENT_NAMES[content],
       );
-      forbidden.push({ dish, because: list.format(because) });
-    } else if (other && !other.replaces) {
-      missed.set(other.id, [...(missed.get(other.id) ?? []), dish]);
+      forbidden.push({ dish: eaten, because: list.format(because) });
     } else {
       servings.push(serve(dish, diner, exceptions));
     }

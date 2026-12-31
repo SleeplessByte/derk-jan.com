@@ -112,20 +112,13 @@ export const remarkIngredients: RemarkPlugin = () => (tree, file) => {
 
   for (const block of blocks) {
     // One note for each ingredient is enough in a step.
-    const noted = new Set<IngredientId>();
+    const noted = new Set(
+      elementsNamed(block, "Ingredient").map(
+        (node) => ingredients.get(node)!.id,
+      ),
+    );
 
-    for (const node of elementsNamed(
-      block,
-      "Ingredient",
-      "IngredientReference",
-    )) {
-      const ingredient = ingredients.get(node);
-
-      if (ingredient) {
-        noted.add(ingredient.id);
-        continue;
-      }
-
+    for (const node of elementsNamed(block, "IngredientReference")) {
       const text = toString(node);
       const name = readName(node, file) ?? text;
       const data = byText.get(name);
@@ -141,13 +134,12 @@ export const remarkIngredients: RemarkPlugin = () => (tree, file) => {
         { type: "mdxJsxAttribute", name: "name", value: data.name },
         { type: "mdxJsxAttribute", name: "text", value: text },
         { type: "mdxJsxAttribute", name: "icon", value: data.id },
-        {
-          type: "mdxJsxAttribute",
-          name: "note",
-          value: noted.has(data.id) ? "no" : "yes",
-        },
       ];
-      noted.add(data.id);
+
+      if (!noted.has(data.id)) {
+        noted.add(data.id);
+        node.attributes.push({ type: "mdxJsxAttribute", name: "note" });
+      }
     }
   }
 
@@ -178,14 +170,12 @@ function idsByName(lang: Locale) {
   return ids;
 }
 
-function elementsNamed(node: Node, ...names: string[]): Node[] {
-  if (node.type === "mdxJsxTextElement" && names.includes(node.name ?? "")) {
+function elementsNamed(node: Node, name: string): Node[] {
+  if (node.type === "mdxJsxTextElement" && node.name === name) {
     return [node];
   }
 
-  return (node.children ?? []).flatMap((child) =>
-    elementsNamed(child, ...names),
-  );
+  return (node.children ?? []).flatMap((child) => elementsNamed(child, name));
 }
 
 /**

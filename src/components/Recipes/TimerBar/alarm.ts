@@ -83,10 +83,15 @@ function turnOn() {
 /**
  * Make this phone quiet at once, without waiting for the server.
  *
- * @param timer the timer that rings
+ * A timer that still runs must ring later, because the request can fail.
+ *
+ * @param timer the timer
+ * @param now the time on the clock of the store
  */
-export function silence(timer: TimerData) {
-  ringsUntil.set(endOf(timer), 0);
+export function silence(timer: TimerData, now: number) {
+  if (isFinished(timer, now)) {
+    ringsUntil.set(endOf(timer), 0);
+  }
 }
 
 export function turnOff() {

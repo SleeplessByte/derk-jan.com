@@ -19,7 +19,7 @@ const CONFIRM_FOR = 4_000;
 
 // These stay when the router opens the next page.
 let isExpanded = false;
-let known: TimerData[] | undefined;
+let announced: TimerData[] | undefined;
 
 export async function setupTimerBar() {
   const root = document.querySelector<HTMLElement>(
@@ -29,7 +29,7 @@ export async function setupTimerBar() {
   // The router fires page-load on every page, also on one without timers.
   if (!root) {
     turnOff();
-    known = undefined;
+    announced = undefined;
     return;
   }
 
@@ -60,6 +60,7 @@ function start(root: HTMLElement, store: TimerStore) {
   let latest: TimersSnapshot;
   /** The timer in the collapsed bar. */
   let first: TimerData | undefined;
+  let pausedInSummary: number | undefined;
 
   function render(snapshot: TimersSnapshot) {
     latest = snapshot;
@@ -133,7 +134,12 @@ function start(root: HTMLElement, store: TimerStore) {
 
   function renderSummary(timers: TimerData[], now: number) {
     // The finished ones always have a row of their own.
-    first = timers.find((timer) => !isFinished(timer, now));
+    const active = timers.filter((timer) => !isFinished(timer, now));
+    // A second tap on the same place must not pause another timer.
+    first =
+      active.find(
+        ({ id, endsAt }) => id === pausedInSummary && endsAt === null,
+      ) ?? active[0];
     setHidden(next, isExpanded || !first);
 
     if (first) {
@@ -242,7 +248,7 @@ function start(root: HTMLElement, store: TimerStore) {
       void change(store.restart(id));
     });
     extend.addEventListener("click", () => {
-      silence(timer);
+      silence(timer, store.now());
       void change(store.extend(id));
     });
     stop.addEventListener("click", () => {
@@ -252,7 +258,7 @@ function start(root: HTMLElement, store: TimerStore) {
       }
 
       setConfirming(false);
-      silence(timer);
+      silence(timer, store.now());
       void change(store.stop(timer));
     });
 
@@ -265,7 +271,9 @@ function start(root: HTMLElement, store: TimerStore) {
       render(current: TimerData, isRinging: boolean, now: number) {
         timer = current;
         const isDone = isFinished(timer, now);
-        const hadFocus = document.activeElement === pause;
+        const hadFocus = [pause, more, restart].some(
+          (button) => button === document.activeElement,
+        );
 
         renderTimer(element, clock, timer, now);
         element.classList.toggle("--finished", isDone);
@@ -300,7 +308,7 @@ function start(root: HTMLElement, store: TimerStore) {
   }
 
   /**
-   * Tell screen readers what happened, also when another phone did it.
+   * Announce what happened, also when another phone did it.
    *
    * @param snapshot all timers, and whether they are up to date
    * @param started the timers whose alarm just started
@@ -321,15 +329,15 @@ function start(root: HTMLElement, store: TimerStore) {
       return;
     }
 
-    if (known) {
-      const text = describeChanges(known, timers, now, messages.announce);
+    if (announced) {
+      const text = describeChanges(announced, timers, now, messages.announce);
 
       if (text) {
         changes.textContent = text;
       }
     }
 
-    known = timers;
+    announced = timers;
   }
 
   function setExpanded(value: boolean) {
@@ -348,6 +356,7 @@ function start(root: HTMLElement, store: TimerStore) {
     }
   });
   nextPause.addEventListener("click", () => {
+    pausedInSummary = first!.id;
     void togglePause(first!);
   });
 

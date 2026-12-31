@@ -1,7 +1,7 @@
 ---
 import type { EventDetails } from "../../_menu/content";
 
-type Props = NonNullable<EventDetails["footer"]>;
+type Props = EventDetails["footer"];
 
 const { title, text, times, notes } = Astro.props;
 ---

@@ -11,7 +11,7 @@ interface Progress {
 let isOn = false;
 
 /**
- * Tell whether a cook reads along, also without touching the screen.
+ * Check whether a cook reads along, also without touching the screen.
  *
  * @returns whether the cooking mode is on
  */
@@ -112,9 +112,17 @@ export function setupCookingMode() {
   });
   previous.addEventListener("click", () => {
     goTo(progress.current - 1);
+
+    if (previous.disabled) {
+      next.focus({ preventScroll: true });
+    }
   });
   next.addEventListener("click", () => {
     goTo(progress.current + 1, [...progress.done, progress.current]);
+
+    if (next.disabled) {
+      previous.focus({ preventScroll: true });
+    }
   });
 
   // An extra next to the two buttons, which also work with a keyboard.
@@ -150,7 +158,7 @@ export function setupCookingMode() {
  * @returns functions to request the lock, and to release it for good
  */
 function keepScreenOn(onChange: (isAwake: boolean) => void) {
-  let isWanted = false;
+  let shouldStayOn = false;
   let isRequesting = false;
   let lock: WakeLockSentinel | undefined;
 
@@ -159,7 +167,7 @@ function keepScreenOn(onChange: (isAwake: boolean) => void) {
       return;
     }
 
-    if (!isWanted) {
+    if (!shouldStayOn) {
       await lock?.release();
       return;
     }
@@ -186,7 +194,7 @@ function keepScreenOn(onChange: (isAwake: boolean) => void) {
       onChange(false);
     });
 
-    if (!isWanted) {
+    if (!shouldStayOn) {
       await lock.release();
     }
   }
@@ -196,11 +204,11 @@ function keepScreenOn(onChange: (isAwake: boolean) => void) {
 
   return {
     set(value: boolean) {
-      isWanted = value;
+      shouldStayOn = value;
       void update();
     },
     stop() {
-      isWanted = false;
+      shouldStayOn = false;
       document.removeEventListener("visibilitychange", onVisible);
       void update();
     },

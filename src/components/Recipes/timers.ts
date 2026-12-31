@@ -5,15 +5,15 @@ interface TimerBase {
   dish: string | null;
   /** The name of that recipe. */
   dishName: string | null;
-  /** How long it takes from the start. */
-  seconds: number;
 }
 
 /** A running or finished timer has an end, a paused one the time that is left. */
 export type TimerData = TimerBase &
   ({ endsAt: number; leftMs: null } | { endsAt: null; leftMs: number });
 
-export type NewTimer = Pick<TimerData, "label" | "seconds" | "dish">;
+export interface NewTimer extends Pick<TimerData, "label" | "dish"> {
+  seconds: number;
+}
 
 /**
  * - `connecting`: the timers can be out of date, and new ones are on their way.
@@ -21,8 +21,7 @@ export type NewTimer = Pick<TimerData, "label" | "seconds" | "dish">;
  * - `reconnecting`: the last request failed.
  * - `paused`: nobody touched the page for a while.
  */
-export type ConnectionStatus =
-  "connecting" | "live" | "reconnecting" | "paused";
+type ConnectionStatus = "connecting" | "live" | "reconnecting" | "paused";
 
 export interface TimersSnapshot {
   timers: TimerData[];
@@ -32,7 +31,7 @@ export interface TimersSnapshot {
 /**
  * Where the timers are kept, for example in a database that phones share.
  *
- * The functions that change something say whether it worked.
+ * The functions that change something return whether it worked.
  */
 export interface TimerStore {
   /** The time in ms on the clock that `endsAt` refers to. */
@@ -58,7 +57,7 @@ declare global {
 
 let provide: (store: TimerStore) => void;
 
-/** A promise, because every page can have its own store. */
+/** A promise, because the scripts can run before the page provides its store. */
 export const timerStore = new Promise<TimerStore>((resolve) => {
   provide = resolve;
 });

@@ -4,7 +4,6 @@ import { createToken, hashToken } from "./tokens";
 
 const SHARE_HOURS = 24;
 const GUESTS_PER_SHARE = 250;
-export const NAME_LENGTH = 40;
 
 interface Share {
   token: string;
@@ -26,11 +25,21 @@ export async function endShare() {
     WHERE event_slug = ${EVENT_SLUG} AND expires_at > now()`;
 }
 
+/**
+ * Make a share link, unless there is one.
+ *
+ * Two hosts can do this at the same moment. A second link must not end the
+ * first, because that logs out everybody who used it.
+ */
 export async function startShare() {
-  await endShare();
   await sql`
     INSERT INTO shares (event_slug, token, expires_at)
-    VALUES (${EVENT_SLUG}, ${createToken()}, now() + make_interval(hours => ${SHARE_HOURS}))`;
+    SELECT ${EVENT_SLUG}::text, ${createToken()}::text,
+      now() + make_interval(hours => ${SHARE_HOURS}::integer)
+    WHERE NOT EXISTS (
+      SELECT id FROM shares
+      WHERE event_slug = ${EVENT_SLUG} AND expires_at > now()
+    )`;
 }
 
 export async function isShareActive(token: string) {

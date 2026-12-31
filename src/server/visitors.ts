@@ -82,7 +82,9 @@ export function requireVisitor({ locals }: ActionAPIContext): Visitor {
 }
 
 export function requireOwner(context: ActionAPIContext) {
-  if (requireVisitor(context).role !== "owner") {
+  const visitor = requireVisitor(context);
+  if (visitor.role !== "owner") {
     throw new ActionError({ code: "FORBIDDEN" });
   }
+  return visitor;
 }

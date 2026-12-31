@@ -27,18 +27,17 @@ const { course, name, isHost, diners, exceptions, footer } = Astro.props;
 const diner = diners.find((other) => other.name === name)!;
 const here = COURSES.findIndex(({ id }) => id === course);
 
-const isShort = ({ description }: Serving) => !description;
-
 // The loop of the firework in Dust is 24 seconds. This spreads the courses over it.
 const FIREWORK_STEP = 10.3;
 
 const courses = COURSES.map((one, index) => {
   const { servings, forbidden } = servingsFor(one.dishes, diner, exceptions);
+  const isHidden = isSecret(one, course) && !isHost;
 
   return {
     ...one,
     // Not for a secret course, because the list has names of dishes.
-    forbidden: isSecret(one, course) && !isHost ? [] : forbidden,
+    forbidden: isHidden ? [] : forbidden,
     servings: servings.map((serving): Serving => {
       const own = one.dishes.find(({ replaces }) => replaces === serving.dish.id);
 
@@ -52,13 +51,12 @@ const courses = COURSES.map((one, index) => {
       return serving;
     }),
     isHere: index === here,
-    isHidden: isSecret(one, course) && !isHost,
+    isHidden,
     isSecret: isSecret(one, course),
     // One step at a time, so that the card does not fill up with buttons.
     isNext: isHost && index === here + 1,
     isPrevious: isHost && index === here - 1,
-
-    hasKitchen: (isHost || !isSecret(one, course)) && one.prepare !== undefined,
+    hasKitchen: !isHidden && one.prepare !== undefined,
     firework: index * FIREWORK_STEP,
   };
 });
@@ -114,7 +112,11 @@ const courses = COURSES.map((one, index) => {
             )}
           </p>
           {one.isPrevious && (
-            <button type="button" class="move --back pressable" data-move={one.id}>
+            <button
+              type="button"
+              class="quiet-button move --back pressable"
+              data-move={one.id}
+            >
               Terug hierheen
             </button>
           )}
@@ -184,7 +186,7 @@ const courses = COURSES.map((one, index) => {
                 {one.servings.map((serving) => (
                   <li
                     class:list={{
-                      "--short": isShort(serving) && one.servings.length > 1,
+                      "--short": !serving.description && one.servings.length > 1,
                     }}
                   >
                     <a
@@ -480,16 +482,7 @@ const courses = COURSES.map((one, index) => {
       font-family: var(--font-sans);
 
       &.--back {
-        min-block-size: 2.75rem;
         margin-block-end: 0;
-        padding-inline: 0.5rem;
-        border-radius: 0.6rem;
-        color: var(--dinner-soft);
-        font-size: 0.9rem;
-        text-decoration: underline;
-        text-decoration-color: var(--dinner-rule);
-        text-underline-offset: 0.3em;
-        cursor: pointer;
       }
     }
   }

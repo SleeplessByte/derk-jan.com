@@ -1,0 +1,14 @@
+---
+interface Props {
+  /** The name of the file of another recipe, for example "./gnocchi". */
+  href: string;
+}
+
+// Netlify adds a slash to the address, and "./" would then be this recipe.
+const page = new URL(Astro.url.pathname.replace(/\/$/, ""), Astro.url);
+const { pathname } = new URL(Astro.props.href, page);
+---
+
+<a href={pathname}>
+  <slot />
+</a>

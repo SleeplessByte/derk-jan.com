@@ -1,11 +1,13 @@
 ---
 import { EVENT_HOME } from "../../../../../server/event";
-import { isShareActive, joinShare, NAME_LENGTH } from "../../../../../server/shares";
+import { isShareActive, joinShare } from "../../../../../server/shares";
 import { startSession } from "../../../../../server/visitors";
 import Welcome from "../../_components/Welcome/Component.astro";
 import { findOnGuestList, isWrongName } from "../../_server/guest-list";
 
 export const prerender = false;
+
+const NAME_LENGTH = 40;
 
 // This also keeps the owner from becoming a guest of their own link.
 if (Astro.locals.visitor) {

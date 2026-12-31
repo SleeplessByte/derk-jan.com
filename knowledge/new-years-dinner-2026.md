@@ -5,7 +5,7 @@ A private page for the people who cook together: `src/pages/events/2026-nye/`, a
 ## Private data
 
 - The names and diets are only in the database and in a private folder (`EVENT_DATA` in `.env`). Nothing in this repository says who may not eat what, also not in tests and commit messages.
-- `pnpm event:push` checks the private file and sends it to the local database. `--check` only checks, `--production` sends it to the live one, `--login-link` prints a login link for the host when the mail does not arrive, and `--clear` deletes the share links, sessions, exceptions and timers after the party. The guest list stays for the next event.
+- `pnpm event:push` checks the private file and sends it to the local database. `--check` only checks, `--production` sends it to the live one, `--login-link` prints a login link for the host when the mail does not arrive, and `--clear` deletes the share links, guest sessions, exceptions, timers and the marked course after the party. The guest list stays for the next event.
 - `event.json` in that folder goes to `events.details`: the footer of the menu card, which says where the party is, and the names that nobody may use.
 - Every push also writes a page to print, so that the allergies do not depend on the site.
 
@@ -33,4 +33,4 @@ A private page for the people who cook together: `src/pages/events/2026-nye/`, a
 - When the host marks the next course, the menu loads again instead of changing in place, because the page does not have the next dishes.
 - The id of a course is in the page before the course is revealed, so it does not name a dish. A recipe that opens early (`startEarly`) may not name a later dish either.
 - The gold dust moves without an end, so the page has a button to stop it (WCAG 2.2.2). An animation without an end must use `--dinner-motion` as its play state.
-- The menu and the recipes are in the public repository, so this is a game, not a secret.
+- The menu is in the public repository, and the recipes are public pages (`/recipes/nl/`), so this is a game, not a secret.

@@ -9,7 +9,7 @@ interface Props {
   name: string;
   /** The name, its plural, or another word for it. */
   text: string;
-  note: "yes" | "no";
+  note?: boolean;
 }
 
 const { icon, name, text, note } = Astro.props;
@@ -18,4 +18,4 @@ const { icon, name, text, note } = Astro.props;
 <IngredientButton icon={icon} name={name} variant="inline">
   <strong>{text}</strong>
 </IngredientButton>
-{note === "yes" && <IngredientNote id={icon} />}
+{note && <IngredientNote id={icon} />}

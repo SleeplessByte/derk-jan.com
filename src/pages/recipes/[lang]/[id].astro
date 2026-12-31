@@ -7,6 +7,7 @@ import Ingredient from "../../../components/Recipes/Ingredient.astro";
 import IngredientList from "../../../components/Recipes/IngredientList.astro";
 import IngredientReference from "../../../components/Recipes/IngredientReference.astro";
 import { getRecipes, type Recipe } from "../../../components/Recipes/recipes";
+import RecipeLink from "../../../components/Recipes/RecipeLink.astro";
 import type { RecipeFrontmatter } from "../../../components/Recipes/remark-ingredients";
 import Servings from "../../../components/Recipes/Servings.astro";
 import Share from "../../../components/Recipes/Share.astro";
@@ -165,7 +166,7 @@ const structuredData = {
 
       <section aria-labelledby="steps">
         <h2 id="steps">{t.recipe.steps}</h2>
-        <Content components={{ Ingredient, IngredientReference, Timer }} />
+        <Content components={{ a: RecipeLink, Ingredient, IngredientReference, Timer }} />
       </section>
       {sources && <Sources sources={sources} />}
     </article>

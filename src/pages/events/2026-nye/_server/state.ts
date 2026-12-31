@@ -35,7 +35,6 @@ export async function readState(visitor: Visitor): Promise<DinnerState> {
           'id', id,
           'label', label,
           'dish', dish,
-          'seconds', seconds,
           'endsAt', (extract(epoch FROM ends_at) * 1000)::float8,
           'leftMs', left_ms
         ) ORDER BY id), '[]')
@@ -138,12 +137,7 @@ export async function stopTimer(id: number, onlyFinished: boolean) {
       AND (${onlyFinished ? 1 : 0}::integer = 0 OR ends_at <= now())`;
 }
 
-export async function setCourse(course: string | null) {
-  if (course === null) {
-    await sql`DELETE FROM progress`;
-    return;
-  }
-
+export async function setCourse(course: string) {
   await sql`
     INSERT INTO progress (course) VALUES (${course})
     ON CONFLICT (only_row) DO UPDATE

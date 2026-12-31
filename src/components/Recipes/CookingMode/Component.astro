@@ -17,9 +17,9 @@ const CHECK =
 <div data-component="cooking-mode" data-dish={dish} data-messages={JSON.stringify(t)}>
   <div class="top">
     <slot name="heading" />
-    <label class="switch pressable" hidden>
+    <label class="switch pressable" for="cooking-mode-switch" hidden>
       <span class="box">
-        <input type="checkbox" />
+        <input id="cooking-mode-switch" type="checkbox" />
         <svg viewBox="0 0 20 20" aria-hidden="true">
           <path d={CHECK}></path>
         </svg>

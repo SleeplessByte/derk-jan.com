@@ -2,9 +2,8 @@ import { MAIL_FROM, OWNER_EMAIL, SMTP_URL } from "astro:env/server";
 import { createTransport } from "nodemailer";
 import { sql, transaction } from "./database";
 import { EVENT_HOME } from "./event";
-import { createToken, hashToken } from "./tokens";
+import { createToken, hashToken, LOGIN_MINUTES } from "./tokens";
 
-const LINK_MINUTES = 15;
 const MAILS_PER_PERIOD = 3;
 const SESSION_DAYS = 30;
 
@@ -27,7 +26,7 @@ function saveLoginToken(token: string) {
        WHERE (
          SELECT count(*) FROM owner_tokens WHERE purpose = 'login'
        ) < $3`,
-      [hashToken(token), LINK_MINUTES, MAILS_PER_PERIOD],
+      [hashToken(token), LOGIN_MINUTES, MAILS_PER_PERIOD],
     );
     return rowCount === 1;
   });
@@ -67,12 +66,12 @@ export async function sendLoginLink(email: string, origin: string) {
     from: MAIL_FROM,
     to: OWNER_EMAIL,
     subject: "Inloggen voor het oudejaarsdiner",
-    text: `Open deze link om in te loggen:\n\n${link}\n\nDe link werkt één keer en is ${LINK_MINUTES} minuten geldig. Heb je hier niet om gevraagd? Dan kun je deze mail negeren.`,
+    text: `Open deze link om in te loggen:\n\n${link}\n\nDe link werkt één keer en is ${LOGIN_MINUTES} minuten geldig. Heb je hier niet om gevraagd? Dan kun je deze mail negeren.`,
   });
 }
 
 /**
- * Tell whether a login link still works, without using it up.
+ * Check whether a login link still works, without using it up.
  *
  * @param token the token from the link
  * @returns whether it works
@@ -88,27 +87,30 @@ export async function isLoginLink(token: string) {
 /**
  * Exchange a login link for a session.
  *
- * Deleting the token in the same query makes sure that a link works only once,
- * also when it is opened twice at the same moment.
+ * It is one query, so that a link works only once, also when it is opened twice
+ * at the same moment, and still works after a failure.
  *
  * @param token the token from the link
  * @param guestId which host this is
  * @returns the session, or nothing when the link is old or used
  */
 export async function openLoginLink(token: string, guestId: string) {
-  const used = await sql`
-    DELETE FROM owner_tokens
-    WHERE hash = ${hashToken(token)} AND purpose = 'login'
-      AND expires_at > now()
+  const session = createToken();
+  const saved = await sql`
+    WITH used AS (
+      DELETE FROM owner_tokens
+      WHERE hash = ${hashToken(token)} AND purpose = 'login'
+        AND expires_at > now()
+      RETURNING hash
+    )
+    INSERT INTO owner_tokens (hash, purpose, guest_id, expires_at)
+    SELECT ${hashToken(session)}::text, 'session', ${guestId}::uuid,
+      now() + make_interval(days => ${SESSION_DAYS}::integer)
+    FROM used
     RETURNING hash`;
-  if (!used.length) {
+  if (!saved.length) {
     return undefined;
   }
-  const session = createToken();
-  await sql`
-    INSERT INTO owner_tokens (hash, purpose, guest_id, expires_at)
-    VALUES (${hashToken(session)}, 'session', ${guestId},
-      now() + make_interval(days => ${SESSION_DAYS}))`;
   return {
     token: session,
     expires: new Date(Date.now() + SESSION_DAYS * 86_400_000),

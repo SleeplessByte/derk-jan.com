@@ -9,6 +9,7 @@ Recipes are `src/recipes/<lang>/<id>.mdx`, in English (`en`) and Dutch (`nl`), a
 - Write the steps as one numbered list.
 - `<Ingredient>` marks the first use of an ingredient and puts it in the ingredients list. For a later mention, use `<IngredientReference>` with the same name, or its plural. For another word, name the ingredient: `<IngredientReference to="winterwortel">wortel</IngredientReference>`. A recipe needs no imports.
 - Write an ingredient that must _not_ go in as plain text ("nog geen sjalot", "zonder sjalot"). A reference would highlight that step as one that uses it, and could show a note there.
+- Link to another recipe with `./` and its file name. [`RecipeLink.astro`](../src/components/Recipes/RecipeLink.astro) makes this work on the live site, where every address ends with a slash, and on the pages of an event.
 - The text of an `<Ingredient>` is its name in the recipe's language, exactly as in [`i18n/<lang>.json`](../src/components/Recipes/i18n/en.json).
 - The amount is one of these, as a number or arithmetic with `+ - * /`:
   - `count={0.5}`

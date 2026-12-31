@@ -61,7 +61,6 @@
     },
     "expand": "All timers ({count})",
     "collapse": "Collapse",
-    "add": "New timer",
     "pausedState": "paused",
     "finishedState": "Done",
     "since": "{time} ago",

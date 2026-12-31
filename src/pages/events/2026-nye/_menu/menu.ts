@@ -36,6 +36,13 @@ export interface Course extends Slot {
   })[];
 }
 
+// The recipe and the order of the kitchen show the same timer.
+const GNOCCHI_START = {
+  time: "19:15",
+  label: "Gnocchi koken",
+  dish: "gnocchi",
+};
+
 export const COURSES: Course[] = [
   {
     id: "aperitief",
@@ -151,7 +158,7 @@ export const COURSES: Course[] = [
         tonight: [
           {
             text: "Begin met stap 6",
-            start: { time: "19:15", label: "Gnocchi koken", dish: "gnocchi" },
+            start: GNOCCHI_START,
           },
         ],
       },
@@ -170,7 +177,7 @@ export const COURSES: Course[] = [
       },
       {
         text: "Kook de gnocchi",
-        start: { time: "19:15", label: "Gnocchi koken", dish: "gnocchi" },
+        start: GNOCCHI_START,
       },
     ],
   },

@@ -4,7 +4,7 @@ const positionOf = (course: string | null) =>
   COURSES.findIndex(({ id }) => id === course);
 
 /**
- * Tell whether a course is still a surprise.
+ * Check whether a course is still a surprise.
  *
  * Guests see a course from the moment that the host marks it.
  *
@@ -16,7 +16,7 @@ export const isSecret = (course: Course, current: string | null) =>
   COURSES.indexOf(course) > positionOf(current);
 
 /**
- * Tell whether a visitor may see a dish.
+ * Check whether a visitor may see a dish.
  *
  * Some dishes are started during an earlier course, and the guests who help
  * with that need the recipe.

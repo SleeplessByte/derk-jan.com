@@ -1,8 +1,4 @@
-import {
-  ActionError,
-  defineAction,
-  type ActionAPIContext,
-} from "astro:actions";
+import { ActionError, defineAction } from "astro:actions";
 import { z } from "astro/zod";
 import { requireOwner, requireVisitor } from "../../../../server/visitors";
 import { COURSES, DISHES } from "../_menu/menu";
@@ -40,9 +36,7 @@ const changeTimer = (change: (id: number) => Promise<void>) =>
 
 export const stateActions = {
   readState: defineAction({
-    handler: (_input: unknown, context: ActionAPIContext) => {
-      return readState(requireVisitor(context));
-    },
+    handler: (_input, context) => readState(requireVisitor(context)),
   }),
   startTimer: defineAction({
     input: z.object({
@@ -78,11 +72,11 @@ export const stateActions = {
     },
   }),
   setCourse: defineAction({
-    input: z.object({ course: z.string().refine(isIdOf(COURSES)).nullable() }),
+    input: z.object({ course: z.string().refine(isIdOf(COURSES)) }),
     handler: async ({ course }, context) => {
-      requireOwner(context);
+      const visitor = requireOwner(context);
       await setCourse(course);
-      return readState(requireVisitor(context));
+      return readState(visitor);
     },
   }),
 };

@@ -6,6 +6,7 @@ import { locales } from "../../../../../components/Recipes/i18n";
 import Ingredient from "../../../../../components/Recipes/Ingredient.astro";
 import IngredientList from "../../../../../components/Recipes/IngredientList.astro";
 import IngredientReference from "../../../../../components/Recipes/IngredientReference.astro";
+import RecipeLink from "../../../../../components/Recipes/RecipeLink.astro";
 import type { RecipeFrontmatter } from "../../../../../components/Recipes/remark-ingredients";
 import Sources from "../../../../../components/Recipes/Sources.astro";
 import Timer from "../../../../../components/Recipes/Timer/Component.astro";
@@ -50,7 +51,7 @@ const t = locales.nl;
 ---
 
 <Page title={dish.name}>
-  <main id="content" class="sheet">
+  <main class="sheet">
     <a href={`${EVENT_HOME}#${course.id}`} class="back unstyled-link">
       <svg viewBox="0 0 22 22" aria-hidden="true">
         <path d="M14 4L7 11L14 18"></path>
@@ -103,7 +104,9 @@ const t = locales.nl;
                 ))}
               </div>
             )}
-            <recipe.Content components={{ Ingredient, IngredientReference, Timer }} />
+            <recipe.Content
+              components={{ a: RecipeLink, Ingredient, IngredientReference, Timer }}
+            />
           </CookingMode>
         </section>
         {recipe.sources && <Sources sources={recipe.sources} />}

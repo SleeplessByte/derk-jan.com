@@ -12,7 +12,7 @@ const PUBLIC_ROUTES = ["login", "login/open", "logout", "share/[token]"].map(
 );
 
 /**
- * Tell whether an action belongs to the event.
+ * Check whether an action belongs to the event.
  *
  * Astro decodes the parts of a name, so "d%69nner.startShare" works as well.
  *

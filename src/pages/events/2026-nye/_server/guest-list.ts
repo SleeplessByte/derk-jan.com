@@ -32,7 +32,7 @@ export async function findOnGuestList(typed: string) {
 }
 
 /**
- * Tell whether we do not use this name for a guest.
+ * Check whether we do not use this name for a guest.
  *
  * @param typed what the visitor typed
  * @returns whether it is one of the wrong names

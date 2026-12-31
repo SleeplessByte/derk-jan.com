@@ -54,7 +54,7 @@ export function countdown(now: number) {
 }
 
 /**
- * Say what comes next.
+ * Describe what comes next.
  *
  * The course that the host marked counts more than the time, because a dinner
  * runs late. Before the first mark, only the time is known.

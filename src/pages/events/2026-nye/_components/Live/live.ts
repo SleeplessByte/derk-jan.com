@@ -15,7 +15,7 @@ const IDLE = 10 * 60_000;
 /** After a phone wakes up, an old request can stay open for minutes. */
 const TIMEOUT = 10_000;
 
-export interface DinnerSnapshot extends TimersSnapshot {
+interface DinnerSnapshot extends TimersSnapshot {
   /** The id of the course. Undefined until the first answer. */
   course: string | null | undefined;
   /**
@@ -115,7 +115,7 @@ function send(action: () => Promise<Answer>) {
 const read = () => send(() => actions.dinner.readState());
 
 /**
- * Tell whether somebody needs the page, also when nobody touches it.
+ * Check whether somebody needs the page, also when nobody touches it.
  *
  * @returns whether a cook reads along or a timer runs
  */
@@ -196,7 +196,7 @@ export const dinner = {
     return send(() => actions.dinner.stopTimer({ id: timer.id, onlyFinished }));
   },
   /** Only the owner may do this. */
-  setCourse: (course: string | null) =>
+  setCourse: (course: string) =>
     send(() => actions.dinner.setCourse({ course })),
 } satisfies TimerStore & Record<string, unknown>;
 

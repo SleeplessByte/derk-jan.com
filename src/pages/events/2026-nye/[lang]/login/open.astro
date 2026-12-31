@@ -1,6 +1,7 @@
 ---
 import { EVENT_HOME } from "../../../../../server/event";
 import { isLoginLink, openLoginLink } from "../../../../../server/login";
+import { LOGIN_MINUTES } from "../../../../../server/tokens";
 import { startSession } from "../../../../../server/visitors";
 import Welcome from "../../_components/Welcome/Component.astro";
 import { readHosts } from "../../_server/guest-list";
@@ -29,7 +30,7 @@ const isValid = token !== null && (await isLoginLink(token));
 
 {!isValid && (
   <Welcome title="Deze link is verlopen">
-    <p>Een inloglink werkt één keer en is 15 minuten geldig.</p>
+    <p>Een inloglink werkt één keer en is {LOGIN_MINUTES} minuten geldig.</p>
     <p>
       <a href={`${EVENT_HOME}login`}>Vraag een nieuwe aan</a>
     </p>

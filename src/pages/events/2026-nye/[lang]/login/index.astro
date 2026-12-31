@@ -2,6 +2,7 @@
 import { EVENT_HOME } from "../../../../../server/event";
 import { sendLoginLink } from "../../../../../server/login";
 import { publicOrigin } from "../../../../../server/origin";
+import { LOGIN_MINUTES } from "../../../../../server/tokens";
 import Welcome from "../../_components/Welcome/Component.astro";
 
 export const prerender = false;
@@ -25,7 +26,10 @@ const hasEnded = Astro.url.searchParams.has("ended");
 
 {isSent ? (
   <Welcome title="Kijk in je mail">
-    <p>Als het adres klopt, is er een inloglink onderweg. Die is 15 minuten geldig.</p>
+    <p>
+      Als het adres klopt, is er een inloglink onderweg. Die is {LOGIN_MINUTES} minuten
+      geldig.
+    </p>
   </Welcome>
 ) : (
   <Welcome title={hasEnded ? "Je hebt geen toegang meer" : "Oud & Nieuw"}>
