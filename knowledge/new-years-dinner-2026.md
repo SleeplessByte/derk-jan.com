@@ -17,6 +17,7 @@ A private page for the people who cook together: `src/pages/events/2026-nye/`, a
 - `OWNER_EMAIL`, `SMTP_URL` and `MAIL_FROM` are optional, because a missing one would otherwise stop the deploy of the whole site.
 
 - The share link lets in only people on the guest list, also who eats everything. A guest sees a personal menu, so a name decides which allergies the page shows. Somebody who leaves the list also loses access.
+- The share link is `/S/<token>`, which [`netlify.toml`](../netlify.toml) redirects to the share page. The path and the token have only capitals and digits, because a QR code stores those in fewer squares: 33 per side with the highest error correction, where the full address needs 49. Locally, the link works after a restart of the dev server.
 - There is one owner address, but there can be more hosts (`is_host`). Whoever opens the login link chooses which host they are. The page shows those names only when the link still works.
 
 ## Allergies

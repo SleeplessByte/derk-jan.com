@@ -1,5 +1,4 @@
 import { renderSVG } from "uqr";
-import { EVENT_HOME } from "./event";
 import { publicOrigin } from "./origin";
 import { activeShare } from "./shares";
 
@@ -16,8 +15,9 @@ export async function shareDetails(
   if (!share) {
     return null;
   }
-  const link = `${publicOrigin(context)}${EVENT_HOME}share/${share.token}`;
-  const svg = renderSVG(link, {
+  const link = `${publicOrigin(context)}/S/${share.token}`;
+  // Only the domain changes, and capitals keep the code small.
+  const svg = renderSVG(link.toUpperCase(), {
     // On a dark page, a scanner only finds the code with this wide light edge.
     border: 4,
     whiteColor: "#ffffff",

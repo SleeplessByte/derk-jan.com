@@ -57,6 +57,12 @@
   to = "/events/2026-nye/nl/"
   status = 302
 
+# For the QR code of a share link, which is smaller in capitals.
+[[redirects]]
+  from = "/S/:token"
+  to = "/events/2026-nye/nl/share/:token"
+  status = 302
+
 # Recipe links from before the recipes had a language.
 [[redirects]]
   from = "/recipes/"

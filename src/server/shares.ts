@@ -1,6 +1,6 @@
 import { sql, transaction } from "./database";
 import { EVENT_SLUG } from "./event";
-import { createToken, hashToken } from "./tokens";
+import { createShareToken, createToken, hashToken } from "./tokens";
 
 const SHARE_HOURS = 24;
 const GUESTS_PER_SHARE = 250;
@@ -34,7 +34,7 @@ export async function endShare() {
 export async function startShare() {
   await sql`
     INSERT INTO shares (event_slug, token, expires_at)
-    SELECT ${EVENT_SLUG}::text, ${createToken()}::text,
+    SELECT ${EVENT_SLUG}::text, ${createShareToken()}::text,
       now() + make_interval(hours => ${SHARE_HOURS}::integer)
     WHERE NOT EXISTS (
       SELECT id FROM shares
